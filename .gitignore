@@ -1,0 +1,19 @@
+# Virtuelle Umgebung
+.venv/
+
+# Von Python erzeugte Dateien
+__pycache__/
+*.pyc
+*.egg-info/
+
+# Geheime Einstellungen (z. B. API-Schlüssel)
+.env
+
+# Heruntergeladene Rohdaten (lassen sich jederzeit neu herunterladen)
+daten/*
+!daten/.gitkeep
+
+# Editor- und Systemdateien
+.vscode/
+.idea/
+.DS_Store
