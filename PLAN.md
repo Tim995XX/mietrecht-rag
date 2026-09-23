@@ -1,0 +1,69 @@
+# Projektplan: RAG-System für deutsches Mietrecht
+
+**Ziel:** Ein Frage-Antwort-System (RAG), das Fragen zum deutschen Mietrecht beantwortet
+und dabei die passenden Paragraphen als Quelle nennt. Später erweiterbar auf beliebige
+Websites (Link einfügen → Fragen zur Seite stellen). Portfolio-Projekt für Bewerbungen.
+
+## Rahmenbedingungen
+
+- **Keine Kosten:** Embeddings laufen lokal. Als Sprachmodell kommt ein lokales Modell
+  (Ollama) oder ein kostenloser API-Anbieter in Frage (Entscheidung in Etappe 2).
+- **Hardware:** Laptop mit AMD Ryzen (8 Kerne), 14 GB RAM, keine eigene Grafikkarte.
+  Nur kleine lokale Sprachmodelle (3–4 Mrd. Parameter) sind machbar, und die sind langsam.
+- **Keine Veröffentlichung ohne ausdrückliche Zustimmung:** kein GitHub-Remote, kein Push.
+- **Arbeitsweise:** Jeder Schritt wird ausführlich erklärt. Ein Commit pro
+  abgeschlossenem, funktionierendem Schritt.
+
+## Architektur
+
+```
+Quellen (Gesetz-XML, Website, PDF)
+   → Loader (einer pro Quellentyp) → einheitliches Format: Dokument(text, quelle, titel)
+   → in Abschnitte zerlegen → Embeddings → Vektordatenbank
+Frage → passende Abschnitte suchen → Frage + Abschnitte an Sprachmodell → Antwort mit Quellen
+```
+
+Zwei austauschbare Stellen ("Steckdosen"):
+1. **Loader:** Neue Quellentypen brauchen nur einen neuen Loader.
+2. **Sprachmodell:** Der Anbieter wird per Einstellung gewählt (z. B. `LLM_ANBIETER=ollama`).
+
+## Etappe 1: Grundgerüst und Daten ✅
+
+- [x] Schritt 1: Virtuelle Umgebung (`.venv`)
+- [x] Schritt 2: Ordnerstruktur (src-Layout) und `pyproject.toml`
+- [x] Schritt 3: Git-Repository und `.gitignore` (nur lokal)
+- [x] Schritt 4: Gesetzes-Loader (`loader/gesetz.py`), 105 Paragraphen BGB §§ 535–580a
+- [ ] Schritt 5: Tests mit `pytest` für den Loader; überflüssiges `import io` entfernen
+
+## Etappe 2: Suche und Antworten
+
+- [ ] Paragraphen in Abschnitte zerlegen (`zerlegen.py`); bei Gesetzen zunächst ein Paragraph = ein Abschnitt, lange Paragraphen ggf. nach Absätzen teilen
+- [ ] Lokales, mehrsprachiges Embedding-Modell auswählen (muss Deutsch können und auf der CPU laufen)
+- [ ] Vektordatenbank einrichten und Suche bauen (`suche.py`)
+- [ ] Sprachmodell-Steckdose (`llm/`) mit erstem Anbieter; Entscheidung: Ollama oder kostenloser API-Anbieter (aktuelle Limits prüfen)
+- [ ] Prompt: nur auf Basis der gefundenen Paragraphen antworten und Quellen nennen
+- [ ] Kommandozeilen-Programm: Frage eingeben → Antwort mit Quellen
+
+## Etappe 3: Evaluation
+
+- [ ] Testdatensatz: ca. 30 Fragen mit erwartetem Paragraphen und erwarteter Kernaussage (`evaluation/`)
+- [ ] Suche messen: Wie oft ist der richtige Paragraph unter den ersten 3 bzw. 5 Treffern?
+- [ ] Antworten messen: Ist die Antwort korrekt und nennt sie die richtige Quelle?
+- [ ] Mess-Skript, das alle Werte auf einen Blick ausgibt
+
+## Etappe 4: Verbessern und belegen
+
+- [ ] Varianten vergleichen: Abschnittsgrößen, Embedding-Modelle, Anzahl der Treffer
+- [ ] Reranking ausprobieren (Suchergebnisse nachsortieren)
+- [ ] Gliederung als Zusatzinfo nutzen (z. B. "Mietverhältnisse über Wohnraum")
+- [ ] Sprachmodelle vergleichen (lokal vs. API) und das Ergebnis dokumentieren
+- [ ] Jede Änderung mit Zahlen aus Etappe 3 belegen
+
+## Etappe 5: Erweiterung und Veröffentlichung
+
+- [ ] Website-Loader (`loader/website.py`): Link → Haupttext extrahieren (z. B. mit `trafilatura`)
+- [ ] Optional: PDF-Loader
+- [ ] Weboberfläche (Streamlit oder Gradio)
+- [ ] README: Problem, Architektur, Messergebnisse, nächste Schritte
+- [ ] Code-Qualität: Tests, Type Hints, Formatierung
+- [ ] Nur mit Zustimmung: GitHub-Repository (öffentlich/privat klären), Online-Demo (z. B. Hugging Face Spaces)
