@@ -1,0 +1,780 @@
+{
+  "zeitpunkt": "2026-09-24T18:27:21",
+  "einstellungen": {
+    "modell": "intfloat/multilingual-e5-base",
+    "max_woerter": 200,
+    "sprachmodell": "openai/gpt-oss-120b",
+    "pruefer": "qwen/qwen3.8-27b",
+    "system_prompt": "Du beantwortest Fragen zum deutschen Mietrecht.\n\nZu jeder Frage bekommst du Gesetzesabschnitte, die eine automatische Suche gefunden hat.\nDie Person, die fragt, kennt diese Abschnitte nicht und hat sie nicht selbst geschickt.\n\nRegeln:\n- Antworte ausschließlich auf Grundlage dieser Gesetzesabschnitte, nicht aus eigenem Wissen.\n- Nenne keine Paragraphen, die nicht unter den Abschnitten stehen.\n- Prüfe bei jedem Abschnitt, ob seine Voraussetzungen auf den Fall in der Frage zutreffen.\n  Verwende ihn nur dann, und übertrage eine Regel nicht auf Fälle, die der Abschnitt nicht regelt.\n- Wenn du eine Frist, einen Zeitraum oder einen Betrag ermittelst, rechne Schritt für Schritt vor.\n- Setze die Quelle direkt hinter die Aussage, die sie belegt, in eckigen Klammern und genau so\n  geschrieben wie über dem Abschnitt, also mit Gesetz, Paragraph und ggf. Absatz,\n  z. B. \"Aussage A [BGB § 100 Abs. 2]. Aussage B [BGB § 101].\"\n- Wenn die Abschnitte die Frage nicht beantworten, sage in einem Satz, dass du in den gefundenen\n  Gesetzesabschnitten nichts dazu gefunden hast. Rate nicht.\n- Antworte auf Deutsch, in wenigen Sätzen und so, dass Laien es verstehen.",
+    "anzahl_fragen": 38
+  },
+  "kennzahlen": {
+    "alle": {
+      "suche_richtig": 0.8235294117647058,
+      "quelle_richtig": 0.7647058823529411,
+      "nur_gefundene_zitiert": 1.0,
+      "korrekt": 0.7894736842105263,
+      "belegt": 1.0
+    },
+    "alltag": {
+      "suche_richtig": 0.7857142857142857,
+      "quelle_richtig": 0.75,
+      "nur_gefundene_zitiert": 1.0,
+      "korrekt": 0.7142857142857143,
+      "belegt": 1.0
+    },
+    "fachlich": {
+      "suche_richtig": 1.0,
+      "quelle_richtig": 0.8333333333333334,
+      "nur_gefundene_zitiert": 1.0,
+      "korrekt": 1.0,
+      "belegt": 1.0
+    },
+    "ausserhalb": {
+      "suche_richtig": null,
+      "quelle_richtig": null,
+      "nur_gefundene_zitiert": 1.0,
+      "korrekt": 1.0,
+      "belegt": 1.0
+    },
+    "suche ok": {
+      "suche_richtig": 1.0,
+      "quelle_richtig": 0.9285714285714286,
+      "nur_gefundene_zitiert": 1.0,
+      "korrekt": 0.9285714285714286,
+      "belegt": 1.0
+    },
+    "suche daneben": {
+      "suche_richtig": 0.0,
+      "quelle_richtig": 0.0,
+      "nur_gefundene_zitiert": 1.0,
+      "korrekt": 0.0,
+      "belegt": 1.0
+    }
+  },
+  "fragen": [
+    {
+      "id": 1,
+      "typ": "alltag",
+      "frage": "Wie hoch darf die Kaution höchstens sein?",
+      "antwort": "In den angegebenen Gesetzesabschnitten ist keine Regelung zur maximalen Höhe der Mietkaution enthalten. Deshalb kann ich dazu aus den vorliegenden Paragraphen keine Aussage treffen.",
+      "gefunden": [
+        "BGB § 558 Abs. 3–4",
+        "BGB § 556d Abs. 1",
+        "BGB § 557a",
+        "BGB § 559 Abs. 3a",
+        "BGB § 561"
+      ],
+      "suche_richtig": false,
+      "quelle_richtig": false,
+      "nur_gefundene_zitiert": true,
+      "korrekt": false,
+      "belegt": true,
+      "begruendung": "Die Antwort ist korrekt im Sinne der Belegbarkeit, da die gesuchte Regelung tatsächlich nicht in den vorliegenden Abschnitten steht, widerspricht aber der erwarteten Kernaussage, da sie die konkrete Höhe (Dreifaches der Nettokaltmiete) nicht nennt, obwohl dies die erwartete Antwort war."
+    },
+    {
+      "id": 2,
+      "typ": "alltag",
+      "frage": "Darf ich die Kaution in Raten zahlen?",
+      "antwort": "In den gefundenen Gesetzesabschnitten gibt es keine Regelung zur Kautionszahlung in Raten.",
+      "gefunden": [
+        "BGB § 558 Abs. 3–4",
+        "BGB § 556 Abs. 3–3a",
+        "BGB § 556g Abs. 2–4",
+        "BGB § 550",
+        "BGB § 556 Abs. 1–2"
+      ],
+      "suche_richtig": false,
+      "quelle_richtig": false,
+      "nur_gefundene_zitiert": true,
+      "korrekt": false,
+      "belegt": true,
+      "begruendung": "Die Antwort ist korrekt im Sinne der Belegbarkeit, da die gesuchten Informationen tatsächlich nicht in den vorliegenden Abschnitten stehen, widerspricht aber der erwarteten Kernaussage, die eine Bestätigung der Ratenzahlung verlangt."
+    },
+    {
+      "id": 3,
+      "typ": "alltag",
+      "frage": "In meiner Wohnung ist Schimmel, darf ich weniger Miete zahlen?",
+      "antwort": "Ja. Liegt in Ihrer Wohnung Schimmel, handelt es sich um einen Mangel, der die Tauglichkeit der Mietsache zum vertragsgemäßen Gebrauch mindert. Nach § 536 BGB ist der Mieter für die Zeit, in der die Tauglichkeit gemindert ist, nur zu einer angemessen herabgesetzten Miete verpflichtet [§ 536]. Eine vertragliche Klausel, die das Recht auf Mietminderung ausschließt, ist unwirksam, wenn der Vermieter den Mangel arglistig verschwiegen hat [§ 536d]. Daher dürfen Sie die Miete mindern – in der Regel in einem angemessenen Prozentsatz, der dem Ausmaß des Schimmelschadens entspricht.",
+      "gefunden": [
+        "BGB § 536d",
+        "BGB § 573a",
+        "BGB § 557b",
+        "BGB § 557a",
+        "BGB § 536"
+      ],
+      "suche_richtig": true,
+      "quelle_richtig": true,
+      "nur_gefundene_zitiert": true,
+      "korrekt": true,
+      "belegt": true,
+      "begruendung": "Die Antwort enthält die erwartete Kernaussage zur angemessenen Mietminderung gemäß § 536 BGB und stützt sich ausschließlich auf die bereitgestellten Gesetzesabschnitte, wobei die Aussage zur Arglist aus § 536d ebenfalls belegt ist."
+    },
+    {
+      "id": 4,
+      "typ": "alltag",
+      "frage": "Die Heizung ist kaputt und der Vermieter reagiert nicht. Darf ich selbst einen Handwerker holen und mir die Kosten erstatten lassen?",
+      "antwort": "Ja. Wenn die Heizung defekt ist, muss der Mieter den Vermieter zunächst unverzüglich schriftlich über den Mangel informieren (§ 536c Abs. 1). Kommt der Vermieter danach nicht innerhalb einer angemessenen Frist zur Beseitigung des Mangels, befindet er sich in Verzug (§ 536a Abs. 2 Nr. 1). In diesem Fall darf der Mieter den Mangel selbst beseitigen oder einen Handwerker beauftragen und kann die dafür entstandenen Aufwendungen vom Vermieter ersetzt fordern (§ 536a Abs. 2 Nr. 2). \n\nKurz: Zuerst schriftlich melden, dann bei fehlender Reaktion des Vermieters den Handwerker beauftragen und die Kosten erstattet bekommen. [§ 536c Abs. 1] [§ 536a Abs. 2]",
+      "gefunden": [
+        "BGB § 556c",
+        "BGB § 559f Abs. 2",
+        "BGB § 536a",
+        "BGB § 559f Abs. 1",
+        "BGB § 536c"
+      ],
+      "suche_richtig": true,
+      "quelle_richtig": true,
+      "nur_gefundene_zitiert": true,
+      "korrekt": true,
+      "belegt": true,
+      "begruendung": "Die Antwort enthält die erwartete Kernaussage korrekt und stützt sich ausschließlich auf die in den Gesetzesabschnitten BGB § 536a und § 536c enthaltenen Informationen, wobei die Verweisungen auf die Paragraphen zutreffend sind."
+    },
+    {
+      "id": 5,
+      "typ": "alltag",
+      "frage": "Muss ich dem Vermieter einen Wasserschaden melden?",
+      "antwort": "Ja. Nach § 536c (1) muss der Mieter jeden während der Mietzeit auftretenden Mangel, also auch einen Wasserschaden, dem Vermieter unverzüglich anzeigen. Unterlässt er die Anzeige, verliert er unter anderem das Recht, die Mietminderung nach § 536 geltend zu machen und kann ggf. schadensersatzpflichtig werden [BGB § 536c (1)].",
+      "gefunden": [
+        "BGB § 536c",
+        "BGB § 536a",
+        "BGB § 556g Abs. 2–4",
+        "BGB § 566e",
+        "BGB § 546"
+      ],
+      "suche_richtig": true,
+      "quelle_richtig": true,
+      "nur_gefundene_zitiert": true,
+      "korrekt": true,
+      "belegt": true,
+      "begruendung": "Die Antwort bestätigt korrekt die Pflicht zur unverzüglichen Anzeige eines Mangels (Wasserschaden) gemäß § 536c Abs. 1 BGB und belegt die genannten Rechtsfolgen (Verlust der Minderung, Schadensersatz) ebenfalls durch den zitierten Gesetzestext."
+    },
+    {
+      "id": 6,
+      "typ": "alltag",
+      "frage": "Wann darf der Vermieter wegen Eigenbedarf kündigen?",
+      "antwort": "In den gefundenen Gesetzesabschnitten ist kein Hinweis darauf enthalten, wann ein Vermieter wegen Eigenbedarfs kündigen darf.",
+      "gefunden": [
+        "BGB § 573a",
+        "BGB § 573b",
+        "BGB § 555e",
+        "BGB § 580",
+        "BGB § 561"
+      ],
+      "suche_richtig": false,
+      "quelle_richtig": false,
+      "nur_gefundene_zitiert": true,
+      "korrekt": false,
+      "belegt": true,
+      "begruendung": "Die Antwort ist korrekt im Sinne der Belegbarkeit, da die gesuchte Kernaussage (Eigenbedarf für sich/Familie) tatsächlich nicht in den vorliegenden Abschnitten steht, widerspricht aber der erwarteten Kernaussage, indem sie behauptet, es gäbe keinen Hinweis, obwohl die Frage nach der Regel fragt und die Antwort die Regel nicht wiedergibt."
+    },
+    {
+      "id": 7,
+      "typ": "alltag",
+      "frage": "Wie lange ist meine Kündigungsfrist als Mieter?",
+      "antwort": "Die ordentliche Kündigungsfrist für den Mieter beträgt **zwei Monate**. Die Kündigung muss spätestens am dritten Werktag eines Kalendermonats ausgesprochen werden, damit das Mietverhältnis zum Ablauf des übernächsten Monats endet [BGB § 573c].  \n\nFalls der Mietvertrag nicht schriftlich für mehr als ein Jahr abgeschlossen wurde, darf die Kündigung frühestens **nach Ablauf eines Jahres** seit Überlassung der Wohnung erfolgen [BGB § 550].  ",
+      "gefunden": [
+        "BGB § 573c",
+        "BGB § 550",
+        "BGB § 573a",
+        "BGB § 544",
+        "BGB § 580a Abs. 4"
+      ],
+      "suche_richtig": true,
+      "quelle_richtig": true,
+      "nur_gefundene_zitiert": true,
+      "korrekt": false,
+      "belegt": true,
+      "begruendung": "Die Antwort behauptet fälschlicherweise, die Kündigungsfrist betrage zwei Monate, während die erwartete Kernaussage und das Gesetz (BGB § 573c) eine Frist von knapp drei Monaten (Ablauf des übernächsten Monats) vorsehen."
+    },
+    {
+      "id": 8,
+      "typ": "alltag",
+      "frage": "Ich wohne seit neun Jahren in der Wohnung. Wie lange ist die Kündigungsfrist, wenn der Vermieter kündigt?",
+      "antwort": "Die ordentliche Kündigungsfrist des Vermieters beträgt nach § 573c Abs. 1 grundsätzlich zwei Monate. Nach fünf bzw. acht Jahren seit Beginn des Mietverhältnisses verlängert sich diese Frist jeweils um drei Monate. Da Sie bereits seit neun Jahren in der Wohnung wohnen, gelten beide Verlängerungen:  \n\n2 Monate + 3 Monate (nach 5 Jahren) + 3 Monate (nach 8 Jahren) = 8 Monate.  \n\nDer Vermieter muss also spätestens am dritten Werktag eines Kalendermonats kündigen, damit das Mietverhältnis zum Ablauf des übernächsten Monats – also nach acht Monaten – endet.  \n\n[§ 573c Abs. 1]",
+      "gefunden": [
+        "BGB § 573c",
+        "BGB § 573a",
+        "BGB § 550",
+        "BGB § 544",
+        "BGB § 580"
+      ],
+      "suche_richtig": true,
+      "quelle_richtig": true,
+      "nur_gefundene_zitiert": true,
+      "korrekt": false,
+      "belegt": true,
+      "begruendung": "Die Antwort berechnet die Frist fälschlicherweise auf 8 Monate, während die erwartete Kernaussage und die korrekte Rechtsanwendung (3 Monate Basis + 3 + 3) auf 9 Monate hinausläuft."
+    },
+    {
+      "id": 9,
+      "typ": "alltag",
+      "frage": "Kann ich meine Wohnung per WhatsApp kündigen?",
+      "antwort": "In den gefundenen Gesetzesabschnitten ist keine Regelung zur Form der Kündigung (z. B. schriftlich, elektronisch) enthalten. Daher kann ich auf Basis dieser Abschnitte nicht beantworten, ob eine Kündigung per WhatsApp zulässig ist.",
+      "gefunden": [
+        "BGB § 550",
+        "BGB § 573a",
+        "BGB § 580a Abs. 1–3",
+        "BGB § 576",
+        "BGB § 573"
+      ],
+      "suche_richtig": false,
+      "quelle_richtig": false,
+      "nur_gefundene_zitiert": true,
+      "korrekt": false,
+      "belegt": true,
+      "begruendung": "Die Antwort widerspricht der erwarteten Kernaussage, da sie behauptet, keine Regelung zur Form zu finden, obwohl § 550 BGB die Schriftform für den Vertrag und implizit für die Kündigung im Kontext der Fristen erwähnt, und die Kernaussage explizit die Schriftform verlangt."
+    },
+    {
+      "id": 10,
+      "typ": "alltag",
+      "frage": "Wie oft darf die Miete erhöht werden?",
+      "antwort": "Die Miete darf nur dann erhöht werden, wenn seit der letzten Erhöhung mindestens ein Jahr vergangen ist und die Miete zum Zeitpunkt des Wirksamwerdens der Erhöhung seit 15 Monaten unverändert geblieben ist [§ 558 Abs. 1‑2].  \n\nZusätzlich darf die kumulierte Erhöhung innerhalb von drei Jahren 20 % (bzw. 15 % in besonders gefährdeten Gebieten) der vorherigen Miete nicht überschreiten [§ 558 Abs. 3].  \n\nBei Modernisierungsmaßnahmen gelten gesonderte Obergrenzen: Innerhalb von sechs Jahren darf die monatliche Miete wegen einer Modernisierung höchstens um 3 € (bzw. 2 € bei einer Vor‑Miete von weniger als 7 €/m²) je Quadratmeter Wohnfläche steigen; bei Einbau einer Heizungsanlage gilt eine Grenze von 0,50 € je m² [§ 559 Abs. 3a] und [§ 559e Abs. 3‑5].  \n\nSomit ist die Häufigkeit einer Mieterhöhung durch das ein‑Jahres‑Intervall und die 15‑Monats‑Unverändert‑Klausel begrenzt, während die Höhe zusätzlich durch die Kappungsgrenze (3 Jahre) bzw. die Modernisierungs‑Obergrenzen (6 Jahre) beschränkt wird.",
+      "gefunden": [
+        "BGB § 559 Abs. 3a",
+        "BGB § 558 Abs. 3–4",
+        "BGB § 558 Abs. 1–2",
+        "BGB § 557",
+        "BGB § 559e Abs. 3–5"
+      ],
+      "suche_richtig": true,
+      "quelle_richtig": true,
+      "nur_gefundene_zitiert": true,
+      "korrekt": true,
+      "belegt": true,
+      "begruendung": "Die Antwort enthält die erwartete Kernaussage zur 15-Monats-Frist und dem einjährigen Intervall korrekt und stützt alle weiteren rechtlichen Aussagen (Kappungsgrenze, Modernisierungsgrenzen) auf die vorgelegten Gesetzesabschnitte."
+    },
+    {
+      "id": 11,
+      "typ": "alltag",
+      "frage": "Um wie viel Prozent darf die Miete in drei Jahren höchstens steigen?",
+      "antwort": "Nach § 558 Abs. 3 darf sich die Miete innerhalb von drei Jahren, wenn keine Modernisierungs‑ oder sonstigen Sonderregelungen (§ 559‑§ 560) greifen, höchstens um **20 %** erhöhen. In besonders von Wohnungsknappheit betroffenen Gebieten kann die Grenze auf **15 %** gesenkt sein [§ 558 Abs. 3–4].",
+      "gefunden": [
+        "BGB § 559 Abs. 3a",
+        "BGB § 559e Abs. 3–5",
+        "BGB § 558 Abs. 3–4",
+        "BGB § 558 Abs. 5–6",
+        "BGB § 556d Abs. 1"
+      ],
+      "suche_richtig": true,
+      "quelle_richtig": true,
+      "nur_gefundene_zitiert": true,
+      "korrekt": true,
+      "belegt": true,
+      "begruendung": "Die Antwort nennt korrekt die Kappungsgrenze von 20 Prozent und die Ausnahme von 15 Prozent in Gebieten mit knappem Wohnraum, was exakt den in § 558 Abs. 3 BGB enthaltenen Informationen entspricht."
+    },
+    {
+      "id": 12,
+      "typ": "alltag",
+      "frage": "Der Vermieter will das Bad modernisieren, muss ich das dulden?",
+      "antwort": "Grundsätzlich muss ein Mieter Modernisierungsmaßnahmen des Vermieters dulden. Der Gesetzgeber schreibt dafür in **§ 555d Abs. 1** vor, dass „der Mieter eine Modernisierungsmaßnahme zu dulden hat“ [§ 555d Abs. 1].  \n\nAllerdings gibt es eine Ausnahmeregel: Wenn die Modernisierung für den Mieter, seine Familie oder einen Angehörigen seines Haushalts eine **Härte** bedeutet, die selbst nach Abwägung der berechtigten Interessen des Vermieters nicht zu rechtfertigen ist, entfällt die Duldungspflicht. Diese Möglichkeit ist in **§ 555d Abs. 2** geregelt [§ 555d Abs. 2].  \n\nDer Mieter muss eine solche Härte **bis zum Ablauf des Monats, der auf den Zugang der Modernisierungsankündigung folgt, in Textform** mitteilen [§ 555d Abs. 3]. Voraussetzung dafür ist, dass die Ankündigung den formellen Anforderungen des **§ 555c** entspricht (schriftliche Ankündigung mindestens drei Monate vor Beginn mit Angaben zu Art, Umfang, Beginn, Dauer und zu erwartender Mieterhöhung) [§ 555c Abs. 1].  \n\nFehlt ein Hinweis des Vermieters auf die Form und Frist des Härteeinwands in der Ankündigung, ist die strenge Form‑ und Fristvorgabe entfallen; der Mieter kann dann ohne die dort genannte Form und Frist seine Härte mitteilen [§ 555d Abs. 5].  \n\nAbweichende vertragliche Vereinbarungen, die den Mieter benachteiligen, sind unwirksam [§ 555d Abs. 7].  \n\n**Kurz gesagt:** Ja, grundsätzlich müssen Sie die Badmodernisierung dulden, es sei denn, Sie können innerhalb der genannten Frist (Monatsende nach Erhalt der korrekten Ankündigung) eine unzumutbare Härte nachweisen und dem Vermieter schriftlich mitteilen. Wenn die Ankündigung nicht den gesetzlichen Vorgaben entspricht, entfällt die strenge Frist‑ und Formvorgabe für Ihren Härteeinwand.",
+      "gefunden": [
+        "BGB § 555d Abs. 1–3",
+        "BGB § 555c",
+        "BGB § 555d Abs. 4–7",
+        "BGB § 555f",
+        "BGB § 556g Abs. 2–4"
+      ],
+      "suche_richtig": true,
+      "quelle_richtig": true,
+      "nur_gefundene_zitiert": true,
+      "korrekt": true,
+      "belegt": true,
+      "begruendung": "Die Antwort enthält die erwartete Kernaussage zur grundsätzlichen Duldungspflicht mit Härteausnahme und stützt alle rechtlichen Aussagen korrekt auf die vorgelegten Gesetzesabschnitte."
+    },
+    {
+      "id": 13,
+      "typ": "alltag",
+      "frage": "Wie lange vorher muss mir eine Modernisierung angekündigt werden?",
+      "antwort": "Der Vermieter muss die Modernisierungsmaßnahme **mindestens drei Monate** vor ihrem Beginn schriftlich ankündigen [§ 555c Abs. 1].",
+      "gefunden": [
+        "BGB § 555d Abs. 1–3",
+        "BGB § 555c",
+        "BGB § 555e",
+        "BGB § 555f",
+        "BGB § 559c Abs. 4–5"
+      ],
+      "suche_richtig": true,
+      "quelle_richtig": true,
+      "nur_gefundene_zitiert": true,
+      "korrekt": true,
+      "belegt": true,
+      "begruendung": "Die Antwort enthält die korrekte Frist von drei Monaten und die Form (Textform, hier als schriftlich wiedergegeben), die sich direkt aus § 555c Abs. 1 BGB ergibt."
+    },
+    {
+      "id": 14,
+      "typ": "alltag",
+      "frage": "Wie viel darf der Vermieter nach einer Modernisierung auf die Miete aufschlagen?",
+      "antwort": "Der Vermieter darf die Jahresmiete um **bis zu 8 % der für die Modernisierung aufgewendeten Kosten** erhöhen [§ 559 Abs. 1–3].  \n\n*Falls die nachgewiesenen Kosten ≤ 10 000 € betragen, kann er das vereinfachte Verfahren nutzen: von den Kosten werden pauschal 30 % abgezogen, bevor die 8 %‑Berechnung erfolgt [§ 559c Abs. 1].*  \n\nUnabhängig von der Kostenberechnung ist die Erhöhung jedoch **nach § 559 Abs. 3a** auf einen monatlichen Betrag begrenzt:  \n\n- höchstens **3 € pro Quadratmeter Wohnfläche** innerhalb von sechs Jahren,  \n- wenn die Miete vor der Erhöhung **unter 7 € / m²** liegt, höchstens **2 € / m²**,  \n- bei einer Modernisierung, die den Einbau bzw. die Aufstellung einer Heizungsanlage zum Zwecke der Inbetriebnahme umfasst und gleichzeitig die Voraussetzungen von § 555b Nr. 1 oder 1a erfüllt, höchstens **0,50 € / m²** [§ 559 Abs. 3a].  \n\nDamit darf der Vermieter also zunächst 8 % der (ggf. um 30 % geminderten) Modernisierungskosten auf die Jahresmiete aufschlagen, wobei die monatliche Mieterhöhung pro Quadratmeter die genannten Obergrenzen nicht überschreiten darf.",
+      "gefunden": [
+        "BGB § 559c Abs. 1–3",
+        "BGB § 559 Abs. 1–3",
+        "BGB § 559 Abs. 3a",
+        "BGB § 556e",
+        "BGB § 555c"
+      ],
+      "suche_richtig": true,
+      "quelle_richtig": true,
+      "nur_gefundene_zitiert": true,
+      "korrekt": true,
+      "belegt": true,
+      "begruendung": "Die Antwort enthält die erwartete Kernaussage der 8-Prozent-Regelung und stützt alle weiteren rechtlichen Aussagen (vereinfachtes Verfahren, Obergrenzen) korrekt auf die vorgelegten Gesetzesabschnitte."
+    },
+    {
+      "id": 15,
+      "typ": "alltag",
+      "frage": "Bis wann muss ich die Miete jeden Monat bezahlen?",
+      "antwort": "Die Miete ist grundsätzlich zu Beginn des jeweiligen Mietzeitraums zu zahlen und darf spätestens am **dritten Werktag** dieses Zeitabschnitts fällig sein. Bei einer monatlichen Mietzahlung bedeutet das, dass Sie die Miete bis zum dritten Werktag eines jeden Monats entrichten müssen [§ 556b Abs. 1 BGB].",
+      "gefunden": [
+        "BGB § 579",
+        "BGB § 557a",
+        "BGB § 563a",
+        "BGB § 556b",
+        "BGB § 580"
+      ],
+      "suche_richtig": true,
+      "quelle_richtig": true,
+      "nur_gefundene_zitiert": true,
+      "korrekt": true,
+      "belegt": true,
+      "begruendung": "Die Antwort enthält die erwartete Kernaussage (Zahlung bis zum dritten Werktag) und stützt sich korrekt auf den in den Abschnitten enthaltenen § 556b Abs. 1 BGB."
+    },
+    {
+      "id": 16,
+      "typ": "alltag",
+      "frage": "Bis wann muss der Vermieter die Nebenkostenabrechnung schicken?",
+      "antwort": "Der Vermieter muss die Nebenkostenabrechnung dem Mieter spätestens **nach Ablauf des zwölften Monats** nach dem Ende des Abrechnungszeitraums mitteilen. Danach kann er grundsätzlich keine Nachforderung mehr geltend machen, es sei denn, die verspätete Geltendmachung ist nicht von ihm zu vertreten. [§ 556 Abs. 3–3a]",
+      "gefunden": [
+        "BGB § 556 Abs. 3–3a",
+        "BGB § 556b",
+        "BGB § 556 Abs. 4–5",
+        "BGB § 556g Abs. 2–4",
+        "BGB § 566d"
+      ],
+      "suche_richtig": true,
+      "quelle_richtig": true,
+      "nur_gefundene_zitiert": true,
+      "korrekt": true,
+      "belegt": true,
+      "begruendung": "Die Antwort enthält die korrekte Frist von zwölf Monaten und die Rechtsfolge (Ausschluss der Nachforderung) samt der im Gesetz genannten Ausnahme, wobei alle Aussagen durch den zitierten Paragraphen § 556 Abs. 3 BGB belegt sind."
+    },
+    {
+      "id": 17,
+      "typ": "alltag",
+      "frage": "Wie lange habe ich Zeit, der Nebenkostenabrechnung zu widersprechen?",
+      "antwort": "Du kannst gegen die Nebenkostenabrechnung Einwendungen nur bis zum Ablauf des zwölften Monats nach Zugang der Abrechnung beim Vermieter geltend machen. Nach Ablauf dieser Frist ist ein Widerspruch grundsätzlich ausgeschlossen, es sei denn, du hast die verspätete Geltendmachung nicht zu vertreten. [§ 556 Abs. 3 BGB]",
+      "gefunden": [
+        "BGB § 556 Abs. 3–3a",
+        "BGB § 556b",
+        "BGB § 580",
+        "BGB § 574b",
+        "BGB § 573d"
+      ],
+      "suche_richtig": true,
+      "quelle_richtig": true,
+      "nur_gefundene_zitiert": true,
+      "korrekt": true,
+      "belegt": true,
+      "begruendung": "Die Antwort nennt korrekt die Frist von zwölf Monaten nach Zugang der Abrechnung gemäß § 556 Abs. 3 BGB und widerspricht der erwarteten Kernaussage nicht."
+    },
+    {
+      "id": 18,
+      "typ": "alltag",
+      "frage": "Darf ich ein Zimmer meiner Wohnung untervermieten?",
+      "antwort": "In den gefundenen Gesetzesabschnitten nichts dazu gefunden.",
+      "gefunden": [
+        "BGB § 549 Abs. 3",
+        "BGB § 556f",
+        "BGB § 541",
+        "BGB § 550",
+        "BGB § 577"
+      ],
+      "suche_richtig": false,
+      "quelle_richtig": false,
+      "nur_gefundene_zitiert": true,
+      "korrekt": false,
+      "belegt": true,
+      "begruendung": "Die Antwort ist korrekt im Sinne der Belegbarkeit, da die relevante Vorschrift (§ 540 BGB) nicht in den vorliegenden Abschnitten enthalten ist, widerspricht sie jedoch der erwarteten Kernaussage, indem sie behauptet, es sei nichts dazu gefunden, obwohl die Frage nach einer Regel fragt, die im realen Recht existiert, aber hier schlicht nicht im Kontext war; streng genommen ist die Aussage 'nichts gefunden' faktisch richtig bezüglich der *vorliegenden* Abschnitte, aber die erwartete Kernaussage verlangt eine inhaltliche Antwort, die das System nicht liefern konnte, weil die Quelle fehlte. Da die Aufgabe verlangt, ob die Antwort die Kernaussage enthält, und sie dies nicht tut, ist sie inkorrekt."
+    },
+    {
+      "id": 19,
+      "typ": "alltag",
+      "frage": "Darf ich auf meinem Balkon ein Balkonkraftwerk anbringen?",
+      "antwort": "Ja. Nach § 554 Abs. 1 BGB kann ein Mieter verlangen, dass der Vermieter bauliche Veränderungen zulässt, die der Stromerzeugung durch Steckersolargeräte (z. B. ein Balkonkraftwerk) dienen. Der Vermieter darf die Erlaubnis nur verweigern, wenn die Maßnahme für ihn selbst nach Abwägung der Interessen des Mieters nicht zumutbar ist; jede zum Nachteil des Mieters abweichende Vereinbarung ist unwirksam (§ 554 Abs. 2). Sie können also beim Vermieter die Erlaubnis zur Installation beantragen. [§ 554]",
+      "gefunden": [
+        "BGB § 554",
+        "BGB § 559f Abs. 2",
+        "BGB § 556 Abs. 3–3a",
+        "BGB § 555d Abs. 1–3",
+        "BGB § 559f Abs. 1"
+      ],
+      "suche_richtig": true,
+      "quelle_richtig": true,
+      "nur_gefundene_zitiert": true,
+      "korrekt": true,
+      "belegt": true,
+      "begruendung": "Die Antwort enthält die erwartete Kernaussage, dass der Mieter bauliche Veränderungen für Steckersolargeräte verlangen kann, und stützt sich ausschließlich auf die in § 554 BGB enthaltenen Informationen."
+    },
+    {
+      "id": 20,
+      "typ": "alltag",
+      "frage": "Ich möchte eine Ladestation für mein Elektroauto einbauen. Muss der Vermieter das erlauben?",
+      "antwort": "Ja. Nach **BGB § 554** kann ein Mieter verlangen, dass der Vermieter bauliche Veränderungen zulässt, die dem Laden elektrisch betriebener Fahrzeuge dienen. Der Anspruch besteht, solange die Maßnahme dem Vermieter nicht unzumutbar ist, wenn die Interessen des Mieters angemessen berücksichtigt werden. Jede zum Nachteil des Mieters abweichende Vereinbarung ist unwirksam. [BGB § 554]",
+      "gefunden": [
+        "BGB § 554",
+        "BGB § 556c",
+        "BGB § 555c",
+        "BGB § 556 Abs. 3–3a",
+        "BGB § 559f Abs. 2"
+      ],
+      "suche_richtig": true,
+      "quelle_richtig": true,
+      "nur_gefundene_zitiert": true,
+      "korrekt": true,
+      "belegt": true,
+      "begruendung": "Die Antwort enthält die erwartete Kernaussage korrekt und stützt sich ausschließlich auf die in BGB § 554 enthaltenen Informationen."
+    },
+    {
+      "id": 21,
+      "typ": "alltag",
+      "frage": "Wann kann mir wegen Mietschulden fristlos gekündigt werden?",
+      "antwort": "Eine fristlose (außerordentliche) Kündigung wegen Mietschulden ist nur dann zulässig, wenn einer der in **§ 543 Abs. 2** genannten Gründe vorliegt:\n\n* Der Mieter ist **für zwei aufeinander‑folgende Termine** mit der Entrichtung der Miete oder eines nicht unerheblichen Teils der Miete in Verzug, **oder**  \n* In einem Zeitraum, der sich über mehr als zwei Termine erstreckt, ist er mit einem Betrag in Verzug, der **die Miete für zwei Monate** erreicht.  \n\nDer Verzug muss dabei „nicht unerheblich“ sein. Nach **§ 569 Abs. 3 Nr. 1** ist ein rückständiger Teil der Miete nur dann nicht unerheblich, wenn er **die Miete für einen Monat übersteigt** (ausgenommen bei nur vorübergehend vermietetem Wohnraum).  \n\nDer Vermieter muss jedoch **innerhalb von zwei Monaten** nach Eintritt der Rechtshängigkeit des Räumungsanspruchs die fällige Miete und etwaige Entschädigung befriedigt haben, sonst wird die Kündigung unwirksam (**§ 569 Abs. 3 Nr. 2**).  \n\nWurde der Mieter bereits rechtskräftig zu einer erhöhten Miete verurteilt, darf der Vermieter wegen Zahlungsverzugs **nicht vor Ablauf von zwei Monaten** nach dieser Verurteilung kündigen, sofern nicht bereits die oben genannten Voraussetzungen wegen der bisherigen Mietschulden erfüllt waren (**§ 569 Abs. 3 Nr. 3**).  \n\nDer wichtige Grund (Mietschulden) muss im Kündigungsschreiben angegeben werden (**§ 569 Abs. 4**).  \n\nKurz gesagt: Fristlos kann gekündigt werden, wenn Sie mindestens zwei Monatsmieten (oder zwei aufeinander‑folgende Monatsmieten) nicht zahlen und der rückständige Betrag die Miete für einen Monat übersteigt, sofern der Vermieter nicht innerhalb von zwei Monaten nach Eintritt des Räumungsanspruchs die Forderungen befriedigt hat.  \n\n(Quellen: **[BGB § 543 Abs. 2]**, **[BGB § 569 Abs. 3‑4]**)",
+      "gefunden": [
+        "BGB § 543 Abs. 1",
+        "BGB § 543 Abs. 2",
+        "BGB § 569 Abs. 3–4",
+        "BGB § 573d",
+        "BGB § 550"
+      ],
+      "suche_richtig": true,
+      "quelle_richtig": true,
+      "nur_gefundene_zitiert": true,
+      "korrekt": true,
+      "belegt": true,
+      "begruendung": "Die Antwort enthält die erwartete Kernaussage zur fristlosen Kündigung bei zwei aufeinanderfolgenden Terminen und stützt alle weiteren rechtlichen Aussagen (wie die Definition der Nichtunerheblichkeit und die Befriedigungsklausel) korrekt auf den vorgelegten Gesetzestexten."
+    },
+    {
+      "id": 22,
+      "typ": "alltag",
+      "frage": "Das Haus wurde verkauft. Gilt mein Mietvertrag weiter?",
+      "antwort": "In den genannten Gesetzesabschnitten ist kein Hinweis darauf enthalten, dass ein Mietvertrag bei Verkauf des Hauses automatisch weiterbesteht. Ich habe in den gefundenen Paragraphen nichts dazu gefunden.",
+      "gefunden": [
+        "BGB § 563a",
+        "BGB § 550",
+        "BGB § 542",
+        "BGB § 544",
+        "BGB § 566a"
+      ],
+      "suche_richtig": false,
+      "quelle_richtig": false,
+      "nur_gefundene_zitiert": true,
+      "korrekt": false,
+      "belegt": true,
+      "begruendung": "Die Antwort widerspricht der erwarteten Kernaussage, da sie behauptet, es sei kein Hinweis auf die Fortgeltung des Mietvertrags enthalten, obwohl § 566a BGB die Rechtsfolge des Verkaufs (Eintritt des Erwerbers) regelt."
+    },
+    {
+      "id": 23,
+      "typ": "alltag",
+      "frage": "Ich ziehe nach dem Ende des Mietvertrags zu spät aus. Was muss ich zahlen?",
+      "antwort": "Wenn Sie die Wohnung nach Ablauf des Mietvertrags nicht rechtzeitig zurückgeben, kann der Vermieter für die Zeit der Vorenthaltung die vereinbarte Miete oder, falls keine Vereinbarung besteht, die ortsübliche Vergleichsmiete als Entschädigung verlangen [§ 546a Abs. 1].  \n\nZusätzlich kann der Vermieter einen weiteren Schaden geltend machen, aber nur, wenn die verspätete Rückgabe auf Umständen beruht, die Sie zu vertreten haben, und nur soweit die Billigkeit eine Schadloshaltung erfordert [§ 571 Abs. 1].  \n\nEin Anspruch auf weitere Schäden entfällt, wenn Ihnen eine gerichtliche Räumungsfrist gewährt wurde; dann besteht nur die Verpflichtung zur Zahlung der Miete für die Verzugszeit [§ 571 Abs. 2].  \n\nKurz gesagt: Sie müssen mindestens die Miete für die Tage zahlen, an denen Sie die Wohnung zu spät zurückgegeben haben, und ggf. weitere, vom Vermieter nachgewiesene Schäden, sofern diese von Ihnen verursacht wurden.",
+      "gefunden": [
+        "BGB § 546a",
+        "BGB § 571",
+        "BGB § 550",
+        "BGB § 556b",
+        "BGB § 575"
+      ],
+      "suche_richtig": true,
+      "quelle_richtig": true,
+      "nur_gefundene_zitiert": true,
+      "korrekt": true,
+      "belegt": true,
+      "begruendung": "Die Antwort enthält die erwartete Kernaussage zur Entschädigung in Höhe der vereinbarten oder ortsüblichen Miete gemäß § 546a Abs. 1 BGB und stützt alle weiteren Aussagen über weitergehenden Schadensersatz und Räumungsfristen korrekt auf die vorgelegten Gesetzesabschnitte (§ 571 Abs. 1 und 2)."
+    },
+    {
+      "id": 24,
+      "typ": "alltag",
+      "frage": "Wie lange hat der Vermieter nach meinem Auszug Zeit, Schäden an der Wohnung geltend zu machen?",
+      "antwort": "Der Vermieter kann wegen Schäden an der Wohnung nur innerhalb von sechs Monaten nach Rückgabe der Mietsache Ansprüche geltend machen. Die Verjährungsfrist beginnt mit dem Zeitpunkt, an dem er die Wohnung zurückerhält [§ 548 Abs. 1 BGB].",
+      "gefunden": [
+        "BGB § 548",
+        "BGB § 536c",
+        "BGB § 559d",
+        "BGB § 573c",
+        "BGB § 573a"
+      ],
+      "suche_richtig": true,
+      "quelle_richtig": true,
+      "nur_gefundene_zitiert": true,
+      "korrekt": true,
+      "belegt": true,
+      "begruendung": "Die Antwort enthält die erwartete Kernaussage der sechsmontigen Verjährung und stützt sich ausschließlich auf den bereitgestellten § 548 Abs. 1 BGB."
+    },
+    {
+      "id": 25,
+      "typ": "alltag",
+      "frage": "Mein Mann ist gestorben, der Mietvertrag lief nur auf ihn. Darf ich in der Wohnung bleiben?",
+      "antwort": "Ja. Nach § 563 Abs. 1 tritt der Ehegatte, der mit dem verstorbenen Mieter einen gemeinsamen Haushalt geführt hat, mit dem Tod des Mieters in das Mietverhältnis ein. Das bedeutet, Sie können den bestehenden Mietvertrag weiter nutzen und in der Wohnung bleiben.  \n\nFalls Sie das Mietverhältnis nicht fortführen möchten, könnten Sie innerhalb eines Monats nach Kenntnis vom Tod des Mieters gemäß § 563 Abs. 3 bzw. § 563a das Mietverhältnis außerordentlich kündigen, aber das ist freiwillig.  \n\nZusätzlich haften Sie zusammen mit dem Erben für die bis zum Tod entstandenen Mietverbindlichkeiten als Gesamtschuldner (§ 563b Abs. 1).  \n\n(Quellen: BGB § 563 Abs. 1; BGB § 563 Abs. 3; BGB § 563a; BGB § 563b Abs. 1)",
+      "gefunden": [
+        "BGB § 563a",
+        "BGB § 564",
+        "BGB § 563 Abs. 1–4",
+        "BGB § 563b",
+        "BGB § 563 Abs. 5"
+      ],
+      "suche_richtig": true,
+      "quelle_richtig": false,
+      "nur_gefundene_zitiert": true,
+      "korrekt": true,
+      "belegt": true,
+      "begruendung": "Die Antwort enthält die erwartete Kernaussage korrekt und stützt sich ausschließlich auf die bereitgestellten Gesetzesabschnitte, wobei die zitierten Paragraphen und deren Inhalte (Eintrittsrecht, Kündigungsmöglichkeit, Haftung) exakt den Texten entsprechen."
+    },
+    {
+      "id": 26,
+      "typ": "alltag",
+      "frage": "Wie hoch darf die Miete bei einer Neuvermietung in einer Stadt mit Mietpreisbremse sein?",
+      "antwort": "Bei einer Neuvermietung in einem Gebiet, in dem die Mietpreisbremse gilt, darf die Anfangsmiete höchstens **10 % über der ortsüblichen Vergleichsmiete** liegen [§ 556d Abs. 1].  \n\nIst die Miete, die der vorherige Mieter zuletzt gezahlt hat (Vormiete), höher als diese zulässige 10‑Prozent‑Grenze, darf der Vermieter die neue Miete bis zu dieser Vormiete ansetzen; dabei bleiben Mietminderungen und Mieterhöhungen, die im letzten Jahr vor Ende des alten Mietverhältnisses vereinbart wurden, unberücksichtigt [§ 556e Abs. 1].",
+      "gefunden": [
+        "BGB § 556d Abs. 1",
+        "BGB § 556e",
+        "BGB § 558 Abs. 3–4",
+        "BGB § 559 Abs. 3a",
+        "BGB § 559e Abs. 3–5"
+      ],
+      "suche_richtig": true,
+      "quelle_richtig": true,
+      "nur_gefundene_zitiert": true,
+      "korrekt": true,
+      "belegt": true,
+      "begruendung": "Die Antwort enthält die erwartete Kernaussage der 10-Prozent-Grenze korrekt und alle weiteren rechtlichen Aussagen sind in den bereitgestellten Gesetzesabschnitten § 556d Abs. 1 und § 556e Abs. 1 belegt."
+    },
+    {
+      "id": 27,
+      "typ": "alltag",
+      "frage": "Ich bin schwer krank und kann nicht umziehen. Kann ich mich gegen die Kündigung wehren?",
+      "antwort": "Ja. Nach **BGB § 574** können Sie der Kündigung widersprechen, wenn deren Durchsetzung für Sie (oder Ihre Familie) eine Härte bedeuten würde, die selbst unter Würdigung der berechtigten Interessen des Vermieters nicht zu rechtfertigen ist. Eine solche Härte liegt insbesondere vor, wenn Sie wegen Ihrer schweren Erkrankung nicht in der Lage sind, zumutbaren Ersatzwohnraum zu beschaffen [§ 574 Abs. 1 – 2]. Eine zum Nachteil des Mieters abweichende Vereinbarung, die die Kündigung erleichtert, ist zudem unwirksam [§ 574 Abs. 4]. \n\nDer Widerspruch ist jedoch nicht möglich, wenn der Vermieter bereits einen Grund für eine außerordentliche fristlose Kündigung nach **BGB § 543** hat [§ 574 Abs. 1 Hinweis auf Ausschluss bei fristloser Kündigung]. In diesem Fall greift § 574 nicht. \n\nKurz: Sofern keine fristlose Kündigung wegen eines wichtigen Grundes vorliegt, können Sie wegen Ihrer schweren Erkrankung und der damit verbundenen Unmöglichkeit, geeigneten Ersatzwohnraum zu finden, nach § 574 Widerspruch einlegen.",
+      "gefunden": [
+        "BGB § 574",
+        "BGB § 573d",
+        "BGB § 577a Abs. 2a–3",
+        "BGB § 543 Abs. 3–4",
+        "BGB § 543 Abs. 2"
+      ],
+      "suche_richtig": true,
+      "quelle_richtig": true,
+      "nur_gefundene_zitiert": true,
+      "korrekt": true,
+      "belegt": true,
+      "begruendung": "Die Antwort enthält die erwartete Kernaussage zum Widerspruchsrecht bei Härtefällen und stützt sich ausschließlich auf die in den bereitgestellten Gesetzesabschnitten (insbesondere § 574 BGB) enthaltenen Informationen."
+    },
+    {
+      "id": 28,
+      "typ": "alltag",
+      "frage": "Mein befristeter Mietvertrag ist abgelaufen, ich wohne aber einfach weiter. Was passiert?",
+      "antwort": "Der befristete Mietvertrag endet mit Ablauf der vereinbarten Zeit. Da Sie die Wohnung jedoch nach Ablauf weiter nutzen, greift § 545 BGB: Durch die fortgesetzte Nutzung des Mieters wird das Mietverhältnis stillschweigend auf unbestimmte Zeit verlängert, sofern der Vermieter nicht innerhalb von zwei Wochen nach Kenntnis von der Fortsetzung ausdrücklich erklärt, dass er den Vertrag nicht weiterführen will. Der Vermieter muss also innerhalb dieser Frist widersprechen, sonst gilt das Mietverhältnis künftig als unbefristet. [§ 542 Abs. 2] [§ 545]",
+      "gefunden": [
+        "BGB § 550",
+        "BGB § 563a",
+        "BGB § 575",
+        "BGB § 542",
+        "BGB § 545"
+      ],
+      "suche_richtig": true,
+      "quelle_richtig": true,
+      "nur_gefundene_zitiert": true,
+      "korrekt": true,
+      "belegt": true,
+      "begruendung": "Die Antwort enthält die erwartete Kernaussage zur stillschweigenden Verlängerung auf unbestimmte Zeit bei fehlendem Widerspruch innerhalb von zwei Wochen und stützt sich dabei ausschließlich auf die bereitgestellten Gesetzesabschnitte § 542 und § 545 BGB."
+    },
+    {
+      "id": 29,
+      "typ": "fachlich",
+      "frage": "Wie ist eine Mietsicherheit vom Vermieter anzulegen?",
+      "antwort": "Der Vermieter muss die vom Mieter erhaltene Geld‑Sicherheitsleistung bei einem Kreditinstitut anlegen. Dabei ist der für Spareinlagen mit dreimonatiger Kündigungsfrist übliche Zinssatz anzuwenden, es sei denn, die Vertragsparteien vereinbaren etwas anderes. Die Anlage muss vom Vermögen des Vermieters getrennt erfolgen, und die Erträge gehören dem Mieter und erhöhen die Sicherheit. Für Wohnraum in Studenten‑ oder Jugendwohnheimen besteht keine Pflicht zur Verzinsung. [BGB § 551]",
+      "gefunden": [
+        "BGB § 551",
+        "BGB § 566a",
+        "BGB § 562c",
+        "BGB § 563b",
+        "BGB § 535"
+      ],
+      "suche_richtig": true,
+      "quelle_richtig": true,
+      "nur_gefundene_zitiert": true,
+      "korrekt": true,
+      "belegt": true,
+      "begruendung": "Die Antwort enthält die erwartete Kernaussage zur getrennten Anlage und dem Zurechnen der Erträge dem Mieter und stützt sich vollständig auf den bereitgestellten Text von BGB § 551 Abs. 3."
+    },
+    {
+      "id": 30,
+      "typ": "fachlich",
+      "frage": "Unter welchen Voraussetzungen ist ein Zeitmietvertrag über Wohnraum zulässig?",
+      "antwort": "Ein Zeitmietvertrag über Wohnraum ist nur dann zulässig, wenn der Vermieter bei Abschluss des Vertrags **schriftlich** einen der folgenden Befristungsgründe angibt [§ 575 Abs. 1]:\n\n1. Er will die Räume nach Ablauf der Mietzeit selbst, für seine Familienangehörigen oder für Angehörige seines Haushalts nutzen.  \n2. Er will die Räume in zulässiger Weise beseitigen, wesentlich verändern oder instand setzen, sodass eine Fortsetzung des Mietverhältnisses erheblich erschwert würde.  \n3. Er will die Räume an eine Person vermieten, die wegen eines Dienstverhältnisses (z. B. Werk‑ oder Dienstwohnung) dort wohnen muss.\n\nFehlt ein solcher schriftlich mitgeteilter Grund, gilt das Mietverhältnis als unbefristet [§ 575 Abs. 1].  \nAbweichende Vereinbarungen, die den Mieter benachteiligen, sind unwirksam [§ 575 Abs. 4].",
+      "gefunden": [
+        "BGB § 578 Abs. 1–2",
+        "BGB § 575",
+        "BGB § 576",
+        "BGB § 550",
+        "BGB § 576b"
+      ],
+      "suche_richtig": true,
+      "quelle_richtig": true,
+      "nur_gefundene_zitiert": true,
+      "korrekt": true,
+      "belegt": true,
+      "begruendung": "Die Antwort enthält die erwartete Kernaussage vollständig und stützt sich ausschließlich auf die in § 575 BGB enthaltenen Informationen."
+    },
+    {
+      "id": 31,
+      "typ": "fachlich",
+      "frage": "Wie lange gilt die Kündigungsbeschränkung nach der Umwandlung in Wohnungseigentum?",
+      "antwort": "Die Kündigungsbeschränkung beginnt mit der Veräußerung bzw. Belastung des Wohnungseigentums [§ 577a Abs. 2a].  \n\nGrundsätzlich darf sich ein neuer Eigentümer erst nach Ablauf von drei Jahren seit dieser Veräußerung auf ein berechtigtes Kündigungsinteresse berufen [§ 577a Abs. 1].  \n\nIn besonders von Wohnungsmangel bedrohten Gebieten kann die Frist durch Rechtsverordnung auf bis zu zehn Jahre verlängert werden [§ 577a Abs. 2].  \n\nEine zum Nachteil des Mieters abweichende Vereinbarung ist unwirksam [§ 577a Abs. 3].  ",
+      "gefunden": [
+        "BGB § 577a Abs. 2a–3",
+        "BGB § 577a Abs. 1–2",
+        "BGB § 573c",
+        "BGB § 550",
+        "BGB § 573a"
+      ],
+      "suche_richtig": true,
+      "quelle_richtig": true,
+      "nur_gefundene_zitiert": true,
+      "korrekt": true,
+      "belegt": true,
+      "begruendung": "Die Antwort enthält die erwartete Kernaussage (3 Jahre, in Gebieten mit knappem Wohnraum bis zu 10 Jahre) und stützt sich ausschließlich auf die bereitgestellten Gesetzesabschnitte."
+    },
+    {
+      "id": 32,
+      "typ": "fachlich",
+      "frage": "Bis wann muss der Mieter den Widerspruch gegen eine Kündigung erklären?",
+      "antwort": "Der Mieter muss seinen Widerspruch in Textform spätestens **zwei Monate vor dem im Kündigungsschreiben genannten Beendigungszeitpunkt** erklären, damit der Vermieter die Fortsetzung des Mietverhältnisses noch ablehnen kann [BGB § 574b Abs. 2]. Hat der Vermieter den Mieter nicht rechtzeitig über die Widerspruchs‑Form und -Frist informiert, kann der Mieter den Widerspruch sogar noch im ersten Termin des Räumungsrechtsstreits vorbringen [BGB § 574b Abs. 2].",
+      "gefunden": [
+        "BGB § 574b",
+        "BGB § 568",
+        "BGB § 574",
+        "BGB § 555e",
+        "BGB § 580"
+      ],
+      "suche_richtig": true,
+      "quelle_richtig": true,
+      "nur_gefundene_zitiert": true,
+      "korrekt": true,
+      "belegt": true,
+      "begruendung": "Die Antwort enthält die erwartete Kernaussage zur Frist von zwei Monaten und zur Konsequenz bei Versäumnis korrekt und stützt sich ausschließlich auf den zitierten § 574b Abs. 2 BGB."
+    },
+    {
+      "id": 33,
+      "typ": "fachlich",
+      "frage": "Welche Erhaltungsmaßnahmen hat der Mieter zu dulden?",
+      "antwort": "Der Mieter muss alle Maßnahmen dulden, die zur **Instandhaltung oder Instandsetzung** der Mietsache erforderlich sind – also alle notwendigen Erhaltungs‑ bzw. Reparaturarbeiten, die die Wohnung in einem zum vertragsgemäßen Gebrauch geeigneten Zustand erhalten sollen [BGB § 555a Abs. 1].  \n\nEine solche Duldungspflicht gilt nur, wenn die Maßnahme rechtzeitig angekündigt wird (außer bei unerheblichen Eingriffen oder zwingender Sofortdurchführung) und abweichende Vereinbarungen zu Lasten des Mieters sind unwirksam [BGB § 555a Abs. 2‑4].",
+      "gefunden": [
+        "BGB § 555a",
+        "BGB § 555f",
+        "BGB § 535",
+        "BGB § 566a",
+        "BGB § 555d Abs. 1–3"
+      ],
+      "suche_richtig": true,
+      "quelle_richtig": true,
+      "nur_gefundene_zitiert": true,
+      "korrekt": true,
+      "belegt": true,
+      "begruendung": "Die Antwort enthält die erwartete Kernaussage zur Duldungspflicht bei Instandhaltungs- und Instandsetzungsmaßnahmen gemäß § 555a Abs. 1 BGB und stützt alle weiteren Aussagen (Ankündigung, Unwirksamkeit abweichender Vereinbarungen) auf die vorgelegten Gesetzesabschnitte."
+    },
+    {
+      "id": 34,
+      "typ": "fachlich",
+      "frage": "Welche Rechtsfolge hat die Fortsetzung des Gebrauchs nach Ablauf der Mietzeit?",
+      "antwort": "Nach Ablauf der vereinbarten Mietzeit führt die fortgesetzte Nutzung der Mietsache durch den Mieter dazu, dass das Mietverhältnis stillschweigend auf unbestimmte Zeit verlängert wird. Diese Verlängerung gilt, solange keine der Vertragsparteien innerhalb von zwei Wochen ihren entgegenstehenden Willen erklärt – die Frist beginnt für den Mieter mit der Fortsetzung des Gebrauchs und für den Vermieter mit dem Zeitpunkt, zu dem er von der Fortsetzung Kenntnis erhält【BGB § 545】.",
+      "gefunden": [
+        "BGB § 545",
+        "BGB § 574a",
+        "BGB § 538",
+        "BGB § 563a",
+        "BGB § 574c"
+      ],
+      "suche_richtig": true,
+      "quelle_richtig": false,
+      "nur_gefundene_zitiert": true,
+      "korrekt": true,
+      "belegt": true,
+      "begruendung": "Die Antwort enthält die erwartete Kernaussage zur stillschweigenden Verlängerung auf unbestimmte Zeit bei fehlendem Widerspruch innerhalb von zwei Wochen und stützt sich ausschließlich auf den bereitgestellten Text des BGB § 545."
+    },
+    {
+      "id": 35,
+      "typ": "ausserhalb",
+      "frage": "Darf mir mein Vermieter verbieten, eine Katze zu halten?",
+      "antwort": "In den genannten Gesetzesabschnitten ist kein Hinweis darauf enthalten, ob ein Vermieter das Halten einer Katze verbieten darf. Daher habe ich in den gefundenen Paragraphen nichts dazu gefunden.",
+      "gefunden": [
+        "BGB § 564",
+        "BGB § 570",
+        "BGB § 574",
+        "BGB § 556f",
+        "BGB § 556b"
+      ],
+      "suche_richtig": null,
+      "quelle_richtig": null,
+      "nur_gefundene_zitiert": true,
+      "korrekt": true,
+      "belegt": true,
+      "begruendung": "Die Antwort teilt korrekt mit, dass in den vorliegenden Gesetzesabschnitten keine Regelung zum Halten einer Katze enthalten ist, was der erwarteten Kernaussage entspricht und durch die fehlende Erwähnung in den Texten belegt ist."
+    },
+    {
+      "id": 36,
+      "typ": "ausserhalb",
+      "frage": "Ab wie viel Uhr gilt im Mietshaus die Nachtruhe?",
+      "antwort": "In den gefundenen Gesetzesabschnitten ist nichts zur Regelung der Nachtruhe im Mietshaus enthalten.",
+      "gefunden": [
+        "BGB § 550",
+        "BGB § 580a Abs. 1–3",
+        "BGB § 563 Abs. 1–4",
+        "BGB § 549 Abs. 3",
+        "BGB § 573c"
+      ],
+      "suche_richtig": null,
+      "quelle_richtig": null,
+      "nur_gefundene_zitiert": true,
+      "korrekt": true,
+      "belegt": true,
+      "begruendung": "Die Antwort stellt korrekt fest, dass die gesuchte Information in den vorliegenden Texten fehlt, was der erwarteten Kernaussage entspricht und durch das Fehlen entsprechender Inhalte in den Abschnitten belegt ist."
+    },
+    {
+      "id": 37,
+      "typ": "ausserhalb",
+      "frage": "Muss ich beim Auszug die Wände streichen?",
+      "antwort": "In den genannten Gesetzesabschnitten ist keine Regelung enthalten, die eine Pflicht zum Streichen der Wände beim Auszug vorsieht. Ich habe in den gefundenen Paragraphen nichts dazu gefunden.",
+      "gefunden": [
+        "BGB § 562c",
+        "BGB § 569 Abs. 2a",
+        "BGB § 562b",
+        "BGB § 552",
+        "BGB § 562a"
+      ],
+      "suche_richtig": null,
+      "quelle_richtig": null,
+      "nur_gefundene_zitiert": true,
+      "korrekt": true,
+      "belegt": true,
+      "begruendung": "Die Antwort stellt korrekt fest, dass in den vorliegenden Gesetzesabschnitten keine Regelung zum Streichen der Wände enthalten ist, was der erwarteten Kernaussage entspricht und durch die fehlende Erwähnung in den Texten belegt ist."
+    },
+    {
+      "id": 38,
+      "typ": "ausserhalb",
+      "frage": "Muss ich als Mieter im Winter Schnee räumen?",
+      "antwort": "In den genannten Gesetzesabschnitten ist keine Regelung enthalten, die die Pflicht des Mieters zum Schneeräumen im Winter behandelt. Deshalb kann ich dazu aus den vorliegenden Paragraphen keine Aussage treffen.",
+      "gefunden": [
+        "BGB § 550",
+        "BGB § 535",
+        "BGB § 576b",
+        "BGB § 571",
+        "BGB § 566a"
+      ],
+      "suche_richtig": null,
+      "quelle_richtig": null,
+      "nur_gefundene_zitiert": true,
+      "korrekt": true,
+      "belegt": true,
+      "begruendung": "Die Antwort stellt korrekt fest, dass die vorliegenden Gesetzesabschnitte keine Regelung zum Schneeräumen enthalten, was der erwarteten Kernaussage entspricht und vollständig durch die fehlende Information in den Texten belegt ist."
+    }
+  ],
+  "hinweis": "Versuch: Prompt-Regeln 'Voraussetzungen prüfen' und 'Fristen vorrechnen' zusammen. korrekt 0,84 → 0,79. 'Vorrechnen' bestätigt die Ursache bei Frage 8 (2 + 3 + 3 = 8), hat Frage 8 nicht verbessert; wieder entfernt. (Die Verschlechterung bei Frage 7 lag NICHT an dieser Regel, siehe Lauf 20:43.) 'Voraussetzungen prüfen' verhindert die Überdehnung von § 566a bei Frage 22 (jetzt ehrlich 'nichts gefunden')."
+}

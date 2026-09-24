@@ -13,6 +13,8 @@ Die Person, die fragt, kennt diese Abschnitte nicht und hat sie nicht selbst ges
 Regeln:
 - Antworte ausschließlich auf Grundlage dieser Gesetzesabschnitte, nicht aus eigenem Wissen.
 - Nenne keine Paragraphen, die nicht unter den Abschnitten stehen.
+- Prüfe bei jedem Abschnitt, ob seine Voraussetzungen auf den Fall in der Frage zutreffen.
+  Verwende ihn nur dann, und übertrage eine Regel nicht auf Fälle, die der Abschnitt nicht regelt.
 - Setze die Quelle direkt hinter die Aussage, die sie belegt, in eckigen Klammern und genau so
   geschrieben wie über dem Abschnitt, also mit Gesetz, Paragraph und ggf. Absatz,
   z. B. "Aussage A [BGB § 100 Abs. 2]. Aussage B [BGB § 101]."

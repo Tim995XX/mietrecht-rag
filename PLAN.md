@@ -72,7 +72,11 @@ Fehleranalyse aus Etappe 3 (Ursache → Lösung):
 - **Rechenfehler** 8 statt 9 Monate (Frage 8): Modell setzt „zum Ablauf des übernächsten Monats“ als 2 statt knapp 3 Monate an → Prompt „Fristen Schritt für Schritt vorrechnen“; Erläuterung im Register
 - **Prüfer** übernimmt die Deutung der Antwort → jede Aussage einzeln mit Fundstelle prüfen lassen
 
-- [ ] **Schritt 1: Prompt-Regeln** „Voraussetzungen jedes Abschnitts prüfen, Regeln nicht auf andere Fälle übertragen“ und „Fristen/Beträge Schritt für Schritt vorrechnen“; voller Lauf über alle 38 Fragen (Gefahr: Übervorsicht)
+- [x] **Schritt 1: Prompt-Regeln**
+  - „Fristen vorrechnen“: bestätigt die Ursache bei Frage 8 (Rechnung „2 + 3 + 3 = 8“), behebt sie aber nicht → wieder entfernt
+  - „Voraussetzungen prüfen“: **behalten**. Wiederholungstest je 4×: Frage 22 überdehnt § 566a ohne Regel 2/4, mit Regel 0/4; Frage 7 ohne Regel 4/4 „nichts gefunden“ (obwohl § 573c vorlag), mit Regel 4/4 § 573c angewendet, aber mit „zwei Monaten“ (Wissenslücke → Erläuterungsregister)
+  - Volle Läufe: korrekt 0,84 (Ausgangswert) → 0,79 (beide Regeln) → 0,78 (nur Voraussetzungen). Der Unterschied liegt in der Streuung: Frage 7 lieferte im Ausgangslauf zufällig „drei Monate“
+  - **Methodische Erkenntnis:** Einzelne Läufe streuen um mehrere Fragen, trotz `temperature: 0`. Für Vergleiche jede Variante mehrmals laufen lassen (z. B. 3×) und Mittelwert samt Spannweite angeben; nur deutlich größere Unterschiede zählen
 - [ ] **Schritt 2: Synonymliste** Alltagswort → Gesetzeswort (Kaution → Mietsicherheit, Nebenkosten → Betriebskosten, …)
   - Unabhängig vom Fragenkatalog erstellen (sonst Überanpassung an die Testfragen)
   - Zwei Varianten vergleichen: (a) Frage vor der Suche erweitern, (b) Abschnitte beim Einbetten um Stichwörter ergänzen
@@ -88,7 +92,8 @@ Fehleranalyse aus Etappe 3 (Ursache → Lösung):
 - [ ] Stärkere Embedding-Modelle vergleichen (z. B. `BAAI/bge-m3`)
 - [ ] Gliederung als Zusatzinfo nutzen (z. B. "Mietverhältnisse über Wohnraum")
 - [ ] Sprachmodelle vergleichen (lokal vs. API) und das Ergebnis dokumentieren
-- [ ] Jede Änderung mit Zahlen aus Etappe 3 belegen
+- [ ] Jede Änderung mit Zahlen aus Etappe 3 belegen, **mit mehreren Läufen je Variante** (Streuung!)
+- [ ] Mess-Skript erweitern: `--wiederholungen N`, Ausgabe Mittelwert und Spannweite
 
 ## Etappe 5: Erweiterung und Veröffentlichung
 
