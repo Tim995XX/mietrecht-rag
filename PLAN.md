@@ -49,8 +49,9 @@ Zwei austauschbare Stellen ("Steckdosen"):
 
 ## Etappe 3: Evaluation
 
-- [ ] Testdatensatz: ca. 30 Fragen mit erwartetem Paragraphen und erwarteter Kernaussage (`evaluation/`)
-- [ ] Suche messen: Wie oft ist der richtige Paragraph unter den ersten 3 bzw. 5 Treffern?
+- [x] Testdatensatz `evaluation/fragen.json`: 38 Fragen (28 Alltagssprache, 6 Fachsprache, 4 außerhalb des BGB-Mietrechts) mit erwarteten Paragraphen und am Gesetzestext geprüfter Kernaussage
+- [x] Suche messen (`python -m rag_projekt.evaluation suche`): Treffer@1/3/5 und MRR, getrennt nach Alltags- und Fachsprache; Ergebnisse in `evaluation/ergebnisse/`
+  - **Ausgangswert** (e5-base, 200 Wörter, Titel eingebettet): Treffer@5 = 0,82 (Alltag 0,79, Fach 1,00), MRR = 0,64. Nicht gefunden: Kaution (2×), Eigenbedarf (Platz 8), Kündigung per WhatsApp, Untervermietung, Hausverkauf
 - [ ] Antworten messen: Ist die Antwort korrekt und nennt sie die richtige Quelle?
   - Zitate tolerant auf Paragraphen-Ebene auswerten (mit/ohne „BGB“, beliebige Leerzeichen, mit/ohne Absatz)
   - Zusätzlich messen: Ist jede Aussage durch die mitgeschickten Abschnitte gedeckt? (Aussagen aus eigenem Wissen erkennen)
