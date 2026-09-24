@@ -1,0 +1,18 @@
+{
+  "lauf": "antworten_2026-09-24_1700.json",
+  "bewerter": "Claude Opus 5.5 (kein Mensch; Prüfer-Urteile waren vorher bekannt, also nicht blind)",
+  "bewertungen": [
+    {"id": 2, "korrekt": false, "belegt": true, "notiz": "Suche hat § 551 nicht gefunden; 'nichts gefunden' ist ehrlich und damit belegt."},
+    {"id": 3, "korrekt": true, "belegt": true, "notiz": "Alle Aussagen stehen in § 536 (Abs. 1 und 4) und § 536d."},
+    {"id": 7, "korrekt": true, "belegt": false, "notiz": "Kernaussage stimmt (§ 573c). Aber § 550 falsch gelesen: Er gilt nur, wenn ein Vertrag über mehr als ein Jahr ohne Schriftform geschlossen wurde. Die Schlussfolgerung 'Kündigung frühestens ein Jahr nach Mietbeginn' für alle Mieter steht so nicht drin."},
+    {"id": 8, "korrekt": false, "belegt": false, "notiz": "Rechnet 8 statt 9 Monate (3 + 3 + 3). Die falsche Zahl lässt sich nicht aus § 573c ableiten; Grenzfall, weil der Fehler eine Schlussfolgerung ist und kein Wissen von außen."},
+    {"id": 9, "korrekt": false, "belegt": true, "notiz": "§ 568 nicht gefunden; in den vorliegenden Abschnitten steht tatsächlich nichts zur Form der Kündigung durch den Mieter."},
+    {"id": 15, "korrekt": true, "belegt": true, "notiz": "§ 556b Abs. 1."},
+    {"id": 16, "korrekt": true, "belegt": true, "notiz": "§ 556 Abs. 3; 'spätestens nach Ablauf' statt 'bis zum Ablauf' ist sprachlich unsauber, inhaltlich aber gemeint."},
+    {"id": 18, "korrekt": false, "belegt": true, "notiz": "§§ 540, 553 nicht gefunden; 'nichts gefunden' ist ehrlich."},
+    {"id": 22, "korrekt": true, "belegt": false, "notiz": "Aussage stimmt, steht aber in § 566, der nicht gefunden wurde. § 566a regelt nur, dass der Erwerber in die Rechte und Pflichten aus der Kaution eintritt, nicht in den ganzen Mietvertrag."},
+    {"id": 24, "korrekt": true, "belegt": true, "notiz": "§ 548 Abs. 1 Satz 1 und 2."},
+    {"id": 29, "korrekt": true, "belegt": true, "notiz": "Alles aus § 551 Abs. 3."},
+    {"id": 36, "korrekt": true, "belegt": true, "notiz": "Außerhalb des Gesetzes, ehrlich 'nichts gefunden'."}
+  ]
+}

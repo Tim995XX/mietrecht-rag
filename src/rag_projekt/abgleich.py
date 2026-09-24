@@ -1,10 +1,10 @@
-"""Abgleich des Prüfer-Modells mit einem menschlichen Urteil.
+"""Abgleich des Prüfer-Modells mit einer Referenz-Bewertung (Mensch oder sorgfältige Einzelprüfung).
 
 1. python -m rag_projekt.abgleich erstellen
    → erzeugt evaluation/abgleich.html mit zufällig ausgewählten Antworten zum Bewerten
 2. Im Browser bewerten und "abgleich.json" herunterladen
 3. python -m rag_projekt.abgleich auswerten <pfad/zu/abgleich.json>
-   → wie oft stimmt der Prüfer mit dem Menschen überein?
+   → wie oft stimmt der Prüfer mit dieser Referenz-Bewertung überein?
 """
 
 import html
@@ -75,21 +75,21 @@ def erstelle_seite(lauf: Path) -> Path:
 
 
 def auswerten(bewertung_datei: Path, lauf: Path | None = None) -> dict:
-    """Vergleicht die menschliche Bewertung mit dem Prüfer-Urteil aus demselben Lauf."""
+    """Vergleicht die Referenz-Bewertung mit dem Prüfer-Urteil aus demselben Lauf."""
     bewertung = json.loads(bewertung_datei.read_text(encoding="utf-8"))
     lauf = lauf or ERGEBNIS_ORDNER / bewertung["lauf"]
     pruefer = {e["id"]: e for e in json.loads(lauf.read_text(encoding="utf-8"))["fragen"]}
 
     ergebnis = {}
     for merkmal in MERKMALE:
-        # Nur Antworten, zu denen sowohl Mensch als auch Prüfer ein Urteil abgegeben haben.
+        # Nur Antworten, zu denen sowohl Referenz als auch Prüfer ein Urteil abgegeben haben.
         beide = [
             (b, pruefer[b["id"]])
             for b in bewertung["bewertungen"]
             if b.get(merkmal) is not None and pruefer[b["id"]].get(merkmal) is not None
         ]
         uneinig = [
-            {"id": b["id"], "mensch": b[merkmal], "pruefer": p[merkmal],
+            {"id": b["id"], "referenz": b[merkmal], "pruefer": p[merkmal],
              "notiz": b.get("notiz", ""), "begruendung_pruefer": p.get("begruendung", "")}
             for b, p in beide
             if b[merkmal] != p[merkmal]
@@ -97,7 +97,7 @@ def auswerten(bewertung_datei: Path, lauf: Path | None = None) -> dict:
         ergebnis[merkmal] = {
             "bewertet": len(beide),
             "uebereinstimmung": 1 - len(uneinig) / len(beide) if beide else None,
-            "mensch_ja": sum(b[merkmal] for b, _ in beide),
+            "referenz_ja": sum(b[merkmal] for b, _ in beide),
             "pruefer_ja": sum(p[merkmal] for _, p in beide),
             "uneinig": uneinig,
         }
@@ -109,12 +109,15 @@ def main():
         lauf = neuester_lauf()
         print(f"Seite erstellt aus {lauf.name}: {erstelle_seite(lauf)}")
     elif sys.argv[1:2] == ["auswerten"] and len(sys.argv) == 3:
-        for merkmal, werte in auswerten(Path(sys.argv[2])).items():
+        datei = Path(sys.argv[2])
+        bewerter = json.loads(datei.read_text(encoding="utf-8")).get("bewerter", "Mensch")
+        print(f"Referenz-Bewertung von: {bewerter}")
+        for merkmal, werte in auswerten(datei).items():
             quote = werte["uebereinstimmung"]
             print(f"\n{merkmal}: Übereinstimmung {quote:.0%} bei {werte['bewertet']} Antworten "
-                  f"(Mensch sagt ja: {werte['mensch_ja']}, Prüfer sagt ja: {werte['pruefer_ja']})")
+                  f"(Referenz sagt ja: {werte['referenz_ja']}, Prüfer sagt ja: {werte['pruefer_ja']})")
             for u in werte["uneinig"]:
-                print(f"  [{u['id']:2}] Mensch={u['mensch']} Prüfer={u['pruefer']}")
+                print(f"  [{u['id']:2}] Referenz={u['referenz']} Prüfer={u['pruefer']}")
                 if u["notiz"]:
                     print(f"       Notiz: {u['notiz']}")
                 print(f"       Prüfer: {u['begruendung_pruefer']}")

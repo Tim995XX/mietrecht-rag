@@ -58,7 +58,11 @@ Zwei austauschbare Stellen ("Steckdosen"):
   - Laufzeit: 38 Fragen ≈ 20 Minuten (76 Anfragen, Groq-Minutenlimit)
   - **Ausgangswert** (Lauf 2026-09-24 17:00): korrekt 0,84 (Alltag 0,79, Fach 1,00, außerhalb 1,00), richtige Quelle 0,79, nur vorliegende Quellen zitiert 1,00. Liegt der richtige Abschnitt vor, ist die Antwort zu 96 % korrekt; fehlt er, nur zu 17 % → **die Suche ist der Engpass**
   - **Grenzen des Prüfers:** „belegt“ = 1,00 ist zu optimistisch. Stichprobe (7 Antworten) fand 2 übersehene Fälle: Frage 21 verdreht die Schonfrist aus § 569, Frage 22 verallgemeinert § 566a (Kaution) zu „Kauf bricht nicht Miete“. Frage 8: Modell rechnet 8 statt 9 Monate (vom Prüfer erkannt)
-- [ ] Prüfer gegen menschliches Urteil abgleichen: Nutzer bewertet ~10–15 Antworten selbst, Übereinstimmung mit dem Prüfer ausrechnen; ggf. Prüfer-Prompt verschärfen (jede Aussage einzeln prüfen)
+- [x] Prüfer abgleichen (`python -m rag_projekt.abgleich erstellen|auswerten`): 12 zufällig gewählte Antworten (Startwert 42), Bewertungsseite `evaluation/abgleich.html`
+  - Referenz-Bewertung durch Claude (`evaluation/abgleich_claude.json`, **kein Mensch**, nicht blind): **korrekt 100 %** Übereinstimmung, **belegt nur 75 %**. Der Prüfer sagt bei „belegt“ immer ja; übersehen: Frage 7 (§ 550 falsch verallgemeinert), 8 (8 statt 9 Monate), 22 (§ 566a zu „Kauf bricht nicht Miete“ verallgemeinert). Bei 22 übernimmt der Prüfer sogar die falsche Deutung der Antwort
+  - Folgerung: „korrekt“ ist verlässlich, „belegt“ überschätzt die Belegtheit deutlich (Referenz: 9/12 belegt, Prüfer: 12/12)
+- [ ] Offen: Nutzer prüft die 3 strittigen Fälle (7, 8, 22) selbst
+- [ ] Optional: Prüfer-Prompt verschärfen (jede Aussage einzeln mit Fundstelle auflisten lassen) und gegen die Referenz-Bewertung erneut abgleichen
 - [x] Mess-Skript, das alle Werte auf einen Blick ausgibt (Tabelle nach Gruppen, Ergebnisse als JSON in `evaluation/ergebnisse/`)
 
 ## Etappe 4: Verbessern und belegen
