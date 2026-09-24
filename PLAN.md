@@ -37,7 +37,7 @@ Zwei austauschbare Stellen ("Steckdosen"):
 
 ## Etappe 2: Suche und Antworten
 
-- [ ] Paragraphen in Abschnitte zerlegen (`zerlegen.py`); bei Gesetzen zunächst ein Paragraph = ein Abschnitt, lange Paragraphen ggf. nach Absätzen teilen
+- [x] Paragraphen in Abschnitte zerlegen (`zerlegen.py`): bis 200 Wörter ein Paragraph = ein Abschnitt, längere an Absätzen „(n)“ geteilt und wieder gruppiert; 105 Paragraphen → 129 Abschnitte, Quelle z. B. „BGB § 569 Abs. 1–2“
 - [ ] Lokales, mehrsprachiges Embedding-Modell auswählen (muss Deutsch können und auf der CPU laufen)
 - [ ] Vektordatenbank einrichten und Suche bauen (`suche.py`)
 - [ ] Sprachmodell-Steckdose (`llm/`) mit erstem Anbieter; Entscheidung: Ollama oder kostenloser API-Anbieter (aktuelle Limits prüfen)
