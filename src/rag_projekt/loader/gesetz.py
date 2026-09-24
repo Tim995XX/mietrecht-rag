@@ -4,7 +4,6 @@ Jedes Gesetz gibt es dort als ZIP-Datei mit einer XML-Datei darin,
 z. B. https://www.gesetze-im-internet.de/bgb/xml.zip
 """
 
-import io
 import re
 import xml.etree.ElementTree as ET
 import zipfile

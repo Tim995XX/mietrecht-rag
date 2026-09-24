@@ -33,7 +33,7 @@ Zwei austauschbare Stellen ("Steckdosen"):
 - [x] Schritt 2: Ordnerstruktur (src-Layout) und `pyproject.toml`
 - [x] Schritt 3: Git-Repository und `.gitignore` (nur lokal)
 - [x] Schritt 4: Gesetzes-Loader (`loader/gesetz.py`), 105 Paragraphen BGB §§ 535–580a
-- [ ] Schritt 5: Tests mit `pytest` für den Loader; überflüssiges `import io` entfernen
+- [x] Schritt 5: Tests mit `pytest` für den Loader (`tests/test_gesetz.py`, 9 Tests); überflüssiges `import io` entfernt
 
 ## Etappe 2: Suche und Antworten
 
@@ -61,6 +61,7 @@ Zwei austauschbare Stellen ("Steckdosen"):
 
 ## Etappe 5: Erweiterung und Veröffentlichung
 
+- [ ] Falls weitere Gesetzesbereiche dazukommen: Paragraphen mit Text „(weggefallen)“ herausfiltern (im BGB 17 Stück, keiner in §§ 535–580a)
 - [ ] Website-Loader (`loader/website.py`): Link → Haupttext extrahieren (z. B. mit `trafilatura`)
 - [ ] Optional: PDF-Loader
 - [ ] Weboberfläche (Streamlit oder Gradio)
