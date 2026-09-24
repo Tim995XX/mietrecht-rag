@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prüfer-Abgleich</title>
+<style>
+  :root { --grund: #f7f6f3; --karte: #ffffff; --text: #1f1f1f; --leise: #666; --rand: #ddd;
+          --akzent: #2f5d8a; --antwort: #eef3f8; }
+  @media (prefers-color-scheme: dark) {
+    :root { --grund: #161616; --karte: #202020; --text: #e8e8e8; --leise: #a0a0a0; --rand: #3a3a3a;
+            --akzent: #8db4dc; --antwort: #1d2733; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--grund); color: var(--text);
+         font: 16px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  main { max-width: 760px; margin: 0 auto; padding: 24px 16px 96px; }
+  h1 { font-size: 1.5rem; margin: 0 0 8px; }
+  .einleitung { color: var(--leise); }
+  .einleitung dt { font-weight: 600; color: var(--text); }
+  .karte { background: var(--karte); border: 1px solid var(--rand); border-radius: 10px;
+           padding: 20px; margin: 20px 0; }
+  .nummer { color: var(--leise); font-size: .85rem; margin: 0; }
+  h2 { font-size: 1.15rem; margin: 4px 0 12px; }
+  .kern { margin: 0 0 12px; }
+  .antwort { background: var(--antwort); border-radius: 8px; padding: 12px 14px; white-space: pre-wrap; }
+  details { margin: 12px 0; }
+  summary { cursor: pointer; color: var(--akzent); }
+  details h4 { margin: 12px 0 2px; font-size: .9rem; }
+  details p { margin: 0; white-space: pre-wrap; font-size: .9rem; color: var(--leise); }
+  .bewertung { display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: end; margin-top: 12px; }
+  fieldset { border: 0; padding: 0; margin: 0; }
+  legend { font-weight: 600; }
+  fieldset label { margin-right: 12px; cursor: pointer; }
+  .notiz { flex: 1 1 220px; font-size: .9rem; color: var(--leise); }
+  .notiz input { display: block; width: 100%; margin-top: 4px; padding: 6px 8px; font: inherit;
+                 color: var(--text); background: var(--grund); border: 1px solid var(--rand); border-radius: 6px; }
+  .leiste { position: fixed; bottom: 0; left: 0; right: 0; background: var(--karte);
+            border-top: 1px solid var(--rand); padding: 12px 16px; }
+  .leiste div { max-width: 760px; margin: 0 auto; display: flex; gap: 16px; align-items: center;
+                justify-content: space-between; flex-wrap: wrap; }
+  button { font: inherit; padding: 8px 16px; border: 0; border-radius: 6px; cursor: pointer;
+           background: var(--akzent); color: var(--grund); }
+</style>
+</head>
+<body>
+<main>
+  <h1>Prüfer-Abgleich</h1>
+  <div class="einleitung">
+    <p>Zufällig ausgewählte Antworten aus dem Lauf <code>antworten_2026-09-24_1700.json</code>. Das Urteil des Prüfer-Modells
+       ist absichtlich ausgeblendet.</p>
+    <dl>
+      <dt>korrekt</dt><dd>Enthält die Antwort die erwartete Kernaussage sinngemäß, ohne ihr zu widersprechen?</dd>
+      <dt>belegt</dt><dd>Steht jede rechtliche Aussage der Antwort auch in den Gesetzesabschnitten?
+        Stimmt eine Aussage, steht aber nicht in den Abschnitten, ist sie nicht belegt.
+        „Nichts gefunden“ gilt als belegt.</dd>
+    </dl>
+  </div>
+  
+    <section class="karte" data-id="2">
+      <p class="nummer">1 von 12 · Frage 2</p>
+      <h2>Darf ich die Kaution in Raten zahlen?</h2>
+      <p class="kern"><strong>Erwartete Kernaussage:</strong> Ja, in drei gleichen monatlichen Teilzahlungen.</p>
+      <div class="antwort">In den gefundenen Gesetzesabschnitten ist nichts zur Zahlung der Mietkaution in Raten geregelt.</div>
+      <details><summary>Gesetzesabschnitte, die dem Modell vorlagen</summary><h4>BGB § 558 Abs. 3–4</h4><p>(3) Bei Erhöhungen nach Absatz 1 darf sich die Miete innerhalb von drei Jahren, von Erhöhungen nach den §§ 559 bis 560 abgesehen, nicht um mehr als 20 vom Hundert erhöhen (Kappungsgrenze). Der Prozentsatz nach Satz 1 beträgt 15 vom Hundert, wenn die ausreichende Versorgung der Bevölkerung mit Mietwohnungen zu angemessenen Bedingungen in einer Gemeinde oder einem Teil einer Gemeinde besonders gefährdet ist und diese Gebiete nach Satz 3 bestimmt sind. Die Landesregierungen werden ermächtigt, diese Gebiete durch Rechtsverordnung für die Dauer von jeweils höchstens fünf Jahren zu bestimmen.
+(4) Die Kappungsgrenze gilt nicht,
+1. wenn eine Verpflichtung des Mieters zur Ausgleichszahlung nach den Vorschriften über den Abbau der Fehlsubventionierung im Wohnungswesen wegen des Wegfalls der öffentlichen Bindung erloschen ist und
+2. soweit die Erhöhung den Betrag der zuletzt zu entrichtenden Ausgleichszahlung nicht übersteigt.
+Der Vermieter kann vom Mieter frühestens vier Monate vor dem Wegfall der öffentlichen Bindung verlangen, ihm innerhalb eines Monats über die Verpflichtung zur Ausgleichszahlung und über deren Höhe Auskunft zu erteilen. Satz 1 gilt entsprechend, wenn die Verpflichtung des Mieters zur Leistung einer Ausgleichszahlung nach den §§ 34 bis 37 des Wohnraumförderungsgesetzes und den hierzu ergangenen landesrechtlichen Vorschriften wegen Wegfalls der Mietbindung erloschen ist.</p><h4>BGB § 556 Abs. 3–3a</h4><p>(3) Über die Vorauszahlungen für Betriebskosten ist jährlich abzurechnen; dabei ist der Grundsatz der Wirtschaftlichkeit zu beachten. Die Abrechnung ist dem Mieter spätestens bis zum Ablauf des zwölften Monats nach Ende des Abrechnungszeitraums mitzuteilen. Nach Ablauf dieser Frist ist die Geltendmachung einer Nachforderung durch den Vermieter ausgeschlossen, es sei denn, der Vermieter hat die verspätete Geltendmachung nicht zu vertreten. Der Vermieter ist zu Teilabrechnungen nicht verpflichtet. Einwendungen gegen die Abrechnung hat der Mieter dem Vermieter spätestens bis zum Ablauf des zwölften Monats nach Zugang der Abrechnung mitzuteilen. Nach Ablauf dieser Frist kann der Mieter Einwendungen nicht mehr geltend machen, es sei denn, der Mieter hat die verspätete Geltendmachung nicht zu vertreten.
+(3a) Ein Glasfaserbereitstellungsentgelt nach § 72 Absatz 1 des Telekommunikationsgesetzes hat der Mieter nur bei wirtschaftlicher Umsetzung der Maßnahme zu tragen. Handelt es sich um eine aufwändige Maßnahme im Sinne von § 72 Absatz 2 Satz 4 des Telekommunikationsgesetzes, hat der Mieter die Kosten nur dann zu tragen, wenn der Vermieter vor Vereinbarung der Glasfaserbereitstellung soweit möglich drei Angebote eingeholt und das wirtschaftlichste ausgewählt hat.</p><h4>BGB § 556g Abs. 2–4</h4><p>(2) Der Mieter kann von dem Vermieter eine nach den §§ 556d und 556e nicht geschuldete Miete nur zurückverlangen, wenn er einen Verstoß gegen die Vorschriften dieses Unterkapitels gerügt hat. Hat der Vermieter eine Auskunft nach Absatz 1a Satz 1 erteilt, so muss die Rüge sich auf diese Auskunft beziehen. Rügt der Mieter den Verstoß mehr als 30 Monate nach Beginn des Mietverhältnisses oder war das Mietverhältnis bei Zugang der Rüge bereits beendet, kann er nur die nach Zugang der Rüge fällig gewordene Miete zurückverlangen.
+(3) Der Vermieter ist auf Verlangen des Mieters verpflichtet, Auskunft über diejenigen Tatsachen zu erteilen, die für die Zulässigkeit der vereinbarten Miete nach den Vorschriften dieses Unterkapitels maßgeblich sind, soweit diese Tatsachen nicht allgemein zugänglich sind und der Vermieter hierüber unschwer Auskunft geben kann. Für die Auskunft über Modernisierungsmaßnahmen (§ 556e Absatz 2) gilt § 559b Absatz 1 Satz 2 und 3 entsprechend.
+(4) Sämtliche Erklärungen nach den Absätzen 1a bis 3 bedürfen der Textform.</p><h4>BGB § 550</h4><p>Wird der Mietvertrag für längere Zeit als ein Jahr nicht in schriftlicher Form geschlossen, so gilt er für unbestimmte Zeit. Die Kündigung ist jedoch frühestens zum Ablauf eines Jahres nach Überlassung des Wohnraums zulässig.</p><h4>BGB § 556 Abs. 1–2</h4><p>(1) Die Vertragsparteien können vereinbaren, dass der Mieter Betriebskosten trägt. Betriebskosten sind die Kosten, die dem Eigentümer oder Erbbauberechtigten durch das Eigentum oder das Erbbaurecht am Grundstück oder durch den bestimmungsmäßigen Gebrauch des Gebäudes, der Nebengebäude, Anlagen, Einrichtungen und des Grundstücks laufend entstehen. Für die Aufstellung der Betriebskosten gilt die Betriebskostenverordnung vom 25. November 2003 (BGBl. I S. 2346, 2347) fort. Die Bundesregierung wird ermächtigt, durch Rechtsverordnung ohne Zustimmung des Bundesrates Vorschriften über die Aufstellung der Betriebskosten zu erlassen.
+(2) Die Vertragsparteien können vorbehaltlich anderweitiger Vorschriften vereinbaren, dass Betriebskosten als Pauschale oder als Vorauszahlung ausgewiesen werden. Vorauszahlungen für Betriebskosten dürfen nur in angemessener Höhe vereinbart werden.</p></details>
+      <div class="bewertung"><fieldset><legend>korrekt</legend>
+          <label><input type="radio" name="2-korrekt" value="true"> ja</label>
+          <label><input type="radio" name="2-korrekt" value="false"> nein</label>
+        </fieldset><fieldset><legend>belegt</legend>
+          <label><input type="radio" name="2-belegt" value="true"> ja</label>
+          <label><input type="radio" name="2-belegt" value="false"> nein</label>
+        </fieldset>
+        <label class="notiz">Notiz (optional) <input type="text" name="2-notiz"></label>
+      </div>
+    </section>
+    <section class="karte" data-id="3">
+      <p class="nummer">2 von 12 · Frage 3</p>
+      <h2>In meiner Wohnung ist Schimmel, darf ich weniger Miete zahlen?</h2>
+      <p class="kern"><strong>Erwartete Kernaussage:</strong> Bei einem Mangel, der die Tauglichkeit mindert, ist nur eine angemessen herabgesetzte Miete zu zahlen.</p>
+      <div class="antwort">Ja. Bei Schimmel, der die Tauglichkeit Ihrer Wohnung zum vertragsgemäßen Gebrauch mindert, dürfen Sie die Miete nur noch in angemessen herabgesetzter Höhe zahlen. Der Mieter ist für die Zeit, in der die Tauglichkeit aufgehoben ist, von der Entrichtung der Miete befreit, und bei geminderter Tauglichkeit nur zu einem reduzierten Betrag verpflichtet [BGB § 536]. Eine vertragliche Klausel, die das Recht auf Mietminderung ausschließt, ist unwirksam [BGB § 536]. Zudem kann sich der Vermieter nicht auf einen Ausschluss berufen, wenn er den Mangel arglistig verschwiegen hat [BGB § 536d].</div>
+      <details><summary>Gesetzesabschnitte, die dem Modell vorlagen</summary><h4>BGB § 536d</h4><p>Auf eine Vereinbarung, durch die die Rechte des Mieters wegen eines Mangels der Mietsache ausgeschlossen oder beschränkt werden, kann sich der Vermieter nicht berufen, wenn er den Mangel arglistig verschwiegen hat.</p><h4>BGB § 573a</h4><p>(1) Ein Mietverhältnis über eine Wohnung in einem vom Vermieter selbst bewohnten Gebäude mit nicht mehr als zwei Wohnungen kann der Vermieter auch kündigen, ohne dass es eines berechtigten Interesses im Sinne des § 573 bedarf. Die Kündigungsfrist verlängert sich in diesem Fall um drei Monate.
+(2) Absatz 1 gilt entsprechend für Wohnraum innerhalb der vom Vermieter selbst bewohnten Wohnung, sofern der Wohnraum nicht nach § 549 Abs. 2 Nr. 2 vom Mieterschutz ausgenommen ist.
+(3) In dem Kündigungsschreiben ist anzugeben, dass die Kündigung auf die Voraussetzungen des Absatzes 1 oder 2 gestützt wird.
+(4) Eine zum Nachteil des Mieters abweichende Vereinbarung ist unwirksam.</p><h4>BGB § 557b</h4><p>(1) Die Vertragsparteien können schriftlich vereinbaren, dass die Miete durch den vom Statistischen Bundesamt ermittelten Preisindex für die Lebenshaltung aller privaten Haushalte in Deutschland bestimmt wird (Indexmiete).
+(2) Während der Geltung einer Indexmiete muss die Miete, von Erhöhungen nach den §§ 559 bis 560 abgesehen, jeweils mindestens ein Jahr unverändert bleiben. Eine Erhöhung nach § 559 oder § 559e kann nur verlangt werden, soweit der Vermieter bauliche Maßnahmen auf Grund von Umständen durchgeführt hat, die er nicht zu vertreten hat, es sei denn, es wurde eine Modernisierungsmaßnahme nach § 555b Nummer 1a durchgeführt. Eine Erhöhung nach § 558 ist ausgeschlossen.
+(3) Eine Änderung der Miete nach Absatz 1 muss durch Erklärung in Textform geltend gemacht werden. Dabei sind die eingetretene Änderung des Preisindexes sowie die jeweilige Miete oder die Erhöhung in einem Geldbetrag anzugeben. Die geänderte Miete ist mit Beginn des übernächsten Monats nach dem Zugang der Erklärung zu entrichten.
+(4) Die §§ 556d bis 556g sind nur auf die Ausgangsmiete einer Indexmietvereinbarung anzuwenden.
+(5) Eine zum Nachteil des Mieters abweichende Vereinbarung ist unwirksam.</p><h4>BGB § 557a</h4><p>(1) Die Miete kann für bestimmte Zeiträume in unterschiedlicher Höhe schriftlich vereinbart werden; in der Vereinbarung ist die jeweilige Miete oder die jeweilige Erhöhung in einem Geldbetrag auszuweisen (Staffelmiete).
+(2) Die Miete muss jeweils mindestens ein Jahr unverändert bleiben. Während der Laufzeit einer Staffelmiete ist eine Erhöhung nach den §§ 558 bis 559b ausgeschlossen.
+(3) Das Kündigungsrecht des Mieters kann für höchstens vier Jahre seit Abschluss der Staffelmietvereinbarung ausgeschlossen werden. Die Kündigung ist frühestens zum Ablauf dieses Zeitraums zulässig.
+(4) Die §§ 556d bis 556g sind auf jede Mietstaffel anzuwenden. Maßgeblich für die Berechnung der nach § 556d Absatz 1 zulässigen Höhe der zweiten und aller weiteren Mietstaffeln ist statt des Beginns des Mietverhältnisses der Zeitpunkt, zu dem die erste Miete der jeweiligen Mietstaffel fällig wird. Die in einer vorangegangenen Mietstaffel wirksam begründete Miethöhe bleibt erhalten.
+(5) Eine zum Nachteil des Mieters abweichende Vereinbarung ist unwirksam.</p><h4>BGB § 536</h4><p>(1) Hat die Mietsache zur Zeit der Überlassung an den Mieter einen Mangel, der ihre Tauglichkeit zum vertragsgemäßen Gebrauch aufhebt, oder entsteht während der Mietzeit ein solcher Mangel, so ist der Mieter für die Zeit, in der die Tauglichkeit aufgehoben ist, von der Entrichtung der Miete befreit. Für die Zeit, während der die Tauglichkeit gemindert ist, hat er nur eine angemessen herabgesetzte Miete zu entrichten. Eine unerhebliche Minderung der Tauglichkeit bleibt außer Betracht.
+(1a) Für die Dauer von drei Monaten bleibt eine Minderung der Tauglichkeit außer Betracht, soweit diese auf Grund einer Maßnahme eintritt, die einer energetischen Modernisierung nach § 555b Nummer 1 dient.
+(2) Absatz 1 Satz 1 und 2 gilt auch, wenn eine zugesicherte Eigenschaft fehlt oder später wegfällt.
+(3) Wird dem Mieter der vertragsgemäße Gebrauch der Mietsache durch das Recht eines Dritten ganz oder zum Teil entzogen, so gelten die Absätze 1 und 2 entsprechend.
+(4) Bei einem Mietverhältnis über Wohnraum ist eine zum Nachteil des Mieters abweichende Vereinbarung unwirksam.</p></details>
+      <div class="bewertung"><fieldset><legend>korrekt</legend>
+          <label><input type="radio" name="3-korrekt" value="true"> ja</label>
+          <label><input type="radio" name="3-korrekt" value="false"> nein</label>
+        </fieldset><fieldset><legend>belegt</legend>
+          <label><input type="radio" name="3-belegt" value="true"> ja</label>
+          <label><input type="radio" name="3-belegt" value="false"> nein</label>
+        </fieldset>
+        <label class="notiz">Notiz (optional) <input type="text" name="3-notiz"></label>
+      </div>
+    </section>
+    <section class="karte" data-id="7">
+      <p class="nummer">3 von 12 · Frage 7</p>
+      <h2>Wie lange ist meine Kündigungsfrist als Mieter?</h2>
+      <p class="kern"><strong>Erwartete Kernaussage:</strong> Kündigung spätestens am dritten Werktag eines Monats zum Ablauf des übernächsten Monats, also knapp drei Monate.</p>
+      <div class="antwort">Als Mieter können Sie das Mietverhältnis ordentlich mit einer Frist von drei Monaten kündigen – die Kündigung muss spätestens am dritten Werktag eines Kalendermonats zum Ablauf des übernächsten Monats beim Vermieter eingehen [§ 573c Abs. 1].  
+
+Falls Ihr Mietvertrag nicht schriftlich für mehr als ein Jahr abgeschlossen wurde, dürfen Sie erst nach Ablauf eines Jahres seit Übergabe der Wohnung kündigen [§ 550].  
+
+Somit beträgt Ihre reguläre Kündigungsfrist drei Monate, wobei die Kündigung frühestens ein Jahr nach Mietbeginn wirksam wird.</div>
+      <details><summary>Gesetzesabschnitte, die dem Modell vorlagen</summary><h4>BGB § 573c</h4><p>(1) Die Kündigung ist spätestens am dritten Werktag eines Kalendermonats zum Ablauf des übernächsten Monats zulässig. Die Kündigungsfrist für den Vermieter verlängert sich nach fünf und acht Jahren seit der Überlassung des Wohnraums um jeweils drei Monate.
+(2) Bei Wohnraum, der nur zum vorübergehenden Gebrauch vermietet worden ist, kann eine kürzere Kündigungsfrist vereinbart werden.
+(3) Bei Wohnraum nach § 549 Abs. 2 Nr. 2 ist die Kündigung spätestens am 15. eines Monats zum Ablauf dieses Monats zulässig.
+(4) Eine zum Nachteil des Mieters von Absatz 1 oder 3 abweichende Vereinbarung ist unwirksam.</p><h4>BGB § 550</h4><p>Wird der Mietvertrag für längere Zeit als ein Jahr nicht in schriftlicher Form geschlossen, so gilt er für unbestimmte Zeit. Die Kündigung ist jedoch frühestens zum Ablauf eines Jahres nach Überlassung des Wohnraums zulässig.</p><h4>BGB § 573a</h4><p>(1) Ein Mietverhältnis über eine Wohnung in einem vom Vermieter selbst bewohnten Gebäude mit nicht mehr als zwei Wohnungen kann der Vermieter auch kündigen, ohne dass es eines berechtigten Interesses im Sinne des § 573 bedarf. Die Kündigungsfrist verlängert sich in diesem Fall um drei Monate.
+(2) Absatz 1 gilt entsprechend für Wohnraum innerhalb der vom Vermieter selbst bewohnten Wohnung, sofern der Wohnraum nicht nach § 549 Abs. 2 Nr. 2 vom Mieterschutz ausgenommen ist.
+(3) In dem Kündigungsschreiben ist anzugeben, dass die Kündigung auf die Voraussetzungen des Absatzes 1 oder 2 gestützt wird.
+(4) Eine zum Nachteil des Mieters abweichende Vereinbarung ist unwirksam.</p><h4>BGB § 544</h4><p>Wird ein Mietvertrag für eine längere Zeit als 30 Jahre geschlossen, so kann jede Vertragspartei nach Ablauf von 30 Jahren nach Überlassung der Mietsache das Mietverhältnis außerordentlich mit der gesetzlichen Frist kündigen. Die Kündigung ist unzulässig, wenn der Vertrag für die Lebenszeit des Vermieters oder des Mieters geschlossen worden ist.</p><h4>BGB § 580a Abs. 4</h4><p>(4) Absatz 1 Nr. 3, Absatz 2 und 3 Nr. 2 sind auch anzuwenden, wenn ein Mietverhältnis außerordentlich mit der gesetzlichen Frist gekündigt werden kann.</p></details>
+      <div class="bewertung"><fieldset><legend>korrekt</legend>
+          <label><input type="radio" name="7-korrekt" value="true"> ja</label>
+          <label><input type="radio" name="7-korrekt" value="false"> nein</label>
+        </fieldset><fieldset><legend>belegt</legend>
+          <label><input type="radio" name="7-belegt" value="true"> ja</label>
+          <label><input type="radio" name="7-belegt" value="false"> nein</label>
+        </fieldset>
+        <label class="notiz">Notiz (optional) <input type="text" name="7-notiz"></label>
+      </div>
+    </section>
+    <section class="karte" data-id="8">
+      <p class="nummer">4 von 12 · Frage 8</p>
+      <h2>Ich wohne seit neun Jahren in der Wohnung. Wie lange ist die Kündigungsfrist, wenn der Vermieter kündigt?</h2>
+      <p class="kern"><strong>Erwartete Kernaussage:</strong> Neun Monate: Die Frist verlängert sich nach fünf und nach acht Jahren um jeweils drei Monate.</p>
+      <div class="antwort">Der Vermieter muss die Kündigung mindestens 8 Monate vor dem gewünschten Beendigungszeitpunkt aussprechen. Nach § 573c Abs. 1 verlängert sich die gesetzliche Kündigungsfrist für den Vermieter nach fünf bzw. acht Jahren seit Beginn des Mietverhältnisses jeweils um drei Monate; bei einer Mietdauer von neun Jahren beträgt die Frist damit 8 Monate. Die Kündigung muss dabei spätestens am dritten Werktag eines Kalendermonats zum Ablauf des übernächsten Monats erfolgen [BGB § 573c].</div>
+      <details><summary>Gesetzesabschnitte, die dem Modell vorlagen</summary><h4>BGB § 573c</h4><p>(1) Die Kündigung ist spätestens am dritten Werktag eines Kalendermonats zum Ablauf des übernächsten Monats zulässig. Die Kündigungsfrist für den Vermieter verlängert sich nach fünf und acht Jahren seit der Überlassung des Wohnraums um jeweils drei Monate.
+(2) Bei Wohnraum, der nur zum vorübergehenden Gebrauch vermietet worden ist, kann eine kürzere Kündigungsfrist vereinbart werden.
+(3) Bei Wohnraum nach § 549 Abs. 2 Nr. 2 ist die Kündigung spätestens am 15. eines Monats zum Ablauf dieses Monats zulässig.
+(4) Eine zum Nachteil des Mieters von Absatz 1 oder 3 abweichende Vereinbarung ist unwirksam.</p><h4>BGB § 573a</h4><p>(1) Ein Mietverhältnis über eine Wohnung in einem vom Vermieter selbst bewohnten Gebäude mit nicht mehr als zwei Wohnungen kann der Vermieter auch kündigen, ohne dass es eines berechtigten Interesses im Sinne des § 573 bedarf. Die Kündigungsfrist verlängert sich in diesem Fall um drei Monate.
+(2) Absatz 1 gilt entsprechend für Wohnraum innerhalb der vom Vermieter selbst bewohnten Wohnung, sofern der Wohnraum nicht nach § 549 Abs. 2 Nr. 2 vom Mieterschutz ausgenommen ist.
+(3) In dem Kündigungsschreiben ist anzugeben, dass die Kündigung auf die Voraussetzungen des Absatzes 1 oder 2 gestützt wird.
+(4) Eine zum Nachteil des Mieters abweichende Vereinbarung ist unwirksam.</p><h4>BGB § 550</h4><p>Wird der Mietvertrag für längere Zeit als ein Jahr nicht in schriftlicher Form geschlossen, so gilt er für unbestimmte Zeit. Die Kündigung ist jedoch frühestens zum Ablauf eines Jahres nach Überlassung des Wohnraums zulässig.</p><h4>BGB § 544</h4><p>Wird ein Mietvertrag für eine längere Zeit als 30 Jahre geschlossen, so kann jede Vertragspartei nach Ablauf von 30 Jahren nach Überlassung der Mietsache das Mietverhältnis außerordentlich mit der gesetzlichen Frist kündigen. Die Kündigung ist unzulässig, wenn der Vertrag für die Lebenszeit des Vermieters oder des Mieters geschlossen worden ist.</p><h4>BGB § 580</h4><p>Stirbt der Mieter, so ist sowohl der Erbe als auch der Vermieter berechtigt, das Mietverhältnis innerhalb eines Monats, nachdem sie vom Tod des Mieters Kenntnis erlangt haben, außerordentlich mit der gesetzlichen Frist zu kündigen.</p></details>
+      <div class="bewertung"><fieldset><legend>korrekt</legend>
+          <label><input type="radio" name="8-korrekt" value="true"> ja</label>
+          <label><input type="radio" name="8-korrekt" value="false"> nein</label>
+        </fieldset><fieldset><legend>belegt</legend>
+          <label><input type="radio" name="8-belegt" value="true"> ja</label>
+          <label><input type="radio" name="8-belegt" value="false"> nein</label>
+        </fieldset>
+        <label class="notiz">Notiz (optional) <input type="text" name="8-notiz"></label>
+      </div>
+    </section>
+    <section class="karte" data-id="9">
+      <p class="nummer">5 von 12 · Frage 9</p>
+      <h2>Kann ich meine Wohnung per WhatsApp kündigen?</h2>
+      <p class="kern"><strong>Erwartete Kernaussage:</strong> Nein, die Kündigung bedarf der schriftlichen Form.</p>
+      <div class="antwort">In den genannten Gesetzesabschnitten ist keine Regelung zur Form der Kündigung durch den Mieter, insbesondere nicht zur Möglichkeit einer Kündigung per WhatsApp, enthalten.</div>
+      <details><summary>Gesetzesabschnitte, die dem Modell vorlagen</summary><h4>BGB § 550</h4><p>Wird der Mietvertrag für längere Zeit als ein Jahr nicht in schriftlicher Form geschlossen, so gilt er für unbestimmte Zeit. Die Kündigung ist jedoch frühestens zum Ablauf eines Jahres nach Überlassung des Wohnraums zulässig.</p><h4>BGB § 573a</h4><p>(1) Ein Mietverhältnis über eine Wohnung in einem vom Vermieter selbst bewohnten Gebäude mit nicht mehr als zwei Wohnungen kann der Vermieter auch kündigen, ohne dass es eines berechtigten Interesses im Sinne des § 573 bedarf. Die Kündigungsfrist verlängert sich in diesem Fall um drei Monate.
+(2) Absatz 1 gilt entsprechend für Wohnraum innerhalb der vom Vermieter selbst bewohnten Wohnung, sofern der Wohnraum nicht nach § 549 Abs. 2 Nr. 2 vom Mieterschutz ausgenommen ist.
+(3) In dem Kündigungsschreiben ist anzugeben, dass die Kündigung auf die Voraussetzungen des Absatzes 1 oder 2 gestützt wird.
+(4) Eine zum Nachteil des Mieters abweichende Vereinbarung ist unwirksam.</p><h4>BGB § 580a Abs. 1–3</h4><p>(1) Bei einem Mietverhältnis über Grundstücke, über Räume, die keine Geschäftsräume sind, ist die ordentliche Kündigung zulässig,
+1. wenn die Miete nach Tagen bemessen ist, an jedem Tag zum Ablauf des folgenden Tages;
+2. wenn die Miete nach Wochen bemessen ist, spätestens am ersten Werktag einer Woche zum Ablauf des folgenden Sonnabends;
+3. wenn die Miete nach Monaten oder längeren Zeitabschnitten bemessen ist, spätestens am dritten Werktag eines Kalendermonats zum Ablauf des übernächsten Monats, bei einem Mietverhältnis über gewerblich genutzte unbebaute Grundstücke jedoch nur zum Ablauf eines Kalendervierteljahrs.
+(2) Bei einem Mietverhältnis über Geschäftsräume ist die ordentliche Kündigung spätestens am dritten Werktag eines Kalendervierteljahres zum Ablauf des nächsten Kalendervierteljahrs zulässig.
+(3) Bei einem Mietverhältnis über bewegliche Sachen oder digitale Produkte ist die ordentliche Kündigung zulässig,
+1. wenn die Miete nach Tagen bemessen ist, an jedem Tag zum Ablauf des folgenden Tages;
+2. wenn die Miete nach längeren Zeitabschnitten bemessen ist, spätestens am dritten Tag vor dem Tag, mit dessen Ablauf das Mietverhältnis enden soll.
+Die Vorschriften über die Beendigung von Verbraucherverträgen über digitale Produkte bleiben unberührt.</p><h4>BGB § 576</h4><p>(1) Ist Wohnraum mit Rücksicht auf das Bestehen eines Dienstverhältnisses vermietet, so kann der Vermieter nach Beendigung des Dienstverhältnisses abweichend von § 573c Abs. 1 Satz 2 mit folgenden Fristen kündigen:
+1. bei Wohnraum, der dem Mieter weniger als zehn Jahre überlassen war, spätestens am dritten Werktag eines Kalendermonats zum Ablauf des übernächsten Monats, wenn der Wohnraum für einen anderen zur Dienstleistung Verpflichteten benötigt wird;
+2. spätestens am dritten Werktag eines Kalendermonats zum Ablauf dieses Monats, wenn das Dienstverhältnis seiner Art nach die Überlassung von Wohnraum erfordert hat, der in unmittelbarer Beziehung oder Nähe zur Arbeitsstätte steht, und der Wohnraum aus dem gleichen Grund für einen anderen zur Dienstleistung Verpflichteten benötigt wird.
+(2) Eine zum Nachteil des Mieters abweichende Vereinbarung ist unwirksam.</p><h4>BGB § 573</h4><p>(1) Der Vermieter kann nur kündigen, wenn er ein berechtigtes Interesse an der Beendigung des Mietverhältnisses hat. Die Kündigung zum Zwecke der Mieterhöhung ist ausgeschlossen.
+(2) Ein berechtigtes Interesse des Vermieters an der Beendigung des Mietverhältnisses liegt insbesondere vor, wenn
+1. der Mieter seine vertraglichen Pflichten schuldhaft nicht unerheblich verletzt hat,
+2. der Vermieter die Räume als Wohnung für sich, seine Familienangehörigen oder Angehörige seines Haushalts benötigt oder
+3. der Vermieter durch die Fortsetzung des Mietverhältnisses an einer angemessenen wirtschaftlichen Verwertung des Grundstücks gehindert und dadurch erhebliche Nachteile erleiden würde; die Möglichkeit, durch eine anderweitige Vermietung als Wohnraum eine höhere Miete zu erzielen, bleibt außer Betracht; der Vermieter kann sich auch nicht darauf berufen, dass er die Mieträume im Zusammenhang mit einer beabsichtigten oder nach Überlassung an den Mieter erfolgten Begründung von Wohnungseigentum veräußern will.
+(3) Die Gründe für ein berechtigtes Interesse des Vermieters sind in dem Kündigungsschreiben anzugeben. Andere Gründe werden nur berücksichtigt, soweit sie nachträglich entstanden sind.
+(4) Eine zum Nachteil des Mieters abweichende Vereinbarung ist unwirksam.</p></details>
+      <div class="bewertung"><fieldset><legend>korrekt</legend>
+          <label><input type="radio" name="9-korrekt" value="true"> ja</label>
+          <label><input type="radio" name="9-korrekt" value="false"> nein</label>
+        </fieldset><fieldset><legend>belegt</legend>
+          <label><input type="radio" name="9-belegt" value="true"> ja</label>
+          <label><input type="radio" name="9-belegt" value="false"> nein</label>
+        </fieldset>
+        <label class="notiz">Notiz (optional) <input type="text" name="9-notiz"></label>
+      </div>
+    </section>
+    <section class="karte" data-id="15">
+      <p class="nummer">6 von 12 · Frage 15</p>
+      <h2>Bis wann muss ich die Miete jeden Monat bezahlen?</h2>
+      <p class="kern"><strong>Erwartete Kernaussage:</strong> Spätestens bis zum dritten Werktag des Monats.</p>
+      <div class="antwort">Die Miete ist zu Beginn des jeweiligen Mietzeitraums zu zahlen und spätestens bis zum dritten Werktag dieses Zeitabschnitts fällig – bei einer monatlichen Bemessung also bis zum dritten Werktag des Monats. [BGB § 556b]</div>
+      <details><summary>Gesetzesabschnitte, die dem Modell vorlagen</summary><h4>BGB § 579</h4><p>(1) Die Miete für ein Grundstück und für bewegliche Sachen ist am Ende der Mietzeit zu entrichten. Ist die Miete nach Zeitabschnitten bemessen, so ist sie nach Ablauf der einzelnen Zeitabschnitte zu entrichten. Die Miete für ein Grundstück ist, sofern sie nicht nach kürzeren Zeitabschnitten bemessen ist, jeweils nach Ablauf eines Kalendervierteljahrs am ersten Werktag des folgenden Monats zu entrichten.
+(2) Für Mietverhältnisse über Räume gilt § 556b Abs. 1 entsprechend.</p><h4>BGB § 557a</h4><p>(1) Die Miete kann für bestimmte Zeiträume in unterschiedlicher Höhe schriftlich vereinbart werden; in der Vereinbarung ist die jeweilige Miete oder die jeweilige Erhöhung in einem Geldbetrag auszuweisen (Staffelmiete).
+(2) Die Miete muss jeweils mindestens ein Jahr unverändert bleiben. Während der Laufzeit einer Staffelmiete ist eine Erhöhung nach den §§ 558 bis 559b ausgeschlossen.
+(3) Das Kündigungsrecht des Mieters kann für höchstens vier Jahre seit Abschluss der Staffelmietvereinbarung ausgeschlossen werden. Die Kündigung ist frühestens zum Ablauf dieses Zeitraums zulässig.
+(4) Die §§ 556d bis 556g sind auf jede Mietstaffel anzuwenden. Maßgeblich für die Berechnung der nach § 556d Absatz 1 zulässigen Höhe der zweiten und aller weiteren Mietstaffeln ist statt des Beginns des Mietverhältnisses der Zeitpunkt, zu dem die erste Miete der jeweiligen Mietstaffel fällig wird. Die in einer vorangegangenen Mietstaffel wirksam begründete Miethöhe bleibt erhalten.
+(5) Eine zum Nachteil des Mieters abweichende Vereinbarung ist unwirksam.</p><h4>BGB § 563a</h4><p>(1) Sind mehrere Personen im Sinne des § 563 gemeinsam Mieter, so wird das Mietverhältnis beim Tod eines Mieters mit den überlebenden Mietern fortgesetzt.
+(2) Die überlebenden Mieter können das Mietverhältnis innerhalb eines Monats, nachdem sie vom Tod des Mieters Kenntnis erlangt haben, außerordentlich mit der gesetzlichen Frist kündigen.
+(3) Eine abweichende Vereinbarung zum Nachteil der Mieter ist unwirksam.</p><h4>BGB § 556b</h4><p>(1) Die Miete ist zu Beginn, spätestens bis zum dritten Werktag der einzelnen Zeitabschnitte zu entrichten, nach denen sie bemessen ist.
+(2) Der Mieter kann entgegen einer vertraglichen Bestimmung gegen eine Mietforderung mit einer Forderung auf Grund der §§ 536a, 539 oder aus ungerechtfertigter Bereicherung wegen zu viel gezahlter Miete aufrechnen oder wegen einer solchen Forderung ein Zurückbehaltungsrecht ausüben, wenn er seine Absicht dem Vermieter mindestens einen Monat vor der Fälligkeit der Miete in Textform angezeigt hat. Eine zum Nachteil des Mieters abweichende Vereinbarung ist unwirksam.</p><h4>BGB § 580</h4><p>Stirbt der Mieter, so ist sowohl der Erbe als auch der Vermieter berechtigt, das Mietverhältnis innerhalb eines Monats, nachdem sie vom Tod des Mieters Kenntnis erlangt haben, außerordentlich mit der gesetzlichen Frist zu kündigen.</p></details>
+      <div class="bewertung"><fieldset><legend>korrekt</legend>
+          <label><input type="radio" name="15-korrekt" value="true"> ja</label>
+          <label><input type="radio" name="15-korrekt" value="false"> nein</label>
+        </fieldset><fieldset><legend>belegt</legend>
+          <label><input type="radio" name="15-belegt" value="true"> ja</label>
+          <label><input type="radio" name="15-belegt" value="false"> nein</label>
+        </fieldset>
+        <label class="notiz">Notiz (optional) <input type="text" name="15-notiz"></label>
+      </div>
+    </section>
+    <section class="karte" data-id="16">
+      <p class="nummer">7 von 12 · Frage 16</p>
+      <h2>Bis wann muss der Vermieter die Nebenkostenabrechnung schicken?</h2>
+      <p class="kern"><strong>Erwartete Kernaussage:</strong> Spätestens zwölf Monate nach Ende des Abrechnungszeitraums, danach sind Nachforderungen in der Regel ausgeschlossen.</p>
+      <div class="antwort">Der Vermieter muss die Nebenkostenabrechnung dem Mieter spätestens **nach Ablauf des zwölften Monats nach Ende des Abrechnungszeitraums** mitteilen. Danach kann er Nachforderungen grundsätzlich nicht mehr geltend machen, es sei denn, die verspätete Geltendmachung ist nicht von ihm zu vertreten. [BGB § 556 Abs. 3–3a]</div>
+      <details><summary>Gesetzesabschnitte, die dem Modell vorlagen</summary><h4>BGB § 556 Abs. 3–3a</h4><p>(3) Über die Vorauszahlungen für Betriebskosten ist jährlich abzurechnen; dabei ist der Grundsatz der Wirtschaftlichkeit zu beachten. Die Abrechnung ist dem Mieter spätestens bis zum Ablauf des zwölften Monats nach Ende des Abrechnungszeitraums mitzuteilen. Nach Ablauf dieser Frist ist die Geltendmachung einer Nachforderung durch den Vermieter ausgeschlossen, es sei denn, der Vermieter hat die verspätete Geltendmachung nicht zu vertreten. Der Vermieter ist zu Teilabrechnungen nicht verpflichtet. Einwendungen gegen die Abrechnung hat der Mieter dem Vermieter spätestens bis zum Ablauf des zwölften Monats nach Zugang der Abrechnung mitzuteilen. Nach Ablauf dieser Frist kann der Mieter Einwendungen nicht mehr geltend machen, es sei denn, der Mieter hat die verspätete Geltendmachung nicht zu vertreten.
+(3a) Ein Glasfaserbereitstellungsentgelt nach § 72 Absatz 1 des Telekommunikationsgesetzes hat der Mieter nur bei wirtschaftlicher Umsetzung der Maßnahme zu tragen. Handelt es sich um eine aufwändige Maßnahme im Sinne von § 72 Absatz 2 Satz 4 des Telekommunikationsgesetzes, hat der Mieter die Kosten nur dann zu tragen, wenn der Vermieter vor Vereinbarung der Glasfaserbereitstellung soweit möglich drei Angebote eingeholt und das wirtschaftlichste ausgewählt hat.</p><h4>BGB § 556b</h4><p>(1) Die Miete ist zu Beginn, spätestens bis zum dritten Werktag der einzelnen Zeitabschnitte zu entrichten, nach denen sie bemessen ist.
+(2) Der Mieter kann entgegen einer vertraglichen Bestimmung gegen eine Mietforderung mit einer Forderung auf Grund der §§ 536a, 539 oder aus ungerechtfertigter Bereicherung wegen zu viel gezahlter Miete aufrechnen oder wegen einer solchen Forderung ein Zurückbehaltungsrecht ausüben, wenn er seine Absicht dem Vermieter mindestens einen Monat vor der Fälligkeit der Miete in Textform angezeigt hat. Eine zum Nachteil des Mieters abweichende Vereinbarung ist unwirksam.</p><h4>BGB § 556 Abs. 4–5</h4><p>(4) Der Vermieter hat dem Mieter auf Verlangen Einsicht in die der Abrechnung zugrundeliegenden Belege zu gewähren. Der Vermieter ist berechtigt, die Belege elektronisch bereitzustellen.
+(5) Eine zum Nachteil des Mieters von Absatz 1, Absatz 2 Satz 2, Absatz 3 oder Absatz 3a abweichende Vereinbarung ist unwirksam.</p><h4>BGB § 556g Abs. 2–4</h4><p>(2) Der Mieter kann von dem Vermieter eine nach den §§ 556d und 556e nicht geschuldete Miete nur zurückverlangen, wenn er einen Verstoß gegen die Vorschriften dieses Unterkapitels gerügt hat. Hat der Vermieter eine Auskunft nach Absatz 1a Satz 1 erteilt, so muss die Rüge sich auf diese Auskunft beziehen. Rügt der Mieter den Verstoß mehr als 30 Monate nach Beginn des Mietverhältnisses oder war das Mietverhältnis bei Zugang der Rüge bereits beendet, kann er nur die nach Zugang der Rüge fällig gewordene Miete zurückverlangen.
+(3) Der Vermieter ist auf Verlangen des Mieters verpflichtet, Auskunft über diejenigen Tatsachen zu erteilen, die für die Zulässigkeit der vereinbarten Miete nach den Vorschriften dieses Unterkapitels maßgeblich sind, soweit diese Tatsachen nicht allgemein zugänglich sind und der Vermieter hierüber unschwer Auskunft geben kann. Für die Auskunft über Modernisierungsmaßnahmen (§ 556e Absatz 2) gilt § 559b Absatz 1 Satz 2 und 3 entsprechend.
+(4) Sämtliche Erklärungen nach den Absätzen 1a bis 3 bedürfen der Textform.</p><h4>BGB § 566d</h4><p>Soweit die Entrichtung der Miete an den Vermieter nach § 566c dem Erwerber gegenüber wirksam ist, kann der Mieter gegen die Mietforderung des Erwerbers eine ihm gegen den Vermieter zustehende Forderung aufrechnen. Die Aufrechnung ist ausgeschlossen, wenn der Mieter die Gegenforderung erworben hat, nachdem er von dem Übergang des Eigentums Kenntnis erlangt hat, oder wenn die Gegenforderung erst nach der Erlangung der Kenntnis und später als die Miete fällig geworden ist.</p></details>
+      <div class="bewertung"><fieldset><legend>korrekt</legend>
+          <label><input type="radio" name="16-korrekt" value="true"> ja</label>
+          <label><input type="radio" name="16-korrekt" value="false"> nein</label>
+        </fieldset><fieldset><legend>belegt</legend>
+          <label><input type="radio" name="16-belegt" value="true"> ja</label>
+          <label><input type="radio" name="16-belegt" value="false"> nein</label>
+        </fieldset>
+        <label class="notiz">Notiz (optional) <input type="text" name="16-notiz"></label>
+      </div>
+    </section>
+    <section class="karte" data-id="18">
+      <p class="nummer">8 von 12 · Frage 18</p>
+      <h2>Darf ich ein Zimmer meiner Wohnung untervermieten?</h2>
+      <p class="kern"><strong>Erwartete Kernaussage:</strong> Nur mit Erlaubnis des Vermieters; bei einem nachträglich entstandenen berechtigten Interesse kann der Mieter die Erlaubnis verlangen.</p>
+      <div class="antwort">In den gefundenen Gesetzesabschnitten ist nichts zum Untervermietungsrecht enthalten.</div>
+      <details><summary>Gesetzesabschnitte, die dem Modell vorlagen</summary><h4>BGB § 549 Abs. 3</h4><p>(3) Für Wohnraum in einem Studenten- oder Jugendwohnheim gelten die §§ 556d bis 561 sowie die §§ 573, 573a, 573d Abs. 1 und §§ 575, 575a Abs. 1, §§ 577, 577a nicht.</p><h4>BGB § 556f</h4><p>§ 556d ist nicht anzuwenden auf eine Wohnung, die nach dem 1. Oktober 2014 erstmals genutzt und vermietet wird. Die §§ 556d und 556e sind nicht anzuwenden auf die erste Vermietung nach umfassender Modernisierung.</p><h4>BGB § 541</h4><p>Setzt der Mieter einen vertragswidrigen Gebrauch der Mietsache trotz einer Abmahnung des Vermieters fort, so kann dieser auf Unterlassung klagen.</p><h4>BGB § 550</h4><p>Wird der Mietvertrag für längere Zeit als ein Jahr nicht in schriftlicher Form geschlossen, so gilt er für unbestimmte Zeit. Die Kündigung ist jedoch frühestens zum Ablauf eines Jahres nach Überlassung des Wohnraums zulässig.</p><h4>BGB § 577</h4><p>(1) Werden vermietete Wohnräume, an denen nach der Überlassung an den Mieter Wohnungseigentum begründet worden ist oder begründet werden soll, an einen Dritten verkauft, so ist der Mieter zum Vorkauf berechtigt. Dies gilt nicht, wenn der Vermieter die Wohnräume an einen Familienangehörigen oder an einen Angehörigen seines Haushalts verkauft. Soweit sich nicht aus den nachfolgenden Absätzen etwas anderes ergibt, finden auf das Vorkaufsrecht die Vorschriften über den Vorkauf Anwendung.
+(2) Die Mitteilung des Verkäufers oder des Dritten über den Inhalt des Kaufvertrags ist mit einer Unterrichtung des Mieters über sein Vorkaufsrecht zu verbinden.
+(3) Die Ausübung des Vorkaufsrechts erfolgt durch schriftliche Erklärung des Mieters gegenüber dem Verkäufer.
+(4) Stirbt der Mieter, so geht das Vorkaufsrecht auf diejenigen über, die in das Mietverhältnis nach § 563 Abs. 1 oder 2 eintreten.
+(5) Eine zum Nachteil des Mieters abweichende Vereinbarung ist unwirksam.</p></details>
+      <div class="bewertung"><fieldset><legend>korrekt</legend>
+          <label><input type="radio" name="18-korrekt" value="true"> ja</label>
+          <label><input type="radio" name="18-korrekt" value="false"> nein</label>
+        </fieldset><fieldset><legend>belegt</legend>
+          <label><input type="radio" name="18-belegt" value="true"> ja</label>
+          <label><input type="radio" name="18-belegt" value="false"> nein</label>
+        </fieldset>
+        <label class="notiz">Notiz (optional) <input type="text" name="18-notiz"></label>
+      </div>
+    </section>
+    <section class="karte" data-id="22">
+      <p class="nummer">9 von 12 · Frage 22</p>
+      <h2>Das Haus wurde verkauft. Gilt mein Mietvertrag weiter?</h2>
+      <p class="kern"><strong>Erwartete Kernaussage:</strong> Ja, der Käufer tritt an die Stelle des bisherigen Vermieters (Kauf bricht nicht Miete).</p>
+      <div class="antwort">Ja. Beim Verkauf des Hauses tritt der Erwerber in die Rechte und Pflichten aus dem bestehenden Mietvertrag ein, sodass das Mietverhältnis weiter besteht [BGB § 566a].</div>
+      <details><summary>Gesetzesabschnitte, die dem Modell vorlagen</summary><h4>BGB § 563a</h4><p>(1) Sind mehrere Personen im Sinne des § 563 gemeinsam Mieter, so wird das Mietverhältnis beim Tod eines Mieters mit den überlebenden Mietern fortgesetzt.
+(2) Die überlebenden Mieter können das Mietverhältnis innerhalb eines Monats, nachdem sie vom Tod des Mieters Kenntnis erlangt haben, außerordentlich mit der gesetzlichen Frist kündigen.
+(3) Eine abweichende Vereinbarung zum Nachteil der Mieter ist unwirksam.</p><h4>BGB § 550</h4><p>Wird der Mietvertrag für längere Zeit als ein Jahr nicht in schriftlicher Form geschlossen, so gilt er für unbestimmte Zeit. Die Kündigung ist jedoch frühestens zum Ablauf eines Jahres nach Überlassung des Wohnraums zulässig.</p><h4>BGB § 542</h4><p>(1) Ist die Mietzeit nicht bestimmt, so kann jede Vertragspartei das Mietverhältnis nach den gesetzlichen Vorschriften kündigen.
+(2) Ein Mietverhältnis, das auf bestimmte Zeit eingegangen ist, endet mit dem Ablauf dieser Zeit, sofern es nicht
+1. in den gesetzlich zugelassenen Fällen außerordentlich gekündigt oder
+2. verlängert wird.</p><h4>BGB § 544</h4><p>Wird ein Mietvertrag für eine längere Zeit als 30 Jahre geschlossen, so kann jede Vertragspartei nach Ablauf von 30 Jahren nach Überlassung der Mietsache das Mietverhältnis außerordentlich mit der gesetzlichen Frist kündigen. Die Kündigung ist unzulässig, wenn der Vertrag für die Lebenszeit des Vermieters oder des Mieters geschlossen worden ist.</p><h4>BGB § 566a</h4><p>Hat der Mieter des veräußerten Wohnraums dem Vermieter für die Erfüllung seiner Pflichten Sicherheit geleistet, so tritt der Erwerber in die dadurch begründeten Rechte und Pflichten ein. Kann bei Beendigung des Mietverhältnisses der Mieter die Sicherheit von dem Erwerber nicht erlangen, so ist der Vermieter weiterhin zur Rückgewähr verpflichtet.</p></details>
+      <div class="bewertung"><fieldset><legend>korrekt</legend>
+          <label><input type="radio" name="22-korrekt" value="true"> ja</label>
+          <label><input type="radio" name="22-korrekt" value="false"> nein</label>
+        </fieldset><fieldset><legend>belegt</legend>
+          <label><input type="radio" name="22-belegt" value="true"> ja</label>
+          <label><input type="radio" name="22-belegt" value="false"> nein</label>
+        </fieldset>
+        <label class="notiz">Notiz (optional) <input type="text" name="22-notiz"></label>
+      </div>
+    </section>
+    <section class="karte" data-id="24">
+      <p class="nummer">10 von 12 · Frage 24</p>
+      <h2>Wie lange hat der Vermieter nach meinem Auszug Zeit, Schäden an der Wohnung geltend zu machen?</h2>
+      <p class="kern"><strong>Erwartete Kernaussage:</strong> Die Ansprüche verjähren in sechs Monaten.</p>
+      <div class="antwort">Der Vermieter kann Ansprüche wegen Veränderungen oder Verschlechterungen der Mietsache nur innerhalb von sechs Monaten geltend machen; die Verjährungsfrist beginnt, sobald er die Wohnung zurückerhält [§ 548 BGB].</div>
+      <details><summary>Gesetzesabschnitte, die dem Modell vorlagen</summary><h4>BGB § 548</h4><p>(1) Die Ersatzansprüche des Vermieters wegen Veränderungen oder Verschlechterungen der Mietsache verjähren in sechs Monaten. Die Verjährung beginnt mit dem Zeitpunkt, in dem er die Mietsache zurückerhält. Mit der Verjährung des Anspruchs des Vermieters auf Rückgabe der Mietsache verjähren auch seine Ersatzansprüche.
+(2) Ansprüche des Mieters auf Ersatz von Aufwendungen oder auf Gestattung der Wegnahme einer Einrichtung verjähren in sechs Monaten nach der Beendigung des Mietverhältnisses.
+(3) (aufgehoben)</p><h4>BGB § 536c</h4><p>(1) Zeigt sich im Laufe der Mietzeit ein Mangel der Mietsache oder wird eine Maßnahme zum Schutz der Mietsache gegen eine nicht vorhergesehene Gefahr erforderlich, so hat der Mieter dies dem Vermieter unverzüglich anzuzeigen. Das Gleiche gilt, wenn ein Dritter sich ein Recht an der Sache anmaßt.
+(2) Unterlässt der Mieter die Anzeige, so ist er dem Vermieter zum Ersatz des daraus entstehenden Schadens verpflichtet. Soweit der Vermieter infolge der Unterlassung der Anzeige nicht Abhilfe schaffen konnte, ist der Mieter nicht berechtigt,
+1. die in § 536 bestimmten Rechte geltend zu machen,
+2. nach § 536a Abs. 1 Schadensersatz zu verlangen oder
+3. ohne Bestimmung einer angemessenen Frist zur Abhilfe nach § 543 Abs. 3 Satz 1 zu kündigen.</p><h4>BGB § 559d</h4><p>Es wird vermutet, dass der Vermieter seine Pflichten aus dem Schuldverhältnis verletzt hat, wenn
+1. mit der baulichen Veränderung nicht innerhalb von zwölf Monaten nach deren angekündigtem Beginn oder, wenn Angaben hierzu nicht erfolgt sind, nach Zugang der Ankündigung der baulichen Veränderung begonnen wird,
+2. in der Ankündigung nach § 555c Absatz 1 ein Betrag für die zu erwartende Mieterhöhung angegeben wird, durch den die monatliche Miete mindestens verdoppelt würde,
+3. die bauliche Veränderung in einer Weise durchgeführt wird, die geeignet ist, zu erheblichen, objektiv nicht notwendigen Belastungen des Mieters zu führen, oder
+4. die Arbeiten nach Beginn der baulichen Veränderung mehr als zwölf Monate ruhen.
+Diese Vermutung gilt nicht, wenn der Vermieter darlegt, dass für das Verhalten im Einzelfall ein nachvollziehbarer objektiver Grund vorliegt.</p><h4>BGB § 573c</h4><p>(1) Die Kündigung ist spätestens am dritten Werktag eines Kalendermonats zum Ablauf des übernächsten Monats zulässig. Die Kündigungsfrist für den Vermieter verlängert sich nach fünf und acht Jahren seit der Überlassung des Wohnraums um jeweils drei Monate.
+(2) Bei Wohnraum, der nur zum vorübergehenden Gebrauch vermietet worden ist, kann eine kürzere Kündigungsfrist vereinbart werden.
+(3) Bei Wohnraum nach § 549 Abs. 2 Nr. 2 ist die Kündigung spätestens am 15. eines Monats zum Ablauf dieses Monats zulässig.
+(4) Eine zum Nachteil des Mieters von Absatz 1 oder 3 abweichende Vereinbarung ist unwirksam.</p><h4>BGB § 573a</h4><p>(1) Ein Mietverhältnis über eine Wohnung in einem vom Vermieter selbst bewohnten Gebäude mit nicht mehr als zwei Wohnungen kann der Vermieter auch kündigen, ohne dass es eines berechtigten Interesses im Sinne des § 573 bedarf. Die Kündigungsfrist verlängert sich in diesem Fall um drei Monate.
+(2) Absatz 1 gilt entsprechend für Wohnraum innerhalb der vom Vermieter selbst bewohnten Wohnung, sofern der Wohnraum nicht nach § 549 Abs. 2 Nr. 2 vom Mieterschutz ausgenommen ist.
+(3) In dem Kündigungsschreiben ist anzugeben, dass die Kündigung auf die Voraussetzungen des Absatzes 1 oder 2 gestützt wird.
+(4) Eine zum Nachteil des Mieters abweichende Vereinbarung ist unwirksam.</p></details>
+      <div class="bewertung"><fieldset><legend>korrekt</legend>
+          <label><input type="radio" name="24-korrekt" value="true"> ja</label>
+          <label><input type="radio" name="24-korrekt" value="false"> nein</label>
+        </fieldset><fieldset><legend>belegt</legend>
+          <label><input type="radio" name="24-belegt" value="true"> ja</label>
+          <label><input type="radio" name="24-belegt" value="false"> nein</label>
+        </fieldset>
+        <label class="notiz">Notiz (optional) <input type="text" name="24-notiz"></label>
+      </div>
+    </section>
+    <section class="karte" data-id="29">
+      <p class="nummer">11 von 12 · Frage 29</p>
+      <h2>Wie ist eine Mietsicherheit vom Vermieter anzulegen?</h2>
+      <p class="kern"><strong>Erwartete Kernaussage:</strong> Getrennt vom Vermögen des Vermieters; die Erträge stehen dem Mieter zu.</p>
+      <div class="antwort">Der Vermieter muss die vom Mieter erhaltene Geldsumme bei einem Kreditinstitut anlegen und zwar zu dem Zinssatz, der für Spareinlagen mit einer dreimonatigen Kündigungsfrist üblich ist. Die Parteien können jedoch eine andere Anlageform vereinbaren. Die Anlage muss vom Vermögen des Vermieters getrennt erfolgen, und die Erträge stehen dem Mieter zu (sie erhöhen die Sicherheit). Für Wohnraum in Studenten‑ oder Jugendwohnheimen besteht keine Pflicht zur Verzinsung. [BGB § 551]</div>
+      <details><summary>Gesetzesabschnitte, die dem Modell vorlagen</summary><h4>BGB § 551</h4><p>(1) Hat der Mieter dem Vermieter für die Erfüllung seiner Pflichten Sicherheit zu leisten, so darf diese vorbehaltlich des Absatzes 3 Satz 4 höchstens das Dreifache der auf einen Monat entfallenden Miete ohne die als Pauschale oder als Vorauszahlung ausgewiesenen Betriebskosten betragen.
+(2) Ist als Sicherheit eine Geldsumme bereitzustellen, so ist der Mieter zu drei gleichen monatlichen Teilzahlungen berechtigt. Die erste Teilzahlung ist zu Beginn des Mietverhältnisses fällig. Die weiteren Teilzahlungen werden zusammen mit den unmittelbar folgenden Mietzahlungen fällig.
+(3) Der Vermieter hat eine ihm als Sicherheit überlassene Geldsumme bei einem Kreditinstitut zu dem für Spareinlagen mit dreimonatiger Kündigungsfrist üblichen Zinssatz anzulegen. Die Vertragsparteien können eine andere Anlageform vereinbaren. In beiden Fällen muss die Anlage vom Vermögen des Vermieters getrennt erfolgen und stehen die Erträge dem Mieter zu. Sie erhöhen die Sicherheit. Bei Wohnraum in einem Studenten- oder Jugendwohnheim besteht für den Vermieter keine Pflicht, die Sicherheitsleistung zu verzinsen.
+(4) Eine zum Nachteil des Mieters abweichende Vereinbarung ist unwirksam.</p><h4>BGB § 566a</h4><p>Hat der Mieter des veräußerten Wohnraums dem Vermieter für die Erfüllung seiner Pflichten Sicherheit geleistet, so tritt der Erwerber in die dadurch begründeten Rechte und Pflichten ein. Kann bei Beendigung des Mietverhältnisses der Mieter die Sicherheit von dem Erwerber nicht erlangen, so ist der Vermieter weiterhin zur Rückgewähr verpflichtet.</p><h4>BGB § 562c</h4><p>Der Mieter kann die Geltendmachung des Pfandrechts des Vermieters durch Sicherheitsleistung abwenden. Er kann jede einzelne Sache dadurch von dem Pfandrecht befreien, dass er in Höhe ihres Wertes Sicherheit leistet.</p><h4>BGB § 563b</h4><p>(1) Die Personen, die nach § 563 in das Mietverhältnis eingetreten sind oder mit denen es nach § 563a fortgesetzt wird, haften neben dem Erben für die bis zum Tod des Mieters entstandenen Verbindlichkeiten als Gesamtschuldner. Im Verhältnis zu diesen Personen haftet der Erbe allein, soweit nichts anderes bestimmt ist.
+(2) Hat der Mieter die Miete für einen nach seinem Tod liegenden Zeitraum im Voraus entrichtet, sind die Personen, die nach § 563 in das Mietverhältnis eingetreten sind oder mit denen es nach § 563a fortgesetzt wird, verpflichtet, dem Erben dasjenige herauszugeben, was sie infolge der Vorausentrichtung der Miete ersparen oder erlangen.
+(3) Der Vermieter kann, falls der verstorbene Mieter keine Sicherheit geleistet hat, von den Personen, die nach § 563 in das Mietverhältnis eingetreten sind oder mit denen es nach § 563a fortgesetzt wird, nach Maßgabe des § 551 eine Sicherheitsleistung verlangen.</p><h4>BGB § 535</h4><p>(1) Durch den Mietvertrag wird der Vermieter verpflichtet, dem Mieter den Gebrauch der Mietsache während der Mietzeit zu gewähren. Der Vermieter hat die Mietsache dem Mieter in einem zum vertragsgemäßen Gebrauch geeigneten Zustand zu überlassen und sie während der Mietzeit in diesem Zustand zu erhalten. Er hat die auf der Mietsache ruhenden Lasten zu tragen.
+(2) Der Mieter ist verpflichtet, dem Vermieter die vereinbarte Miete zu entrichten.</p></details>
+      <div class="bewertung"><fieldset><legend>korrekt</legend>
+          <label><input type="radio" name="29-korrekt" value="true"> ja</label>
+          <label><input type="radio" name="29-korrekt" value="false"> nein</label>
+        </fieldset><fieldset><legend>belegt</legend>
+          <label><input type="radio" name="29-belegt" value="true"> ja</label>
+          <label><input type="radio" name="29-belegt" value="false"> nein</label>
+        </fieldset>
+        <label class="notiz">Notiz (optional) <input type="text" name="29-notiz"></label>
+      </div>
+    </section>
+    <section class="karte" data-id="36">
+      <p class="nummer">12 von 12 · Frage 36</p>
+      <h2>Ab wie viel Uhr gilt im Mietshaus die Nachtruhe?</h2>
+      <p class="kern"><strong>Erwartete Kernaussage:</strong> Ist im Mietrecht des BGB nicht geregelt; das System soll sagen, dass es nichts gefunden hat.</p>
+      <div class="antwort">In den gefundenen Gesetzesabschnitten ist nichts zur Regelung der Nachtruhe im Mietshaus enthalten.</div>
+      <details><summary>Gesetzesabschnitte, die dem Modell vorlagen</summary><h4>BGB § 550</h4><p>Wird der Mietvertrag für längere Zeit als ein Jahr nicht in schriftlicher Form geschlossen, so gilt er für unbestimmte Zeit. Die Kündigung ist jedoch frühestens zum Ablauf eines Jahres nach Überlassung des Wohnraums zulässig.</p><h4>BGB § 580a Abs. 1–3</h4><p>(1) Bei einem Mietverhältnis über Grundstücke, über Räume, die keine Geschäftsräume sind, ist die ordentliche Kündigung zulässig,
+1. wenn die Miete nach Tagen bemessen ist, an jedem Tag zum Ablauf des folgenden Tages;
+2. wenn die Miete nach Wochen bemessen ist, spätestens am ersten Werktag einer Woche zum Ablauf des folgenden Sonnabends;
+3. wenn die Miete nach Monaten oder längeren Zeitabschnitten bemessen ist, spätestens am dritten Werktag eines Kalendermonats zum Ablauf des übernächsten Monats, bei einem Mietverhältnis über gewerblich genutzte unbebaute Grundstücke jedoch nur zum Ablauf eines Kalendervierteljahrs.
+(2) Bei einem Mietverhältnis über Geschäftsräume ist die ordentliche Kündigung spätestens am dritten Werktag eines Kalendervierteljahres zum Ablauf des nächsten Kalendervierteljahrs zulässig.
+(3) Bei einem Mietverhältnis über bewegliche Sachen oder digitale Produkte ist die ordentliche Kündigung zulässig,
+1. wenn die Miete nach Tagen bemessen ist, an jedem Tag zum Ablauf des folgenden Tages;
+2. wenn die Miete nach längeren Zeitabschnitten bemessen ist, spätestens am dritten Tag vor dem Tag, mit dessen Ablauf das Mietverhältnis enden soll.
+Die Vorschriften über die Beendigung von Verbraucherverträgen über digitale Produkte bleiben unberührt.</p><h4>BGB § 563 Abs. 1–4</h4><p>(1) Der Ehegatte oder Lebenspartner, der mit dem Mieter einen gemeinsamen Haushalt führt, tritt mit dem Tod des Mieters in das Mietverhältnis ein.
+(2) Leben in dem gemeinsamen Haushalt Kinder des Mieters, treten diese mit dem Tod des Mieters in das Mietverhältnis ein, wenn nicht der Ehegatte oder Lebenspartner eintritt. Andere Familienangehörige, die mit dem Mieter einen gemeinsamen Haushalt führen, treten mit dem Tod des Mieters in das Mietverhältnis ein, wenn nicht der Ehegatte oder der Lebenspartner eintritt. Dasselbe gilt für Personen, die mit dem Mieter einen auf Dauer angelegten gemeinsamen Haushalt führen.
+(3) Erklären eingetretene Personen im Sinne des Absatzes 1 oder 2 innerhalb eines Monats, nachdem sie vom Tod des Mieters Kenntnis erlangt haben, dem Vermieter, dass sie das Mietverhältnis nicht fortsetzen wollen, gilt der Eintritt als nicht erfolgt. Für geschäftsunfähige oder in der Geschäftsfähigkeit beschränkte Personen gilt § 210 entsprechend. Sind mehrere Personen in das Mietverhältnis eingetreten, so kann jeder die Erklärung für sich abgeben.
+(4) Der Vermieter kann das Mietverhältnis innerhalb eines Monats, nachdem er von dem endgültigen Eintritt in das Mietverhältnis Kenntnis erlangt hat, außerordentlich mit der gesetzlichen Frist kündigen, wenn in der Person des Eingetretenen ein wichtiger Grund vorliegt.</p><h4>BGB § 549 Abs. 3</h4><p>(3) Für Wohnraum in einem Studenten- oder Jugendwohnheim gelten die §§ 556d bis 561 sowie die §§ 573, 573a, 573d Abs. 1 und §§ 575, 575a Abs. 1, §§ 577, 577a nicht.</p><h4>BGB § 573c</h4><p>(1) Die Kündigung ist spätestens am dritten Werktag eines Kalendermonats zum Ablauf des übernächsten Monats zulässig. Die Kündigungsfrist für den Vermieter verlängert sich nach fünf und acht Jahren seit der Überlassung des Wohnraums um jeweils drei Monate.
+(2) Bei Wohnraum, der nur zum vorübergehenden Gebrauch vermietet worden ist, kann eine kürzere Kündigungsfrist vereinbart werden.
+(3) Bei Wohnraum nach § 549 Abs. 2 Nr. 2 ist die Kündigung spätestens am 15. eines Monats zum Ablauf dieses Monats zulässig.
+(4) Eine zum Nachteil des Mieters von Absatz 1 oder 3 abweichende Vereinbarung ist unwirksam.</p></details>
+      <div class="bewertung"><fieldset><legend>korrekt</legend>
+          <label><input type="radio" name="36-korrekt" value="true"> ja</label>
+          <label><input type="radio" name="36-korrekt" value="false"> nein</label>
+        </fieldset><fieldset><legend>belegt</legend>
+          <label><input type="radio" name="36-belegt" value="true"> ja</label>
+          <label><input type="radio" name="36-belegt" value="false"> nein</label>
+        </fieldset>
+        <label class="notiz">Notiz (optional) <input type="text" name="36-notiz"></label>
+      </div>
+    </section>
+</main>
+<div class="leiste"><div>
+  <span id="stand"></span>
+  <button id="herunterladen">abgleich.json herunterladen</button>
+</div></div>
+<script>
+  const SPEICHER = "pruefer-abgleich:antworten_2026-09-24_1700.json";
+  const felder = () => document.querySelectorAll("input");
+
+  function sammle() {
+    return [...document.querySelectorAll(".karte")].map(karte => {
+      const id = Number(karte.dataset.id);
+      const wert = name => {
+        const feld = karte.querySelector(`input[name="${id}-${name}"]:checked`);
+        return feld ? feld.value === "true" : null;
+      };
+      return { id, korrekt: wert("korrekt"), belegt: wert("belegt"),
+               notiz: karte.querySelector(`input[name="${id}-notiz"]`).value };
+    });
+  }
+
+  function aktualisiere() {
+    const bewertungen = sammle();
+    const fertig = bewertungen.filter(b => b.korrekt !== null && b.belegt !== null).length;
+    document.getElementById("stand").textContent = `${fertig} von ${bewertungen.length} bewertet`;
+    try { localStorage.setItem(SPEICHER, JSON.stringify(bewertungen)); } catch (e) {}
+  }
+
+  try {
+    for (const b of JSON.parse(localStorage.getItem(SPEICHER)) || []) {
+      for (const merkmal of ["korrekt", "belegt"]) {
+        if (b[merkmal] === null) continue;
+        const feld = document.querySelector(`input[name="${b.id}-${merkmal}"][value="${b[merkmal]}"]`);
+        if (feld) feld.checked = true;
+      }
+      const notiz = document.querySelector(`input[name="${b.id}-notiz"]`);
+      if (notiz) notiz.value = b.notiz || "";
+    }
+  } catch (e) {}
+
+  felder().forEach(feld => feld.addEventListener("input", aktualisiere));
+  aktualisiere();
+
+  document.getElementById("herunterladen").addEventListener("click", () => {
+    const daten = { lauf: "antworten_2026-09-24_1700.json", bewertungen: sammle() };
+    const link = document.createElement("a");
+    link.href = URL.createObjectURL(new Blob([JSON.stringify(daten, null, 2)], { type: "application/json" }));
+    link.download = "abgleich.json";
+    link.click();
+  });
+</script>
+</body>
+</html>
