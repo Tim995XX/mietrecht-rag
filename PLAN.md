@@ -38,8 +38,9 @@ Zwei austauschbare Stellen ("Steckdosen"):
 ## Etappe 2: Suche und Antworten
 
 - [x] Paragraphen in Abschnitte zerlegen (`zerlegen.py`): bis 200 Wörter ein Paragraph = ein Abschnitt, längere an Absätzen „(n)“ geteilt und wieder gruppiert; 105 Paragraphen → 129 Abschnitte, Quelle z. B. „BGB § 569 Abs. 1–2“
-- [ ] Lokales, mehrsprachiges Embedding-Modell auswählen (muss Deutsch können und auf der CPU laufen)
-- [ ] Vektordatenbank einrichten und Suche bauen (`suche.py`)
+- [x] Lokales, mehrsprachiges Embedding-Modell auswählen: `intfloat/multilingual-e5-base` (sentence-transformers, PyTorch als CPU-Version)
+- [x] Suche bauen (`suche.py`): bewusst NumPy statt Vektordatenbank (129 Abschnitte); Vektoren werden in `daten/` zwischengespeichert
+  - Erster Eindruck: Fragen mit Gesetzesvokabular klappen (Mieterhöhung, Modernisierung), Alltagswörter nicht: „Kaution“ → § 551 erst Platz 16, „Schimmel, weniger zahlen“ → § 536 Platz 14, „Eigenbedarf“ → § 573 Platz 8. Ursache: Wortschatz-Lücke (Kaution ↔ Mietsicherheit). Titel vor dem Text einzubetten war unter drei getesteten Varianten die beste.
 - [ ] Sprachmodell-Steckdose (`llm/`) mit erstem Anbieter; Entscheidung: Ollama oder kostenloser API-Anbieter (aktuelle Limits prüfen)
 - [ ] Prompt: nur auf Basis der gefundenen Paragraphen antworten und Quellen nennen
 - [ ] Kommandozeilen-Programm: Frage eingeben → Antwort mit Quellen
@@ -55,6 +56,9 @@ Zwei austauschbare Stellen ("Steckdosen"):
 
 - [ ] Varianten vergleichen: Abschnittsgrößen, Embedding-Modelle, Anzahl der Treffer
 - [ ] Reranking ausprobieren (Suchergebnisse nachsortieren)
+- [ ] Hybride Suche: Embeddings + Stichwortsuche (BM25)
+- [ ] Frage vor der Suche vom Sprachmodell in Gesetzessprache umformulieren lassen
+- [ ] Stärkere Embedding-Modelle vergleichen (z. B. `BAAI/bge-m3`)
 - [ ] Gliederung als Zusatzinfo nutzen (z. B. "Mietverhältnisse über Wohnraum")
 - [ ] Sprachmodelle vergleichen (lokal vs. API) und das Ergebnis dokumentieren
 - [ ] Jede Änderung mit Zahlen aus Etappe 3 belegen
