@@ -1,6 +1,7 @@
 """Tests für die Sprachmodell-Steckdose, ohne echte Anfragen ins Internet."""
 
 import pytest
+import requests
 
 from rag_projekt import llm
 from rag_projekt.llm import Sprachmodell, lade_sprachmodell
@@ -43,15 +44,21 @@ def test_unbekannter_anbieter(tmp_path):
         lade_sprachmodell(_env(tmp_path, "LLM_ANBIETER=gibtsnicht\n"))
 
 
+class _FalscheAntwort:
+    def __init__(self, status_code=200, headers=None):
+        self.status_code = status_code
+        self.headers = headers or {}
+
+    def raise_for_status(self):
+        if self.status_code >= 400:
+            raise requests.HTTPError(f"{self.status_code} Fehler")
+
+    def json(self):
+        return {"choices": [{"message": {"content": "Hallo!"}}]}
+
+
 def test_antworte_schickt_openai_kompatible_anfrage(monkeypatch):
     gesendet = {}
-
-    class _FalscheAntwort:
-        def raise_for_status(self):
-            pass
-
-        def json(self):
-            return {"choices": [{"message": {"content": "Hallo!"}}]}
 
     def falsches_post(url, headers, json, timeout):
         gesendet.update(url=url, headers=headers, json=json)
@@ -69,3 +76,27 @@ def test_antworte_schickt_openai_kompatible_anfrage(monkeypatch):
         {"role": "system", "content": "Regeln"},
         {"role": "user", "content": "Frage"},
     ]
+
+
+@pytest.fixture
+def wartezeiten(monkeypatch):
+    """Ersetzt time.sleep, damit die Tests nicht wirklich warten."""
+    gewartet = []
+    monkeypatch.setattr(llm.time, "sleep", gewartet.append)
+    return gewartet
+
+
+def test_wartet_bei_limit_und_versucht_es_erneut(monkeypatch, wartezeiten):
+    antworten = iter([_FalscheAntwort(429, {"retry-after": "7"}), _FalscheAntwort()])
+    monkeypatch.setattr(llm.requests, "post", lambda *args, **kwargs: next(antworten))
+
+    assert Sprachmodell("https://beispiel.de/v1", "testmodell").antworte("Regeln", "Frage") == "Hallo!"
+    assert wartezeiten == [7.0]
+
+
+def test_gibt_nach_letztem_versuch_auf(monkeypatch, wartezeiten):
+    monkeypatch.setattr(llm.requests, "post", lambda *args, **kwargs: _FalscheAntwort(429))
+
+    with pytest.raises(requests.HTTPError, match="429"):
+        Sprachmodell("https://beispiel.de/v1", "testmodell").antworte("Regeln", "Frage")
+    assert wartezeiten == [llm.STANDARD_WARTEZEIT] * (llm.MAX_VERSUCHE - 1)

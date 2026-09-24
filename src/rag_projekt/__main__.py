@@ -3,6 +3,8 @@
 Start mit:  python -m rag_projekt
 """
 
+import requests
+
 from rag_projekt.antwort import beantworte
 from rag_projekt.llm import lade_sprachmodell
 from rag_projekt.loader.gesetz import lade_mietrecht
@@ -21,7 +23,11 @@ def main():
 
     print(f"Bereit ({sprachmodell.modell}). Frage eingeben, leere Zeile beendet.\n")
     while frage := input("Frage: ").strip():
-        antwort = beantworte(frage, suche, sprachmodell)
+        try:
+            antwort = beantworte(frage, suche, sprachmodell)
+        except requests.RequestException as fehler:
+            print(f"\nDas Sprachmodell ist gerade nicht erreichbar: {fehler}\n")
+            continue
         print(f"\n{antwort.text}\n")
         print("Gefundene Abschnitte:")
         for treffer in antwort.treffer:

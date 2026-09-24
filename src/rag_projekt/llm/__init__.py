@@ -8,6 +8,8 @@ Welcher Anbieter benutzt wird, steht in der Datei `.env` (Vorlage: `.env.example
 """
 
 import os
+import sys
+import time
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -15,6 +17,8 @@ import requests
 from dotenv import load_dotenv
 
 ENV_DATEI = Path(__file__).resolve().parents[3] / ".env"
+MAX_VERSUCHE = 4  # erster Versuch plus bis zu drei Wiederholungen
+STANDARD_WARTEZEIT = 20  # Sekunden, falls der Anbieter keine Wartezeit nennt
 
 
 @dataclass
@@ -39,21 +43,33 @@ class Sprachmodell:
         self.timeout = timeout  # großzügig, weil lokale Modelle auf der CPU langsam sind
 
     def antworte(self, system: str, nachricht: str) -> str:
-        """Schickt eine Anweisung (`system`) und eine Nachricht und gibt die Antwort zurück."""
+        """Schickt eine Anweisung (`system`) und eine Nachricht und gibt die Antwort zurück.
+
+        Kostenlose Anbieter begrenzen die Tokens pro Minute (Groq: 8.000). Wird die
+        Grenze erreicht (Status 429), warten wir so lange, wie der Anbieter in der
+        Kopfzeile "retry-after" angibt, und versuchen es erneut.
+        """
         kopfzeilen = {"Authorization": f"Bearer {self.schluessel}"} if self.schluessel else {}
-        antwort = requests.post(
-            f"{self.basis_url}/chat/completions",
-            headers=kopfzeilen,
-            json={
-                "model": self.modell,
-                "messages": [
-                    {"role": "system", "content": system},
-                    {"role": "user", "content": nachricht},
-                ],
-                "temperature": 0,  # möglichst gleiche Antworten auf gleiche Fragen
-            },
-            timeout=self.timeout,
-        )
+        for versuch in range(MAX_VERSUCHE):
+            antwort = requests.post(
+                f"{self.basis_url}/chat/completions",
+                headers=kopfzeilen,
+                json={
+                    "model": self.modell,
+                    "messages": [
+                        {"role": "system", "content": system},
+                        {"role": "user", "content": nachricht},
+                    ],
+                    "temperature": 0,  # möglichst gleiche Antworten auf gleiche Fragen
+                },
+                timeout=self.timeout,
+            )
+            if antwort.status_code != 429 or versuch == MAX_VERSUCHE - 1:
+                break
+            wartezeit = float(antwort.headers.get("retry-after", STANDARD_WARTEZEIT))
+            print(f"Anfragelimit erreicht, warte {wartezeit:.0f} s ...", file=sys.stderr)
+            time.sleep(wartezeit)
+
         antwort.raise_for_status()
         return antwort.json()["choices"][0]["message"]["content"]
 

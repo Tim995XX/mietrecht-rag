@@ -39,3 +39,12 @@ def test_beantworte_verbindet_suche_und_sprachmodell():
     assert suche.anzahl == 2
     assert sprachmodell.system == SYSTEM_PROMPT
     assert sprachmodell.nachricht == baue_nachricht("Wie hoch ist die Kaution?", TREFFER)
+
+
+def test_unsichtbare_zeichen_werden_entfernt():
+    class _Modell:
+        def antworte(self, system, nachricht):
+            return "Drei Monatsmieten [\u200bBGB § 551]."
+
+    antwort = beantworte("Kaution?", _FalscheSuche(), _Modell())
+    assert antwort.text == "Drei Monatsmieten [BGB § 551]."
