@@ -41,7 +41,7 @@ Zwei austauschbare Stellen ("Steckdosen"):
 - [x] Lokales, mehrsprachiges Embedding-Modell auswählen: `intfloat/multilingual-e5-base` (sentence-transformers, PyTorch als CPU-Version)
 - [x] Suche bauen (`suche.py`): bewusst NumPy statt Vektordatenbank (129 Abschnitte); Vektoren werden in `daten/` zwischengespeichert
   - Erster Eindruck: Fragen mit Gesetzesvokabular klappen (Mieterhöhung, Modernisierung), Alltagswörter nicht: „Kaution“ → § 551 erst Platz 16, „Schimmel, weniger zahlen“ → § 536 Platz 14, „Eigenbedarf“ → § 573 Platz 8. Ursache: Wortschatz-Lücke (Kaution ↔ Mietsicherheit). Titel vor dem Text einzubetten war unter drei getesteten Varianten die beste.
-- [ ] Sprachmodell-Steckdose (`llm/`) mit erstem Anbieter; Entscheidung: Ollama oder kostenloser API-Anbieter (aktuelle Limits prüfen)
+- [x] Sprachmodell-Steckdose (`llm/`): eine Klasse für die OpenAI-kompatible Schnittstelle; Anbieter per `.env` wählbar: **Groq** (Standard, `openai/gpt-oss-120b`, kostenlos, laut Vergleichsartikeln kein Training auf Nutzerdaten) oder **Ollama** (lokal). Recherche Sept. 2026: Gemini (Daten werden laut Google-Preisseite genutzt), Mistral (Handynummer, Opt-out nötig), OpenRouter (nur 50 Anfragen/Tag) verworfen
 - [ ] Prompt: nur auf Basis der gefundenen Paragraphen antworten und Quellen nennen
 - [ ] Kommandozeilen-Programm: Frage eingeben → Antwort mit Quellen
 
