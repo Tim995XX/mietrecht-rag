@@ -62,19 +62,27 @@ Zwei austauschbare Stellen ("Steckdosen"):
   - Referenz-Bewertung durch Claude (`evaluation/abgleich_claude.json`, **kein Mensch**, nicht blind): **korrekt 100 %** Übereinstimmung, **belegt nur 75 %**. Der Prüfer sagt bei „belegt“ immer ja; übersehen: Frage 7 (§ 550 falsch verallgemeinert), 8 (8 statt 9 Monate), 22 (§ 566a zu „Kauf bricht nicht Miete“ verallgemeinert). Bei 22 übernimmt der Prüfer sogar die falsche Deutung der Antwort
   - Folgerung: „korrekt“ ist verlässlich, „belegt“ überschätzt die Belegtheit deutlich (Referenz: 9/12 belegt, Prüfer: 12/12)
 - [ ] Offen: Nutzer prüft die 3 strittigen Fälle (7, 8, 22) selbst
-- [ ] Optional: Prüfer-Prompt verschärfen (jede Aussage einzeln mit Fundstelle auflisten lassen) und gegen die Referenz-Bewertung erneut abgleichen
 - [x] Mess-Skript, das alle Werte auf einen Blick ausgibt (Tabelle nach Gruppen, Ergebnisse als JSON in `evaluation/ergebnisse/`)
 
 ## Etappe 4: Verbessern und belegen
 
-- [ ] **Als Erstes: Synonymliste** Alltagswort → Gesetzeswort (Kaution → Mietsicherheit, Nebenkosten → Betriebskosten, …)
+Fehleranalyse aus Etappe 3 (Ursache → Lösung):
+- **Hub-Abschnitt § 550** (34 Wörter, nur Allerweltswörter) steht bei 13 von 38 Fragen unter den Top 5 und verführt das Modell zu falschen Anwendungen (Frage 7) → Reranker; Prompt-Regel „Voraussetzungen prüfen“
+- **Überdehnung** eines verwandten Paragraphen, wenn der richtige fehlt (Frage 22: § 566a statt § 566) → Synonyme (verkauft → veräußert); dieselbe Prompt-Regel
+- **Rechenfehler** 8 statt 9 Monate (Frage 8): Modell setzt „zum Ablauf des übernächsten Monats“ als 2 statt knapp 3 Monate an → Prompt „Fristen Schritt für Schritt vorrechnen“; Erläuterung im Register
+- **Prüfer** übernimmt die Deutung der Antwort → jede Aussage einzeln mit Fundstelle prüfen lassen
+
+- [ ] **Schritt 1: Prompt-Regeln** „Voraussetzungen jedes Abschnitts prüfen, Regeln nicht auf andere Fälle übertragen“ und „Fristen/Beträge Schritt für Schritt vorrechnen“; voller Lauf über alle 38 Fragen (Gefahr: Übervorsicht)
+- [ ] **Schritt 2: Synonymliste** Alltagswort → Gesetzeswort (Kaution → Mietsicherheit, Nebenkosten → Betriebskosten, …)
   - Unabhängig vom Fragenkatalog erstellen (sonst Überanpassung an die Testfragen)
   - Zwei Varianten vergleichen: (a) Frage vor der Suche erweitern, (b) Abschnitte beim Einbetten um Stichwörter ergänzen
   - Danach schreibt der Nutzer 10–15 **neue** Holdout-Fragen, die die Liste nicht kennt; erst die zählen als Beleg
   - Anschließend gegen „Sprachmodell formuliert die Frage um“ vergleichen
+  - Erweiterung zum Erläuterungsregister (z. B. § 573c: Grundfrist knapp drei Monate, nach 5/8 Jahren sechs/neun Monate); als Erläuterung kennzeichnen, nicht als Gesetzestext
+- [ ] **Schritt 3: Reranker** (z. B. `BAAI/bge-reranker-v2-m3`, lokal): Top 20 neu sortieren; Ziel u. a.: § 550 seltener unter den Top 5
+- [ ] **Schritt 4: Prüfer mit Einzelaussagen** (Claim Decomposition); Erfolg = erkennt Fälle 7, 8, 22 in `abgleich_claude.json`
 
 - [ ] Varianten vergleichen: Abschnittsgrößen, Embedding-Modelle, Anzahl der Treffer
-- [ ] Reranking ausprobieren (Suchergebnisse nachsortieren)
 - [ ] Hybride Suche: Embeddings + Stichwortsuche (BM25). Achtung: hilft bei exakten Fachbegriffen und §-Nummern, **nicht** bei Synonymen (Kaution ≠ Mietsicherheit)
 - [ ] Frage vor der Suche vom Sprachmodell in Gesetzessprache umformulieren lassen
 - [ ] Stärkere Embedding-Modelle vergleichen (z. B. `BAAI/bge-m3`)
