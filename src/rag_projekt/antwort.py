@@ -31,12 +31,16 @@ class Antwort:
     treffer: list[Treffer]  # die Abschnitte, die das Sprachmodell zu sehen bekam
 
 
-def baue_nachricht(frage: str, treffer: list[Treffer]) -> str:
-    """Setzt die gefundenen Abschnitte und die Frage zu einer Nachricht zusammen."""
-    abschnitte = "\n\n".join(
+def formatiere_abschnitte(treffer: list[Treffer]) -> str:
+    """Die gefundenen Abschnitte als Text, jeder mit seiner Quelle in eckigen Klammern."""
+    return "\n\n".join(
         f"[{t.abschnitt.quelle}] {t.abschnitt.titel}\n{t.abschnitt.text}" for t in treffer
     )
-    return f"Gesetzesabschnitte:\n\n{abschnitte}\n\nFrage: {frage}"
+
+
+def baue_nachricht(frage: str, treffer: list[Treffer]) -> str:
+    """Setzt die gefundenen Abschnitte und die Frage zu einer Nachricht zusammen."""
+    return f"Gesetzesabschnitte:\n\n{formatiere_abschnitte(treffer)}\n\nFrage: {frage}"
 
 
 def beantworte(frage: str, suche: Suche, sprachmodell: Sprachmodell, anzahl: int = 5) -> Antwort:

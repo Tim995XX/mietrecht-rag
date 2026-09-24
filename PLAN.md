@@ -52,17 +52,26 @@ Zwei austauschbare Stellen ("Steckdosen"):
 - [x] Testdatensatz `evaluation/fragen.json`: 38 Fragen (28 Alltagssprache, 6 Fachsprache, 4 außerhalb des BGB-Mietrechts) mit erwarteten Paragraphen und am Gesetzestext geprüfter Kernaussage
 - [x] Suche messen (`python -m rag_projekt.evaluation suche`): Treffer@1/3/5 und MRR, getrennt nach Alltags- und Fachsprache; Ergebnisse in `evaluation/ergebnisse/`
   - **Ausgangswert** (e5-base, 200 Wörter, Titel eingebettet): Treffer@5 = 0,82 (Alltag 0,79, Fach 1,00), MRR = 0,64. Nicht gefunden: Kaution (2×), Eigenbedarf (Platz 8), Kündigung per WhatsApp, Untervermietung, Hausverkauf
-- [ ] Antworten messen: Ist die Antwort korrekt und nennt sie die richtige Quelle?
-  - Zitate tolerant auf Paragraphen-Ebene auswerten (mit/ohne „BGB“, beliebige Leerzeichen, mit/ohne Absatz)
-  - Zusätzlich messen: Ist jede Aussage durch die mitgeschickten Abschnitte gedeckt? (Aussagen aus eigenem Wissen erkennen)
-  - Laufzeit einplanen: 30 Fragen ≈ 10 Minuten wegen des Groq-Limits
-- [ ] Mess-Skript, das alle Werte auf einen Blick ausgibt
+- [x] Antworten messen (`python -m rag_projekt.evaluation antworten [--anzahl N]`): automatisch (Suche richtig, richtige Quelle zitiert, nur vorliegende Quellen zitiert) plus Prüfer-Modell („LLM-as-a-Judge“: korrekt, belegt); Gruppen „suche ok“/„suche daneben“ trennen Such- von Modellfehlern
+  - Zitate zählen nur in eckigen Klammern, tolerant geschrieben (mit/ohne „BGB“, beliebige Leerzeichen, mit/ohne Absatz)
+  - Prüfer: `qwen/qwen3.8-27b` (andere Modellfamilie). `gpt-oss-20b` hat im Vergleich zwei gleichartige „nichts gefunden“-Antworten dreimal in Folge unterschiedlich bewertet
+  - Laufzeit: 38 Fragen ≈ 20 Minuten (76 Anfragen, Groq-Minutenlimit)
+  - **Ausgangswert** (Lauf 2026-09-24 17:00): korrekt 0,84 (Alltag 0,79, Fach 1,00, außerhalb 1,00), richtige Quelle 0,79, nur vorliegende Quellen zitiert 1,00. Liegt der richtige Abschnitt vor, ist die Antwort zu 96 % korrekt; fehlt er, nur zu 17 % → **die Suche ist der Engpass**
+  - **Grenzen des Prüfers:** „belegt“ = 1,00 ist zu optimistisch. Stichprobe (7 Antworten) fand 2 übersehene Fälle: Frage 21 verdreht die Schonfrist aus § 569, Frage 22 verallgemeinert § 566a (Kaution) zu „Kauf bricht nicht Miete“. Frage 8: Modell rechnet 8 statt 9 Monate (vom Prüfer erkannt)
+- [ ] Prüfer gegen menschliches Urteil abgleichen: Nutzer bewertet ~10–15 Antworten selbst, Übereinstimmung mit dem Prüfer ausrechnen; ggf. Prüfer-Prompt verschärfen (jede Aussage einzeln prüfen)
+- [x] Mess-Skript, das alle Werte auf einen Blick ausgibt (Tabelle nach Gruppen, Ergebnisse als JSON in `evaluation/ergebnisse/`)
 
 ## Etappe 4: Verbessern und belegen
 
+- [ ] **Als Erstes: Synonymliste** Alltagswort → Gesetzeswort (Kaution → Mietsicherheit, Nebenkosten → Betriebskosten, …)
+  - Unabhängig vom Fragenkatalog erstellen (sonst Überanpassung an die Testfragen)
+  - Zwei Varianten vergleichen: (a) Frage vor der Suche erweitern, (b) Abschnitte beim Einbetten um Stichwörter ergänzen
+  - Danach schreibt der Nutzer 10–15 **neue** Holdout-Fragen, die die Liste nicht kennt; erst die zählen als Beleg
+  - Anschließend gegen „Sprachmodell formuliert die Frage um“ vergleichen
+
 - [ ] Varianten vergleichen: Abschnittsgrößen, Embedding-Modelle, Anzahl der Treffer
 - [ ] Reranking ausprobieren (Suchergebnisse nachsortieren)
-- [ ] Hybride Suche: Embeddings + Stichwortsuche (BM25)
+- [ ] Hybride Suche: Embeddings + Stichwortsuche (BM25). Achtung: hilft bei exakten Fachbegriffen und §-Nummern, **nicht** bei Synonymen (Kaution ≠ Mietsicherheit)
 - [ ] Frage vor der Suche vom Sprachmodell in Gesetzessprache umformulieren lassen
 - [ ] Stärkere Embedding-Modelle vergleichen (z. B. `BAAI/bge-m3`)
 - [ ] Gliederung als Zusatzinfo nutzen (z. B. "Mietverhältnisse über Wohnraum")

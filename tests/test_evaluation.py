@@ -1,15 +1,23 @@
 """Tests für die Auswertung."""
 
 import pytest
+import requests
 
+from rag_projekt.antwort import Antwort
 from rag_projekt.dokument import Dokument
 from rag_projekt.evaluation import (
     Frage,
+    bewerte_antwort,
     kennzahlen,
+    kennzahlen_antworten,
     lade_fragen,
+    lies_json,
+    messe_antworten,
     messe_suche,
     paragraphen_in,
+    pruefe,
     rang,
+    zitierte_paragraphen,
 )
 from rag_projekt.suche import Treffer
 
@@ -21,6 +29,11 @@ def _frage(paragraphen, typ="alltag", id=1):
 def test_paragraphen_in_erkennt_verschiedene_schreibweisen():
     text = "Siehe [BGB § 558 Abs. 1–2], [§ 536c Abs. 1] und §573a."
     assert paragraphen_in(text) == ["§ 558", "§ 536c", "§ 573a"]
+
+
+def test_nur_zitate_in_eckigen_klammern_zaehlen():
+    antwort = "Entschädigung nach § 546a [BGB § 571 Abs. 1]; siehe § 721 ZPO [§\u202f569 Abs. 3, § 543]."
+    assert zitierte_paragraphen(antwort) == {"§ 571", "§ 569", "§ 543"}
 
 
 def test_rang_findet_ersten_richtigen_abschnitt():
@@ -63,3 +76,89 @@ def test_fragenkatalog_ist_gueltig():
         assert f.typ in ("alltag", "fachlich", "ausserhalb")
         assert (f.paragraphen == []) == (f.typ == "ausserhalb")
         assert all(paragraphen_in(p) == [p] for p in f.paragraphen)
+
+
+# --- Antworten ---------------------------------------------------------------
+
+TREFFER = [Treffer(Dokument(text="Höchstens drei Monatsmieten.", quelle="BGB § 551"), 0.9)]
+
+
+class _Modell:
+    """Gibt immer denselben Text zurück, egal was gefragt wird."""
+
+    def __init__(self, text):
+        self.text = text
+
+    def antworte(self, system, nachricht):
+        self.nachricht = nachricht
+        return self.text
+
+
+def test_lies_json_auch_mit_text_drumherum():
+    assert lies_json('Hier mein Urteil: {"korrekt": true} Ende.') == {"korrekt": True}
+    assert lies_json("kein JSON") == {}
+
+
+def test_pruefe_gibt_frage_kernaussage_abschnitte_und_antwort_weiter():
+    pruefer = _Modell('{"korrekt": true, "belegt": false, "begruendung": "Satz 2 fehlt."}')
+    frage = Frage(id=1, typ="alltag", frage="Kaution?", paragraphen=["§ 551"], kernaussage="Drei Monatsmieten.")
+
+    urteil = pruefe(pruefer, frage, Antwort("Drei Monatsmieten [BGB § 551].", TREFFER))
+
+    assert urteil == {"korrekt": True, "belegt": False, "begruendung": "Satz 2 fehlt."}
+    for teil in ("Kaution?", "Drei Monatsmieten.", "[BGB § 551]", "Höchstens drei Monatsmieten."):
+        assert teil in pruefer.nachricht
+
+
+def test_pruefe_ungueltiges_urteil_wird_zu_none():
+    urteil = pruefe(_Modell('{"korrekt": "vielleicht"}'), _frage(["§ 551"]), Antwort("", TREFFER))
+    assert urteil["korrekt"] is None and urteil["belegt"] is None
+
+
+def test_bewerte_antwort_automatische_pruefungen():
+    urteil = {"korrekt": True, "belegt": True, "begruendung": ""}
+
+    richtig = bewerte_antwort(_frage(["§ 551"]), Antwort("Ja [BGB § 551].", TREFFER), urteil)
+    assert richtig["suche_richtig"] and richtig["quelle_richtig"] and richtig["nur_gefundene_zitiert"]
+
+    fremd = bewerte_antwort(_frage(["§ 551"]), Antwort("Ja [§ 999].", TREFFER), urteil)
+    assert fremd["quelle_richtig"] is False and fremd["nur_gefundene_zitiert"] is False
+
+    ausserhalb = bewerte_antwort(_frage([], typ="ausserhalb"), Antwort("Nichts gefunden.", TREFFER), urteil)
+    assert ausserhalb["suche_richtig"] is None and ausserhalb["quelle_richtig"] is None
+
+
+def test_kennzahlen_antworten_trennen_suchfehler_von_modellfehlern():
+    einzeln = [
+        {"typ": "alltag", "suche_richtig": True, "korrekt": True, "belegt": True},
+        {"typ": "alltag", "suche_richtig": False, "korrekt": False, "belegt": True},
+        {"typ": "ausserhalb", "suche_richtig": None, "korrekt": True, "belegt": True},
+        {"typ": "alltag", "fehler": "429"},  # zählt nirgends mit
+    ]
+    werte = kennzahlen_antworten(einzeln)
+    assert werte["alle"]["korrekt"] == pytest.approx(2 / 3)
+    assert werte["suche ok"]["korrekt"] == 1.0
+    assert werte["suche daneben"]["korrekt"] == 0.0
+    assert werte["ausserhalb"]["suche_richtig"] is None
+
+
+def test_messe_antworten_macht_bei_netzwerkfehler_weiter():
+    class _Suche:
+        def suche(self, frage, anzahl):
+            return TREFFER
+
+    class _WackligesModell:
+        aufrufe = 0
+
+        def antworte(self, system, nachricht):
+            self.aufrufe += 1
+            if self.aufrufe == 1:
+                raise requests.HTTPError("429")
+            return "Drei Monatsmieten [BGB § 551]."
+
+    fragen = [_frage(["§ 551"], id=1), _frage(["§ 551"], id=2)]
+    pruefer = _Modell('{"korrekt": true, "belegt": true, "begruendung": ""}')
+    ergebnis = messe_antworten(fragen, _Suche(), _WackligesModell(), pruefer)
+
+    assert "fehler" in ergebnis["fragen"][0]
+    assert ergebnis["fragen"][1]["korrekt"] is True

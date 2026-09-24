@@ -1,15 +1,20 @@
 """Misst, wie gut Suche und Antworten sind, anhand des Fragenkatalogs in evaluation/fragen.json.
 
 Start mit:  python -m rag_projekt.evaluation suche
+            python -m rag_projekt.evaluation antworten [--anzahl N]
 """
 
+import argparse
 import json
 import re
-import sys
 from dataclasses import dataclass
 from datetime import datetime
 from pathlib import Path
 
+import requests
+
+from rag_projekt.antwort import Antwort, beantworte, formatiere_abschnitte
+from rag_projekt.llm import Sprachmodell
 from rag_projekt.suche import MODELL, Suche
 
 EVALUATION_ORDNER = Path(__file__).resolve().parents[2] / "evaluation"
@@ -18,8 +23,26 @@ ERGEBNIS_ORDNER = EVALUATION_ORDNER / "ergebnisse"
 
 # "§ 558", "§558", "§ 558 Abs. 1" (auch mit schmalen Leerzeichen wie U+202F) → "§ 558"
 PARAGRAPH = re.compile(r"§\s*(\d+[a-z]?)")
+# Als Zitat zählt nur, was in eckigen Klammern steht, wie im Prompt verlangt. Verweise im
+# Fließtext ("Entschädigung nach § 546a", "§ 721 ZPO") sind keine Quellenangaben.
+ZITAT = re.compile(r"\[([^\]]*)\]")
 TYPEN = ("alltag", "fachlich")  # Fragen vom Typ "ausserhalb" haben keinen richtigen Paragraphen
 SUCHTIEFE = 10
+
+PRUEFER_PROMPT = """Du prüfst Antworten eines Frage-Antwort-Systems zum deutschen Mietrecht.
+
+Du bekommst die Frage, die erwartete Kernaussage, die Gesetzesabschnitte, die dem System
+vorlagen, und seine Antwort. Beurteile zwei Dinge:
+
+- "korrekt": Enthält die Antwort die erwartete Kernaussage sinngemäß, ohne ihr zu widersprechen?
+  Soll das System laut Kernaussage sagen, dass es nichts gefunden hat, ist die Antwort korrekt,
+  wenn sie genau das tut und keine Regel behauptet.
+- "belegt": Steht jede rechtliche Aussage der Antwort auch in den Gesetzesabschnitten?
+  Wissen, das nicht in den Abschnitten steht, gilt als nicht belegt, auch wenn es stimmt.
+  Eine Antwort, die nur sagt, dass nichts gefunden wurde, ist belegt.
+
+Antworte nur mit JSON in dieser Form:
+{"korrekt": true, "belegt": true, "begruendung": "ein Satz"}"""
 
 
 @dataclass
@@ -38,6 +61,11 @@ def lade_fragen(datei: Path = FRAGEN_DATEI) -> list[Frage]:
 def paragraphen_in(text: str) -> list[str]:
     """Alle Paragraphen, die in einem Text genannt werden, einheitlich geschrieben."""
     return [f"§ {nummer}" for nummer in PARAGRAPH.findall(text)]
+
+
+def zitierte_paragraphen(antwort: str) -> set[str]:
+    """Die Paragraphen, die eine Antwort in eckigen Klammern als Quelle angibt."""
+    return {p for zitat in ZITAT.findall(antwort) for p in paragraphen_in(zitat)}
 
 
 def rang(frage: Frage, quellen: list[str]) -> int | None:
@@ -73,6 +101,78 @@ def messe_suche(suche: Suche, fragen: list[Frage]) -> dict:
     return {"kennzahlen": gesamt, "fragen": einzeln}
 
 
+def lies_json(text: str) -> dict:
+    """Holt das JSON-Objekt aus der Antwort des Prüfers, auch wenn Text drumherum steht."""
+    try:
+        return json.loads(text[text.find("{") : text.rfind("}") + 1])
+    except ValueError:
+        return {}
+
+
+def pruefe(pruefer: Sprachmodell, frage: Frage, antwort: Antwort) -> dict:
+    """Lässt das Prüfer-Modell beurteilen, ob die Antwort korrekt und belegt ist."""
+    nachricht = (
+        f"Frage: {frage.frage}\n\nErwartete Kernaussage: {frage.kernaussage}\n\n"
+        f"Gesetzesabschnitte:\n\n{formatiere_abschnitte(antwort.treffer)}\n\n"
+        f"Antwort des Systems:\n{antwort.text}"
+    )
+    urteil = lies_json(pruefer.antworte(PRUEFER_PROMPT, nachricht))
+    return {
+        "korrekt": urteil.get("korrekt") if isinstance(urteil.get("korrekt"), bool) else None,
+        "belegt": urteil.get("belegt") if isinstance(urteil.get("belegt"), bool) else None,
+        "begruendung": str(urteil.get("begruendung", "")),
+    }
+
+
+def bewerte_antwort(frage: Frage, antwort: Antwort, urteil: dict) -> dict:
+    """Automatische Prüfungen plus Urteil des Prüfers für eine Frage."""
+    quellen = [t.abschnitt.quelle for t in antwort.treffer]
+    gefunden = {p for q in quellen for p in paragraphen_in(q)}
+    zitiert = zitierte_paragraphen(antwort.text)
+    im_gesetz = bool(frage.paragraphen)
+    return {
+        "id": frage.id, "typ": frage.typ, "frage": frage.frage, "antwort": antwort.text,
+        "gefunden": quellen,
+        "suche_richtig": rang(frage, quellen) is not None if im_gesetz else None,
+        "quelle_richtig": bool(zitiert & set(frage.paragraphen)) if im_gesetz else None,
+        "nur_gefundene_zitiert": zitiert <= gefunden,
+        **urteil,
+    }
+
+
+ANTWORT_KENNZAHLEN = ("suche_richtig", "quelle_richtig", "nur_gefundene_zitiert", "korrekt", "belegt")
+
+
+def anteil(eintraege: list[dict], feld: str) -> float | None:
+    """Anteil der Einträge, bei denen `feld` wahr ist; Einträge ohne Wert zählen nicht mit."""
+    werte = [e[feld] for e in eintraege if e.get(feld) is not None]
+    return sum(werte) / len(werte) if werte else None
+
+
+def kennzahlen_antworten(einzeln: list[dict]) -> dict[str, dict[str, float | None]]:
+    gruppen = {"alle": einzeln}
+    for typ in (*TYPEN, "ausserhalb"):
+        gruppen[typ] = [e for e in einzeln if e["typ"] == typ]
+    # Trennt Fehler der Suche von Fehlern des Sprachmodells:
+    gruppen["suche ok"] = [e for e in einzeln if e.get("suche_richtig") is True]
+    gruppen["suche daneben"] = [e for e in einzeln if e.get("suche_richtig") is False]
+    return {name: {feld: anteil(e, feld) for feld in ANTWORT_KENNZAHLEN} for name, e in gruppen.items()}
+
+
+def messe_antworten(fragen: list[Frage], suche: Suche, sprachmodell: Sprachmodell, pruefer: Sprachmodell) -> dict:
+    einzeln = []
+    for frage in fragen:
+        try:
+            antwort = beantworte(frage.frage, suche, sprachmodell)
+            eintrag = bewerte_antwort(frage, antwort, pruefe(pruefer, frage, antwort))
+        except requests.RequestException as fehler:
+            eintrag = {"id": frage.id, "typ": frage.typ, "frage": frage.frage, "fehler": str(fehler)}
+        einzeln.append(eintrag)
+        status = eintrag.get("fehler") or f"korrekt={eintrag['korrekt']} belegt={eintrag['belegt']}"
+        print(f"[{frage.id:2}] {status}", flush=True)
+    return {"kennzahlen": kennzahlen_antworten(einzeln), "fragen": einzeln}
+
+
 def speichere(ergebnis: dict, art: str, einstellungen: dict) -> Path:
     """Legt das Ergebnis mit Zeitstempel in evaluation/ergebnisse/ ab."""
     ERGEBNIS_ORDNER.mkdir(parents=True, exist_ok=True)
@@ -85,17 +185,24 @@ def speichere(ergebnis: dict, art: str, einstellungen: dict) -> Path:
 
 def zeige_kennzahlen(kennzahlen_je_gruppe: dict[str, dict[str, float]]):
     namen = list(next(iter(kennzahlen_je_gruppe.values())))
-    print(f"{'':10}" + "".join(f"{n:>12}" for n in namen))
+    spalten = [max(len(n), 4) + 2 for n in namen]
+    print(f"{'':14}" + "".join(f"{n:>{breite}}" for n, breite in zip(namen, spalten)))
     for gruppe, werte in kennzahlen_je_gruppe.items():
-        print(f"{gruppe:10}" + "".join(f"{werte[n]:>12.2f}" for n in namen))
+        zellen = ("–" if werte[n] is None else f"{werte[n]:.2f}" for n in namen)
+        print(f"{gruppe:14}" + "".join(f"{z:>{breite}}" for z, breite in zip(zellen, spalten)))
+
+
+def _lade_suche() -> Suche:
+    from rag_projekt.loader.gesetz import lade_mietrecht
+    from rag_projekt.zerlegen import zerlege
+
+    return Suche(zerlege(lade_mietrecht()))
 
 
 def main_suche():
-    from rag_projekt.loader.gesetz import lade_mietrecht
-    from rag_projekt.zerlegen import MAX_WOERTER, zerlege
+    from rag_projekt.zerlegen import MAX_WOERTER
 
-    fragen = lade_fragen()
-    ergebnis = messe_suche(Suche(zerlege(lade_mietrecht())), fragen)
+    ergebnis = messe_suche(_lade_suche(), lade_fragen())
 
     print("\nNicht unter den ersten 5:")
     for e in ergebnis["fragen"]:
@@ -109,7 +216,35 @@ def main_suche():
     print(f"\nGespeichert: {datei.relative_to(EVALUATION_ORDNER.parent)}")
 
 
+def main_antworten(anzahl: int | None):
+    from rag_projekt.antwort import SYSTEM_PROMPT
+    from rag_projekt.llm import lade_sprachmodell
+    from rag_projekt.zerlegen import MAX_WOERTER
+
+    sprachmodell, pruefer = lade_sprachmodell(), lade_sprachmodell(pruefer=True)
+    fragen = lade_fragen()[:anzahl]
+    ergebnis = messe_antworten(fragen, _lade_suche(), sprachmodell, pruefer)
+
+    print("\nNicht korrekt oder nicht belegt (Begründung des Prüfers):")
+    for e in ergebnis["fragen"]:
+        if e.get("korrekt") is not True or e.get("belegt") is not True:
+            print(f"  [{e['id']:2}] korrekt={e.get('korrekt')} belegt={e.get('belegt')}: "
+                  f"{e.get('begruendung') or e.get('fehler')}")
+    print()
+    zeige_kennzahlen(ergebnis["kennzahlen"])
+
+    einstellungen = {"modell": MODELL, "max_woerter": MAX_WOERTER, "sprachmodell": sprachmodell.modell,
+                     "pruefer": pruefer.modell, "system_prompt": SYSTEM_PROMPT, "anzahl_fragen": len(fragen)}
+    datei = speichere(ergebnis, "antworten", einstellungen)
+    print(f"\nGespeichert: {datei.relative_to(EVALUATION_ORDNER.parent)}")
+
+
 if __name__ == "__main__":
-    if sys.argv[1:] != ["suche"]:
-        sys.exit("Aufruf: python -m rag_projekt.evaluation suche")
-    main_suche()
+    parser = argparse.ArgumentParser(description="Misst Suche oder Antworten am Fragenkatalog.")
+    parser.add_argument("art", choices=["suche", "antworten"])
+    parser.add_argument("--anzahl", type=int, help="nur die ersten N Fragen (für einen kurzen Probelauf)")
+    argumente = parser.parse_args()
+    if argumente.art == "suche":
+        main_suche()
+    else:
+        main_antworten(argumente.anzahl)

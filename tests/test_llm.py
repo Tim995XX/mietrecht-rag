@@ -10,7 +10,7 @@ from rag_projekt.llm import Sprachmodell, lade_sprachmodell
 @pytest.fixture(autouse=True)
 def saubere_umgebung(monkeypatch):
     """Einstellungen aus der echten Umgebung dürfen die Tests nicht beeinflussen."""
-    for name in ("LLM_ANBIETER", "LLM_MODELL", "GROQ_API_KEY"):
+    for name in ("LLM_ANBIETER", "LLM_MODELL", "LLM_PRUEFER_MODELL", "GROQ_API_KEY"):
         monkeypatch.delenv(name, raising=False)
 
 
@@ -25,6 +25,11 @@ def test_groq_ist_voreinstellung(tmp_path):
     assert modell.basis_url == "https://api.groq.com/openai/v1"
     assert modell.modell == "openai/gpt-oss-120b"
     assert modell.schluessel == "geheim"
+
+
+def test_pruefer_ist_ein_anderes_modell(tmp_path):
+    env = _env(tmp_path, "GROQ_API_KEY=geheim\n")
+    assert lade_sprachmodell(env, pruefer=True).modell == "qwen/qwen3.8-27b"
 
 
 def test_ollama_braucht_keinen_schluessel_und_modell_ist_einstellbar(tmp_path):
@@ -100,3 +105,12 @@ def test_gibt_nach_letztem_versuch_auf(monkeypatch, wartezeiten):
     with pytest.raises(requests.HTTPError, match="429"):
         Sprachmodell("https://beispiel.de/v1", "testmodell").antworte("Regeln", "Frage")
     assert wartezeiten == [llm.STANDARD_WARTEZEIT] * (llm.MAX_VERSUCHE - 1)
+
+
+def test_gibt_bei_sehr_langer_wartezeit_sofort_auf(monkeypatch, wartezeiten):
+    antwort = _FalscheAntwort(429, {"retry-after": "3600"})  # z. B. Tageslimit erschöpft
+    monkeypatch.setattr(llm.requests, "post", lambda *args, **kwargs: antwort)
+
+    with pytest.raises(requests.HTTPError, match="429"):
+        Sprachmodell("https://beispiel.de/v1", "testmodell").antworte("Regeln", "Frage")
+    assert wartezeiten == []
