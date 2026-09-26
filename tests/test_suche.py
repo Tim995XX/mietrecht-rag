@@ -63,3 +63,28 @@ def test_geaenderte_abschnitte_werden_neu_berechnet(tmp_path):
     zweite = Suche(ABSCHNITTE[:2], cache_ordner=tmp_path)
     assert zweite.modell.aufrufe == 1
     assert len(zweite.vektoren) == 2
+
+
+def test_synonyme_frage_erweitern(tmp_path):
+    from rag_projekt.register import Eintrag
+
+    register = [Eintrag(alltag=["Sicherheit"], gesetz="Kaution", paragraphen=["§ 2"])]
+    suche = Suche(ABSCHNITTE, cache_ordner=tmp_path, synonyme="frage", register=register)
+    # Ohne Synonym enthält die Frage keines der Stichwörter des falschen Modells
+    assert suche.suche("Sicherheit zahlen?")[0].abschnitt.quelle == "BGB § 2"
+
+
+def test_synonyme_abschnitte_ergaenzen(tmp_path):
+    from rag_projekt.register import Eintrag
+
+    register = [Eintrag(alltag=["Miete"], gesetz="-", paragraphen=["§ 3"])]
+    suche = Suche(ABSCHNITTE, cache_ordner=tmp_path, synonyme="abschnitte", register=register)
+    # § 3 enthält jetzt "Kündigung" und "Miete" (Stichwort) und liegt damit näher an der Frage
+    ergebnis = suche.suche("Kündigung der Miete")
+    assert ergebnis[0].abschnitt.quelle == "BGB § 3"
+    assert (tmp_path / "vektoren_intfloat_multilingual-e5-base_stichwoerter.npz").exists()
+
+
+def test_unbekannter_synonym_modus(tmp_path):
+    with pytest.raises(ValueError):
+        Suche(ABSCHNITTE, cache_ordner=tmp_path, synonyme="quatsch")

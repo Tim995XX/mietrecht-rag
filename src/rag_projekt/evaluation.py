@@ -2,6 +2,7 @@
 
 Start mit:  python -m rag_projekt.evaluation suche
             python -m rag_projekt.evaluation antworten [--anzahl N]
+Mit --synonyme frage|abschnitte|beide wird die Synonymliste eingeschaltet (siehe register.py).
 """
 
 import argparse
@@ -15,7 +16,7 @@ import requests
 
 from rag_projekt.antwort import Antwort, beantworte, formatiere_abschnitte
 from rag_projekt.llm import Sprachmodell
-from rag_projekt.suche import MODELL, Suche
+from rag_projekt.suche import MODELL, SYNONYM_MODI, Suche
 
 EVALUATION_ORDNER = Path(__file__).resolve().parents[2] / "evaluation"
 FRAGEN_DATEI = EVALUATION_ORDNER / "fragen.json"
@@ -177,7 +178,7 @@ def speichere(ergebnis: dict, art: str, einstellungen: dict) -> Path:
     """Legt das Ergebnis mit Zeitstempel in evaluation/ergebnisse/ ab."""
     ERGEBNIS_ORDNER.mkdir(parents=True, exist_ok=True)
     zeit = datetime.now()
-    datei = ERGEBNIS_ORDNER / f"{art}_{zeit:%Y-%m-%d_%H%M}.json"
+    datei = ERGEBNIS_ORDNER / f"{art}_{zeit:%Y-%m-%d_%H%M%S}.json"
     inhalt = {"zeitpunkt": zeit.isoformat(timespec="seconds"), "einstellungen": einstellungen, **ergebnis}
     datei.write_text(json.dumps(inhalt, ensure_ascii=False, indent=2), encoding="utf-8")
     return datei
@@ -192,17 +193,17 @@ def zeige_kennzahlen(kennzahlen_je_gruppe: dict[str, dict[str, float]]):
         print(f"{gruppe:14}" + "".join(f"{z:>{breite}}" for z, breite in zip(zellen, spalten)))
 
 
-def _lade_suche() -> Suche:
+def _lade_suche(synonyme: str | None) -> Suche:
     from rag_projekt.loader.gesetz import lade_mietrecht
     from rag_projekt.zerlegen import zerlege
 
-    return Suche(zerlege(lade_mietrecht()))
+    return Suche(zerlege(lade_mietrecht()), synonyme=synonyme)
 
 
-def main_suche():
+def main_suche(synonyme: str | None):
     from rag_projekt.zerlegen import MAX_WOERTER
 
-    ergebnis = messe_suche(_lade_suche(), lade_fragen())
+    ergebnis = messe_suche(_lade_suche(synonyme), lade_fragen())
 
     print("\nNicht unter den ersten 5:")
     for e in ergebnis["fragen"]:
@@ -212,18 +213,18 @@ def main_suche():
     print()
     zeige_kennzahlen(ergebnis["kennzahlen"])
 
-    datei = speichere(ergebnis, "suche", {"modell": MODELL, "max_woerter": MAX_WOERTER})
+    datei = speichere(ergebnis, "suche", {"modell": MODELL, "max_woerter": MAX_WOERTER, "synonyme": synonyme})
     print(f"\nGespeichert: {datei.relative_to(EVALUATION_ORDNER.parent)}")
 
 
-def main_antworten(anzahl: int | None):
+def main_antworten(anzahl: int | None, synonyme: str | None):
     from rag_projekt.antwort import SYSTEM_PROMPT
     from rag_projekt.llm import lade_sprachmodell
     from rag_projekt.zerlegen import MAX_WOERTER
 
     sprachmodell, pruefer = lade_sprachmodell(), lade_sprachmodell(pruefer=True)
     fragen = lade_fragen()[:anzahl]
-    ergebnis = messe_antworten(fragen, _lade_suche(), sprachmodell, pruefer)
+    ergebnis = messe_antworten(fragen, _lade_suche(synonyme), sprachmodell, pruefer)
 
     print("\nNicht korrekt oder nicht belegt (Begründung des Prüfers):")
     for e in ergebnis["fragen"]:
@@ -233,7 +234,7 @@ def main_antworten(anzahl: int | None):
     print()
     zeige_kennzahlen(ergebnis["kennzahlen"])
 
-    einstellungen = {"modell": MODELL, "max_woerter": MAX_WOERTER, "sprachmodell": sprachmodell.modell,
+    einstellungen = {"modell": MODELL, "max_woerter": MAX_WOERTER, "synonyme": synonyme, "sprachmodell": sprachmodell.modell,
                      "pruefer": pruefer.modell, "system_prompt": SYSTEM_PROMPT, "anzahl_fragen": len(fragen)}
     datei = speichere(ergebnis, "antworten", einstellungen)
     print(f"\nGespeichert: {datei.relative_to(EVALUATION_ORDNER.parent)}")
@@ -243,8 +244,9 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="Misst Suche oder Antworten am Fragenkatalog.")
     parser.add_argument("art", choices=["suche", "antworten"])
     parser.add_argument("--anzahl", type=int, help="nur die ersten N Fragen (für einen kurzen Probelauf)")
+    parser.add_argument("--synonyme", choices=SYNONYM_MODI, help="Synonymliste einschalten")
     argumente = parser.parse_args()
     if argumente.art == "suche":
-        main_suche()
+        main_suche(argumente.synonyme)
     else:
-        main_antworten(argumente.anzahl)
+        main_antworten(argumente.anzahl, argumente.synonyme)

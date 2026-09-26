@@ -78,9 +78,16 @@ Fehleranalyse aus Etappe 3 (Ursache → Lösung):
   - Volle Läufe: korrekt 0,84 (Ausgangswert) → 0,79 (beide Regeln) → 0,78 (nur Voraussetzungen). Der Unterschied liegt in der Streuung: Frage 7 lieferte im Ausgangslauf zufällig „drei Monate“
   - **Methodische Erkenntnis:** Einzelne Läufe streuen um mehrere Fragen, trotz `temperature: 0`. Für Vergleiche jede Variante mehrmals laufen lassen (z. B. 3×) und Mittelwert samt Spannweite angeben; nur deutlich größere Unterschiede zählen
 - [ ] **Schritt 2: Synonymliste** Alltagswort → Gesetzeswort (Kaution → Mietsicherheit, Nebenkosten → Betriebskosten, …)
-  - Unabhängig vom Fragenkatalog erstellen (sonst Überanpassung an die Testfragen)
-  - Zwei Varianten vergleichen: (a) Frage vor der Suche erweitern, (b) Abschnitte beim Einbetten um Stichwörter ergänzen
-  - Danach schreibt der Nutzer 10–15 **neue** Holdout-Fragen, die die Liste nicht kennt; erst die zählen als Beleg
+  - [x] Liste `register/synonyme.json` (44 Einträge: Alltagswörter → Gesetzesbegriffe + Paragraphen), aus den Paragraphen erstellt, ohne Blick in `fragen.json`. Einschränkung: Die sechs Fehlschläge aus Etappe 3 standen schon im Plan und waren daher bekannt
+  - [x] Beide Varianten gebaut (`register.py`, `Suche(synonyme=...)`, Mess-Skript `--synonyme frage|abschnitte|beide`); Alltagswort passt am Wortanfang („Kaution“ → „Kautionskonto“)
+  - [x] Suche gemessen (deterministisch, ein Lauf je Variante genügt), Treffer@5 / MRR (Alltag):
+    - ohne: 0,82 / 0,64 (0,79 / 0,58)
+    - (a) Frage erweitern: 1,00 / 0,80 (1,00 / 0,78)
+    - (b) Abschnitte ergänzen: 0,97 / 0,86 (0,96 / 0,83); Frage 22 (Hausverkauf) weiterhin nicht unter 10
+    - beide: **1,00 / 0,88** (1,00 / 0,85)
+    - § 550 unter den Top 5: ohne 11/34, (a) 4, (b) 8, beide 5
+  - **Vorsicht:** Das sind die Fragen, deren Fehlschläge beim Schreiben der Liste bekannt waren → Werte sind geschönt. Beleg erst durch Holdout-Fragen
+  - [ ] Nutzer schreibt 10–15 **neue** Holdout-Fragen (`evaluation/holdout.json`), ohne die Liste anzusehen; erst die zählen als Beleg
   - Anschließend gegen „Sprachmodell formuliert die Frage um“ vergleichen
   - Erweiterung zum Erläuterungsregister (z. B. § 573c: Grundfrist knapp drei Monate, nach 5/8 Jahren sechs/neun Monate); als Erläuterung kennzeichnen, nicht als Gesetzestext
 - [ ] **Schritt 3: Reranker** (z. B. `BAAI/bge-reranker-v2-m3`, lokal): Top 20 neu sortieren; Ziel u. a.: § 550 seltener unter den Top 5

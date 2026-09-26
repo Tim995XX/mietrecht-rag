@@ -16,8 +16,10 @@ import numpy as np
 from sentence_transformers import SentenceTransformer
 
 from rag_projekt.dokument import Dokument
+from rag_projekt.register import Eintrag, erweitere_frage, lade_register, stichwoerter
 
 MODELL = "intfloat/multilingual-e5-base"
+SYNONYM_MODI = ("frage", "abschnitte", "beide")  # siehe register.py
 DATEN_ORDNER = Path(__file__).resolve().parents[2] / "daten"
 
 
@@ -27,9 +29,11 @@ class Treffer:
     aehnlichkeit: float  # zwischen -1 und 1, höher = passender
 
 
-def _passage_text(abschnitt: Dokument) -> str:
+def _passage_text(abschnitt: Dokument, register: list[Eintrag] | None = None) -> str:
     """Der Text, der eingebettet wird. e5-Modelle erwarten die Vorsilbe "passage: "."""
-    return f"passage: {abschnitt.quelle} {abschnitt.titel}\n{abschnitt.text}"
+    text = f"passage: {abschnitt.quelle} {abschnitt.titel}\n{abschnitt.text}"
+    woerter = stichwoerter(abschnitt, register) if register else []
+    return f"{text}\nStichwörter: {', '.join(woerter)}" if woerter else text
 
 
 class Suche:
@@ -38,15 +42,25 @@ class Suche:
         abschnitte: list[Dokument],
         modell_name: str = MODELL,
         cache_ordner: Path = DATEN_ORDNER,
+        synonyme: str | None = None,
+        register: list[Eintrag] | None = None,
     ):
+        if synonyme not in (None, *SYNONYM_MODI):
+            raise ValueError(f"Unbekannter Synonym-Modus: {synonyme}")
+        if synonyme and register is None:
+            register = lade_register()
         self.abschnitte = abschnitte
         self.modell = SentenceTransformer(modell_name, device="cpu")
-        cache_datei = cache_ordner / f"vektoren_{modell_name.replace('/', '_')}.npz"
-        self.vektoren = self._lade_oder_berechne(cache_datei)
+        self._frage_register = register if synonyme in ("frage", "beide") else None
+        abschnitt_register = register if synonyme in ("abschnitte", "beide") else None
+        # Eigene Cache-Datei je Variante, damit beim Vergleichen nicht jedes Mal neu gerechnet wird
+        endung = "_stichwoerter" if abschnitt_register else ""
+        cache_datei = cache_ordner / f"vektoren_{modell_name.replace('/', '_')}{endung}.npz"
+        texte = [_passage_text(a, abschnitt_register) for a in abschnitte]
+        self.vektoren = self._lade_oder_berechne(texte, cache_datei)
 
-    def _lade_oder_berechne(self, cache_datei: Path) -> np.ndarray:
+    def _lade_oder_berechne(self, texte: list[str], cache_datei: Path) -> np.ndarray:
         """Berechnet die Vektoren aller Abschnitte, aber nur, wenn sich die Texte geändert haben."""
-        texte = [_passage_text(a) for a in self.abschnitte]
         if cache_datei.exists():
             gespeichert = np.load(cache_datei)
             if gespeichert["texte"].tolist() == texte:
@@ -59,6 +73,8 @@ class Suche:
 
     def suche(self, frage: str, anzahl: int = 5) -> list[Treffer]:
         """Gibt die `anzahl` passendsten Abschnitte zurück, der beste zuerst."""
+        if self._frage_register:
+            frage = erweitere_frage(frage, self._frage_register)
         frage_vektor = self.modell.encode(f"query: {frage}", normalize_embeddings=True)
         aehnlichkeiten = self.vektoren @ frage_vektor
         beste = np.argsort(-aehnlichkeiten)[:anzahl]
