@@ -4,6 +4,8 @@ Start mit:  python -m rag_projekt.evaluation suche
             python -m rag_projekt.evaluation antworten [--anzahl N]
 Mit --synonyme frage|abschnitte|beide wird die Synonymliste eingeschaltet (siehe register.py).
 Mit --fragen evaluation/holdout.json wird ein anderer Fragenkatalog gemessen.
+Weitere Bausteine: --umformulieren, --beispielfragen (siehe anreicherung.py);
+--wiederholungen N misst die Suche N-mal (nötig, sobald das Sprachmodell mitspielt).
 """
 
 import argparse
@@ -22,6 +24,7 @@ from rag_projekt.suche import MODELL, SYNONYM_MODI, Suche
 EVALUATION_ORDNER = Path(__file__).resolve().parents[2] / "evaluation"
 FRAGEN_DATEI = EVALUATION_ORDNER / "fragen.json"
 ERGEBNIS_ORDNER = EVALUATION_ORDNER / "ergebnisse"
+UMFORMULIER_ORDNER = ERGEBNIS_ORDNER / "umformulierungen"  # je Lauf dieselben für alle Varianten
 
 # "§ 558", "§558", "§ 558 Abs. 1" (auch mit schmalen Leerzeichen wie U+202F) → "§ 558"
 PARAGRAPH = re.compile(r"§\s*(\d+[a-z]?)")
@@ -95,7 +98,7 @@ def messe_suche(suche: Suche, fragen: list[Frage]) -> dict:
         quellen = [t.abschnitt.quelle for t in suche.suche(frage.frage, SUCHTIEFE)]
         einzeln.append({"id": frage.id, "typ": frage.typ, "frage": frage.frage,
                         "erwartet": frage.paragraphen, "rang": rang(frage, quellen),
-                        "gefunden": quellen[:5]})
+                        "gefunden": quellen[:5], "anfrage": suche.letzte_anfrage})
 
     gesamt = {"alle": kennzahlen([e["rang"] for e in einzeln])}
     for typ in TYPEN:
@@ -196,11 +199,19 @@ def zeige_kennzahlen(kennzahlen_je_gruppe: dict[str, dict[str, float]]):
         print(f"{gruppe:14}" + "".join(f"{z:>{breite}}" for z, breite in zip(zellen, spalten)))
 
 
-def _lade_suche(synonyme: str | None) -> Suche:
+def _lade_suche(varianten: dict) -> Suche:
+    """Baut die Suche mit den gewählten Bausteinen (Synonyme, Umformulieren, Beispielfragen)."""
+    from rag_projekt.anreicherung import Umformulierer, lade_beispielfragen
+    from rag_projekt.llm import lade_sprachmodell
     from rag_projekt.loader.gesetz import lade_mietrecht
     from rag_projekt.zerlegen import zerlege
 
-    return Suche(zerlege(lade_mietrecht()), synonyme=synonyme)
+    umformulierer = None
+    if varianten["umformulieren"]:
+        umformulierer = Umformulierer(lade_sprachmodell(), UMFORMULIER_ORDNER)
+    beispielfragen = lade_beispielfragen() if varianten["beispielfragen"] else None
+    return Suche(zerlege(lade_mietrecht()), synonyme=varianten["synonyme"],
+                 umformulierer=umformulierer, beispielfragen=beispielfragen)
 
 
 def _art(art: str, fragen_datei: Path) -> str:
@@ -208,32 +219,69 @@ def _art(art: str, fragen_datei: Path) -> str:
     return art if fragen_datei == FRAGEN_DATEI else f"{art}_{fragen_datei.stem}"
 
 
-def main_suche(synonyme: str | None, fragen_datei: Path):
+def fasse_zusammen(laeufe: list[dict]) -> tuple[dict, dict]:
+    """Mittelwert und Spannweite (kleinster, größter Wert) jeder Kennzahl über mehrere Läufe."""
+    mittel, spannweite = {}, {}
+    for gruppe, werte in laeufe[0]["kennzahlen"].items():
+        mittel[gruppe], spannweite[gruppe] = {}, {}
+        for name in werte:
+            alle = [lauf["kennzahlen"][gruppe][name] for lauf in laeufe]
+            mittel[gruppe][name] = sum(alle) / len(alle)
+            spannweite[gruppe][name] = [min(alle), max(alle)]
+    return mittel, spannweite
+
+
+def zeige_spannweite(mittel: dict, spannweite: dict):
+    namen = list(next(iter(mittel.values())))
+    print(f"{'':14}" + "".join(f"{n:>18}" for n in namen))
+    for gruppe in mittel:
+        zellen = (f"{mittel[gruppe][n]:.2f} ({spannweite[gruppe][n][0]:.2f}–{spannweite[gruppe][n][1]:.2f})"
+                  for n in namen)
+        print(f"{gruppe:14}" + "".join(f"{z:>18}" for z in zellen))
+
+
+def main_suche(varianten: dict, fragen_datei: Path, wiederholungen: int):
     from rag_projekt.zerlegen import MAX_WOERTER
 
-    ergebnis = messe_suche(_lade_suche(synonyme), lade_fragen(fragen_datei))
+    suche, fragen = _lade_suche(varianten), lade_fragen(fragen_datei)
+    laeufe = []
+    for nummer in range(1, wiederholungen + 1):
+        if wiederholungen > 1:
+            print(f"Lauf {nummer}/{wiederholungen} ...", flush=True)
+        if suche.umformulierer:
+            suche.umformulierer.lauf = nummer
+        laeufe.append(messe_suche(suche, fragen))
 
-    print("\nNicht unter den ersten 5:")
-    for e in ergebnis["fragen"]:
-        if e["rang"] is None or e["rang"] > 5:
-            platz = f"Platz {e['rang']}" if e["rang"] else f"nicht unter {SUCHTIEFE}"
-            print(f"  [{e['id']:2}] {e['frage']}  → {', '.join(e['erwartet'])}: {platz}")
+    print("\nNicht unter den ersten 5" + (f" (Anteil der {wiederholungen} Läufe):" if wiederholungen > 1 else ":"))
+    for i, e in enumerate(laeufe[0]["fragen"]):
+        raenge = [lauf["fragen"][i]["rang"] for lauf in laeufe]
+        verfehlt = sum(r is None or r > 5 for r in raenge)
+        if verfehlt:
+            plaetze = ", ".join(f"Platz {r}" if r else f"nicht unter {SUCHTIEFE}" for r in raenge)
+            print(f"  [{e['id']:2}] {e['frage']}  → {', '.join(e['erwartet'])}: {plaetze}")
     print()
-    zeige_kennzahlen(ergebnis["kennzahlen"])
 
-    einstellungen = {"modell": MODELL, "max_woerter": MAX_WOERTER, "synonyme": synonyme, "fragen": fragen_datei.name}
+    einstellungen = {"modell": MODELL, "max_woerter": MAX_WOERTER, **varianten, "fragen": fragen_datei.name,
+                     "wiederholungen": wiederholungen}
+    if wiederholungen == 1:
+        ergebnis = laeufe[0]
+        zeige_kennzahlen(ergebnis["kennzahlen"])
+    else:
+        mittel, spannweite = fasse_zusammen(laeufe)
+        ergebnis = {"kennzahlen": mittel, "spannweite": spannweite, "laeufe": laeufe}
+        zeige_spannweite(mittel, spannweite)
     datei = speichere(ergebnis, _art("suche", fragen_datei), einstellungen)
     print(f"\nGespeichert: {datei.relative_to(EVALUATION_ORDNER.parent)}")
 
 
-def main_antworten(anzahl: int | None, synonyme: str | None, fragen_datei: Path):
+def main_antworten(anzahl: int | None, varianten: dict, fragen_datei: Path):
     from rag_projekt.antwort import SYSTEM_PROMPT
     from rag_projekt.llm import lade_sprachmodell
     from rag_projekt.zerlegen import MAX_WOERTER
 
     sprachmodell, pruefer = lade_sprachmodell(), lade_sprachmodell(pruefer=True)
     fragen = lade_fragen(fragen_datei)[:anzahl]
-    ergebnis = messe_antworten(fragen, _lade_suche(synonyme), sprachmodell, pruefer)
+    ergebnis = messe_antworten(fragen, _lade_suche(varianten), sprachmodell, pruefer)
 
     print("\nNicht korrekt oder nicht belegt (Begründung des Prüfers):")
     for e in ergebnis["fragen"]:
@@ -243,8 +291,9 @@ def main_antworten(anzahl: int | None, synonyme: str | None, fragen_datei: Path)
     print()
     zeige_kennzahlen(ergebnis["kennzahlen"])
 
-    einstellungen = {"modell": MODELL, "max_woerter": MAX_WOERTER, "synonyme": synonyme, "fragen": fragen_datei.name, "sprachmodell": sprachmodell.modell,
-                     "pruefer": pruefer.modell, "system_prompt": SYSTEM_PROMPT, "anzahl_fragen": len(fragen)}
+    einstellungen = {"modell": MODELL, "max_woerter": MAX_WOERTER, **varianten, "fragen": fragen_datei.name,
+                     "sprachmodell": sprachmodell.modell, "pruefer": pruefer.modell,
+                     "system_prompt": SYSTEM_PROMPT, "anzahl_fragen": len(fragen)}
     datei = speichere(ergebnis, _art("antworten", fragen_datei), einstellungen)
     print(f"\nGespeichert: {datei.relative_to(EVALUATION_ORDNER.parent)}")
 
@@ -253,11 +302,16 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="Misst Suche oder Antworten am Fragenkatalog.")
     parser.add_argument("art", choices=["suche", "antworten"])
     parser.add_argument("--anzahl", type=int, help="nur die ersten N Fragen (für einen kurzen Probelauf)")
-    parser.add_argument("--synonyme", choices=SYNONYM_MODI, help="Synonymliste einschalten")
     parser.add_argument("--fragen", type=Path, default=FRAGEN_DATEI, help="anderer Fragenkatalog (JSON)")
+    parser.add_argument("--synonyme", choices=SYNONYM_MODI, help="Synonymliste einschalten")
+    parser.add_argument("--umformulieren", action="store_true", help="Frage vom Sprachmodell umformulieren lassen")
+    parser.add_argument("--beispielfragen", action="store_true", help="Beispielfragen je Abschnitt mit durchsuchen")
+    parser.add_argument("--wiederholungen", type=int, default=1, help="nur suche: N Läufe, Mittelwert und Spannweite")
     argumente = parser.parse_args()
     fragen_datei = argumente.fragen.resolve()
+    varianten = {"synonyme": argumente.synonyme, "umformulieren": argumente.umformulieren,
+                 "beispielfragen": argumente.beispielfragen}
     if argumente.art == "suche":
-        main_suche(argumente.synonyme, fragen_datei)
+        main_suche(varianten, fragen_datei, argumente.wiederholungen)
     else:
-        main_antworten(argumente.anzahl, argumente.synonyme, fragen_datei)
+        main_antworten(argumente.anzahl, varianten, fragen_datei)

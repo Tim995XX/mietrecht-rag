@@ -82,9 +82,31 @@ def test_synonyme_abschnitte_ergaenzen(tmp_path):
     # § 3 enthält jetzt "Kündigung" und "Miete" (Stichwort) und liegt damit näher an der Frage
     ergebnis = suche.suche("Kündigung der Miete")
     assert ergebnis[0].abschnitt.quelle == "BGB § 3"
-    assert (tmp_path / "vektoren_intfloat_multilingual-e5-base_stichwoerter.npz").exists()
+    assert len(list(tmp_path.glob("vektoren_*.npz"))) == 1  # eigene Datei nur für diese Variante
 
 
 def test_unbekannter_synonym_modus(tmp_path):
     with pytest.raises(ValueError):
         Suche(ABSCHNITTE, cache_ordner=tmp_path, synonyme="quatsch")
+
+
+def test_umformulierer_ergaenzt_frage(tmp_path):
+    suche = Suche(ABSCHNITTE, cache_ordner=tmp_path, umformulierer=lambda frage: "Kaution")
+    assert suche.suche("Sicherheit zahlen?")[0].abschnitt.quelle == "BGB § 2"
+    assert suche.letzte_anfrage == "Sicherheit zahlen?\nKaution"
+
+
+def test_beispielfrage_zaehlt_fuer_ihren_abschnitt(tmp_path):
+    # Die Beispielfrage zu § 1 enthält "Kündigung", der Text von § 1 nicht
+    fragen = {"BGB § 1": ["Kündigung wegen Miete?"]}
+    suche = Suche(ABSCHNITTE, cache_ordner=tmp_path, beispielfragen=fragen)
+    ergebnis = suche.suche("Kündigung", anzahl=3)
+    assert ergebnis[0].abschnitt.quelle == "BGB § 3"  # Text passt genau
+    assert ergebnis[1].abschnitt.quelle == "BGB § 1"  # über die Beispielfrage
+    assert len(ergebnis) == 3  # jeder Abschnitt nur einmal
+
+
+def test_varianten_bekommen_eigene_cache_dateien(tmp_path):
+    Suche(ABSCHNITTE, cache_ordner=tmp_path)
+    Suche(ABSCHNITTE, cache_ordner=tmp_path, beispielfragen={"BGB § 1": ["Miete?"]})
+    assert len(list(tmp_path.glob("vektoren_*.npz"))) == 2

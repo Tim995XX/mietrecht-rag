@@ -59,6 +59,8 @@ def test_kennzahlen():
 
 def test_messe_suche_ueberspringt_fragen_ausserhalb_des_gesetzes():
     class _Suche:
+        letzte_anfrage = ""
+
         def suche(self, frage, anzahl):
             return [Treffer(Dokument(text="", quelle="BGB § 551"), 0.9)]
 
@@ -144,6 +146,8 @@ def test_kennzahlen_antworten_trennen_suchfehler_von_modellfehlern():
 
 def test_messe_antworten_macht_bei_netzwerkfehler_weiter():
     class _Suche:
+        letzte_anfrage = ""
+
         def suche(self, frage, anzahl):
             return TREFFER
 
@@ -168,8 +172,19 @@ def test_messe_suche_ohne_fachfragen():
     from rag_projekt.evaluation import Frage, messe_suche
 
     class _Suche:
+        letzte_anfrage = ""
+
         def suche(self, frage, anzahl):
             return []
 
     fragen = [Frage(id=1, typ="alltag", frage="?", paragraphen=["§ 1"], kernaussage="")]
     assert set(messe_suche(_Suche(), fragen)["kennzahlen"]) == {"alle", "alltag"}
+
+
+def test_fasse_zusammen():
+    from rag_projekt.evaluation import fasse_zusammen
+
+    laeufe = [{"kennzahlen": {"alle": {"mrr": 0.5}}}, {"kennzahlen": {"alle": {"mrr": 0.7}}}]
+    mittel, spannweite = fasse_zusammen(laeufe)
+    assert mittel["alle"]["mrr"] == pytest.approx(0.6)
+    assert spannweite["alle"]["mrr"] == [0.5, 0.7]
