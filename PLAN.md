@@ -88,6 +88,14 @@ Fehleranalyse aus Etappe 3 (Ursache → Lösung):
     - § 550 unter den Top 5: ohne 11/34, (a) 4, (b) 8, beide 5
   - **Vorsicht:** Das sind die Fragen, deren Fehlschläge beim Schreiben der Liste bekannt waren → Werte sind geschönt. Beleg erst durch Holdout-Fragen
   - [ ] Nutzer schreibt 10–15 **neue** Holdout-Fragen (`evaluation/holdout.json`), ohne die Liste anzusehen; erst die zählen als Beleg
+    - Themen nach echter Nachfrage gewichten, Vorschlag für 15 Fragen: 4–5 Betriebskosten, 3 Mängel, 2 Mieterhöhung, 1–2 Eigenbedarf/Kündigung durch Vermieter, 1 Kaution, 1 Kündigung durch Mieter, 1 Schönheitsreparaturen/Modernisierung; einige dürfen außerhalb des BGB liegen (Erwartung „nichts gefunden“)
+    - Synonymliste bis zur Holdout-Messung **nicht** ändern (sonst kennt sie die Holdout-Themen)
+
+**Statistik: Welche Fragen kommen im Mietrecht am häufigsten vor?** (Deutscher Mieterbund)
+- Beratungsthemen der Mietervereine 2023 (≈ 1 Mio. Beratungen): Betriebskosten inkl. Heizkosten 37,0 % · Wohnungsmängel 18,2 % · allg. Vertragsangelegenheiten 12,4 % · Mieterhöhung (Vergleichsmiete) 9,2 % · Mietkaution 5,0 % · Kündigung durch Vermieter 4,9 % · Kündigung durch Mieter 2,9 % · Schönheitsreparaturen 2,5 % · Modernisierung 1,9 % · Umwandlung/Eigentümerwechsel 0,7 %. Reihenfolge seit Jahren stabil (2022: Betriebskosten 41,7 %, Mängel 17,0 %)
+- Streitgegenstände vor Gericht 2025: Vertragsverletzungen 28,4 % · Mieterhöhung 21,8 % · Betriebskosten 16,4 % · Mietkaution 15,7 % · Eigenbedarf 6,8 % · fristlose Kündigung 4,9 % · ordentliche Kündigung 1,3 %. Beratungen wegen Eigenbedarf laut DMB in den letzten Jahren +30–50 %
+- **Folgerung:** Das häufigste Thema liegt großteils außerhalb unserer Daten: Umlagefähige Kosten regelt die Betriebskostenverordnung (BetrKV), die Verteilung der Heizkosten die Heizkostenverordnung, im BGB stehen nur Rahmenregeln (z. B. Abrechnungsfrist § 556 Abs. 3). Schönheitsreparaturen regelt fast nur die Rechtsprechung (BGH). → Kandidat für Etappe 5: BetrKV aufnehmen
+- Quellen: [DMB-Statistik 2023](https://mieterbund.de/aktuelles/meldungen/deutscher-mieterbund-legt-beratungs-und-prozessstatistik-2023-vor/), [DMB-Prozessstatistik 2025 (12.01.2026)](https://mieterbund.de/aktuelles/meldungen/deutscher-mieterbund-legt-prozess-statistik-2025-vor/), [DMB-Statistik 2022](https://mieterbund.de/aktuelles/meldungen/deutscher-mieterbund-legt-beratungs-und-prozessstatistik-2022-vor/) (abgerufen 2026-09-26)
   - Anschließend gegen „Sprachmodell formuliert die Frage um“ vergleichen
   - Erweiterung zum Erläuterungsregister (z. B. § 573c: Grundfrist knapp drei Monate, nach 5/8 Jahren sechs/neun Monate); als Erläuterung kennzeichnen, nicht als Gesetzestext
 - [ ] **Schritt 3: Reranker** (z. B. `BAAI/bge-reranker-v2-m3`, lokal): Top 20 neu sortieren; Ziel u. a.: § 550 seltener unter den Top 5
@@ -107,6 +115,7 @@ Fehleranalyse aus Etappe 3 (Ursache → Lösung):
 - [ ] Falls weitere Gesetzesbereiche dazukommen: Paragraphen mit Text „(weggefallen)“ herausfiltern (im BGB 17 Stück, keiner in §§ 535–580a)
 - [ ] Website-Loader (`loader/website.py`): Link → Haupttext extrahieren (z. B. mit `trafilatura`)
 - [ ] Optional: PDF-Loader
+- [ ] Betriebskostenverordnung (BetrKV) aufnehmen: häufigstes Beratungsthema (37 %), steht aber nicht im BGB (siehe Statistik in Etappe 4)
 - [ ] Weboberfläche (Streamlit oder Gradio)
 - [ ] README: Problem, Architektur, Messergebnisse, nächste Schritte
 - [ ] Code-Qualität: Tests, Type Hints, Formatierung
