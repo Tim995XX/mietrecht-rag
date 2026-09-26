@@ -87,9 +87,15 @@ Fehleranalyse aus Etappe 3 (Ursache → Lösung):
     - beide: **1,00 / 0,88** (1,00 / 0,85)
     - § 550 unter den Top 5: ohne 11/34, (a) 4, (b) 8, beide 5
   - **Vorsicht:** Das sind die Fragen, deren Fehlschläge beim Schreiben der Liste bekannt waren → Werte sind geschönt. Beleg erst durch Holdout-Fragen
-  - [ ] Nutzer schreibt 10–15 **neue** Holdout-Fragen (`evaluation/holdout.json`), ohne die Liste anzusehen; erst die zählen als Beleg
-    - Themen nach echter Nachfrage gewichten, Vorschlag für 15 Fragen: 4–5 Betriebskosten, 3 Mängel, 2 Mieterhöhung, 1–2 Eigenbedarf/Kündigung durch Vermieter, 1 Kaution, 1 Kündigung durch Mieter, 1 Schönheitsreparaturen/Modernisierung; einige dürfen außerhalb des BGB liegen (Erwartung „nichts gefunden“)
-    - Synonymliste bis zur Holdout-Messung **nicht** ändern (sonst kennt sie die Holdout-Themen)
+  - [x] Holdout `evaluation/holdout.json`: 30 Fragen (25 Alltag, 5 außerhalb), geschrieben von einem **frischen Subagenten** ohne Zugriff auf Synonymliste, Fragenkatalog und Plan (auf Wunsch des Nutzers statt eigener Fragen). Erst Fragen formuliert, dann Gesetz gelesen, nicht nachträglich umformuliert. Themen gewichtet nach DMB-Statistik (s. u.). Paragraphen und Kernaussagen von Claude am Gesetzestext geprüft, nichts geändert
+  - [x] Holdout gemessen (`--fragen evaluation/holdout.json`), Treffer@5 / MRR (25 Fragen, 1 Frage = 0,04):
+    - ohne: 0,76 / 0,59
+    - (a) Frage erweitern: 0,84 / 0,73
+    - (b) Abschnitte ergänzen: 0,84 / 0,76
+    - beide: **0,88 / 0,75**
+    - **Ehrliches Ergebnis:** Die Liste hilft auch bei unbekannten Fragen (+3 Fragen unter den Top 5, MRR +0,16), aber deutlich weniger als auf dem bekannten Katalog (0,82 → 1,00). Das bestätigt, dass die ersten Werte geschönt waren
+    - Weiter verfehlt: 118 („abgelaufenes Parkett, ganz normal gewohnt“ → § 538; Liste kennt nur „Abnutzung, Gebrauchsspuren“), 126 („wie schnell komme ich aus dem Vertrag raus“ → § 573c; mit Abschnitt-Stichwörtern sogar schlechter), 114 (Schimmel + krank → § 569 nur Platz 7). Grenze einer Wortliste: Umschreibungen ohne Schlüsselwort werden nicht erkannt → Kandidaten: Umformulieren durch das Sprachmodell, Reranker
+    - **Der Holdout ist jetzt „verbraucht“:** Wird die Liste anhand dieser Fehlschläge ergänzt, braucht es für einen neuen Beleg wieder neue, unbekannte Fragen
 
 **Statistik: Welche Fragen kommen im Mietrecht am häufigsten vor?** (Deutscher Mieterbund)
 - Beratungsthemen der Mietervereine 2023 (≈ 1 Mio. Beratungen): Betriebskosten inkl. Heizkosten 37,0 % · Wohnungsmängel 18,2 % · allg. Vertragsangelegenheiten 12,4 % · Mieterhöhung (Vergleichsmiete) 9,2 % · Mietkaution 5,0 % · Kündigung durch Vermieter 4,9 % · Kündigung durch Mieter 2,9 % · Schönheitsreparaturen 2,5 % · Modernisierung 1,9 % · Umwandlung/Eigentümerwechsel 0,7 %. Reihenfolge seit Jahren stabil (2022: Betriebskosten 41,7 %, Mängel 17,0 %)

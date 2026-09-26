@@ -1,0 +1,262 @@
+[
+  {
+    "id": 101,
+    "typ": "alltag",
+    "frage": "Meine Nebenkostenabrechnung für 2023 kam erst im Februar 2025 bei mir an. Muss ich die 400 Euro Nachzahlung trotzdem noch überweisen?",
+    "paragraphen": [
+      "§ 556"
+    ],
+    "kernaussage": "Nach § 556 Abs. 3 muss die Abrechnung spätestens bis zum Ablauf des zwölften Monats nach Ende des Abrechnungszeitraums beim Mieter sein; danach kann der Vermieter keine Nachzahlung mehr verlangen, außer er hat die Verspätung nicht zu vertreten."
+  },
+  {
+    "id": 102,
+    "typ": "ausserhalb",
+    "frage": "Darf mein Vermieter die Kosten für den Hausmeister auf mich umlegen?",
+    "paragraphen": [],
+    "kernaussage": "Das System soll sagen, dass es dazu in den vorliegenden Paragraphen nichts gefunden hat."
+  },
+  {
+    "id": 103,
+    "typ": "ausserhalb",
+    "frage": "Kann der Vermieter eigentlich die Grundsteuer über die Nebenkosten abrechnen?",
+    "paragraphen": [],
+    "kernaussage": "Das System soll sagen, dass es dazu in den vorliegenden Paragraphen nichts gefunden hat."
+  },
+  {
+    "id": 104,
+    "typ": "ausserhalb",
+    "frage": "Wie viel von den Heizkosten muss nach meinem echten Verbrauch abgerechnet werden und wie viel darf nach Quadratmetern gehen?",
+    "paragraphen": [],
+    "kernaussage": "Das System soll sagen, dass es dazu in den vorliegenden Paragraphen nichts gefunden hat."
+  },
+  {
+    "id": 105,
+    "typ": "alltag",
+    "frage": "Ich hab in meiner Abrechnung Fehler gefunden, hab aber bisher nichts gemacht. Bis wann kann ich mich da noch beschweren?",
+    "paragraphen": [
+      "§ 556"
+    ],
+    "kernaussage": "Nach § 556 Abs. 3 muss der Mieter Einwendungen gegen die Betriebskostenabrechnung spätestens bis zum Ablauf des zwölften Monats nach Zugang der Abrechnung mitteilen; danach sind sie ausgeschlossen, außer er hat die Verspätung nicht zu vertreten."
+  },
+  {
+    "id": 106,
+    "typ": "alltag",
+    "frage": "Nach der letzten Abrechnung will mein Vermieter die monatlichen Abschläge um 50 Euro hochsetzen. Darf der das einfach so?",
+    "paragraphen": [
+      "§ 560"
+    ],
+    "kernaussage": "Nach § 560 Abs. 4 kann jede Vertragspartei nach einer Abrechnung die Betriebskostenvorauszahlungen durch Erklärung in Textform auf eine angemessene Höhe anpassen."
+  },
+  {
+    "id": 107,
+    "typ": "alltag",
+    "frage": "Wir sind zu viert in unserer Wohnung, der Nachbar wohnt allein auf gleich vielen Quadratmetern. Wie werden die Nebenkosten eigentlich verteilt, wenn im Vertrag nichts dazu steht?",
+    "paragraphen": [
+      "§ 556a"
+    ],
+    "kernaussage": "Nach § 556a Abs. 1 werden die Betriebskosten ohne abweichende Vereinbarung nach dem Anteil der Wohnfläche umgelegt; nur Kosten, die von einem erfassten Verbrauch oder einer erfassten Verursachung abhängen, sind nach einem verbrauchsgerechten Maßstab umzulegen."
+  },
+  {
+    "id": 108,
+    "typ": "alltag",
+    "frage": "Im Mietvertrag steht eine Nebenkostenpauschale von 150 Euro. Jetzt will der Vermieter mehr, weil alles teurer geworden ist. Geht das?",
+    "paragraphen": [
+      "§ 560"
+    ],
+    "kernaussage": "Nach § 560 Abs. 1 darf der Vermieter Erhöhungen der Betriebskosten bei einer Pauschale nur dann anteilig umlegen, wenn dies im Mietvertrag vereinbart ist, und zwar durch Erklärung in Textform, in der der Grund bezeichnet und erläutert wird."
+  },
+  {
+    "id": 109,
+    "typ": "alltag",
+    "frage": "Seit drei Wochen geht bei uns die Heizung nicht. Darf ich weniger Miete zahlen?",
+    "paragraphen": [
+      "§ 536"
+    ],
+    "kernaussage": "Nach § 536 Abs. 1 muss der Mieter bei einem Mangel, der die Tauglichkeit zum vertragsgemäßen Gebrauch mindert, nur eine angemessen herabgesetzte Miete zahlen (bei völliger Aufhebung gar keine); die Minderung tritt kraft Gesetzes ein."
+  },
+  {
+    "id": 110,
+    "typ": "alltag",
+    "frage": "Im Schlafzimmer hinterm Schrank ist Schimmel. Muss ich das dem Vermieter sagen oder ist das sein Problem?",
+    "paragraphen": [
+      "§ 536c"
+    ],
+    "kernaussage": "Nach § 536c Abs. 1 muss der Mieter einen Mangel dem Vermieter unverzüglich anzeigen; unterlässt er das, haftet er nach Abs. 2 für den daraus entstehenden Schaden und verliert insoweit Minderung und Schadensersatz."
+  },
+  {
+    "id": 111,
+    "typ": "alltag",
+    "frage": "Der Vermieter reagiert seit Wochen nicht auf die kaputte Therme. Kann ich selber einen Handwerker holen und ihm die Rechnung schicken?",
+    "paragraphen": [
+      "§ 536a"
+    ],
+    "kernaussage": "Nach § 536a Abs. 2 kann der Mieter den Mangel selbst beseitigen und Ersatz der erforderlichen Aufwendungen verlangen, wenn der Vermieter mit der Beseitigung in Verzug ist oder die sofortige Beseitigung zur Erhaltung der Mietsache notwendig ist."
+  },
+  {
+    "id": 112,
+    "typ": "alltag",
+    "frage": "Ich wusste schon beim Einzug, dass das Fenster im Bad undicht ist. Kann ich jetzt trotzdem die Miete kürzen?",
+    "paragraphen": [
+      "§ 536b"
+    ],
+    "kernaussage": "Nach § 536b stehen dem Mieter Minderung und Schadensersatz nicht zu, wenn er den Mangel bei Vertragsschluss kannte; nahm er die Wohnung in Kenntnis des Mangels an, behält er die Rechte nur, wenn er sie sich bei der Annahme vorbehalten hat."
+  },
+  {
+    "id": 113,
+    "typ": "alltag",
+    "frage": "Durch einen Wasserschaden aus der Wohnung drüber ist mein Sofa hinüber. Muss mein Vermieter mir das ersetzen?",
+    "paragraphen": [
+      "§ 536a"
+    ],
+    "kernaussage": "Nach § 536a Abs. 1 schuldet der Vermieter Schadensersatz nur, wenn der Mangel schon bei Vertragsschluss vorhanden war, er ihn zu vertreten hat oder er mit der Beseitigung in Verzug ist; ein vom Vermieter nicht verschuldeter Wasserschaden begründet also keinen Ersatzanspruch gegen ihn."
+  },
+  {
+    "id": 114,
+    "typ": "alltag",
+    "frage": "Die Wohnung ist wegen Schimmel so schlimm, dass meine Kinder dauernd krank sind. Kann ich sofort ausziehen, ohne Kündigungsfrist?",
+    "paragraphen": [
+      "§ 569"
+    ],
+    "kernaussage": "Nach § 569 Abs. 1 ist es ein wichtiger Grund zur fristlosen Kündigung durch den Mieter (§ 543 Abs. 1), wenn die Benutzung der Wohnung mit einer erheblichen Gefährdung der Gesundheit verbunden ist, und zwar auch dann, wenn er den Zustand bei Vertragsschluss kannte."
+  },
+  {
+    "id": 115,
+    "typ": "alltag",
+    "frage": "Ich möchte ein Zimmer an einen Freund untervermieten, weil ich mir die Miete allein nicht mehr leisten kann. Muss der Vermieter das erlauben?",
+    "paragraphen": [
+      "§ 553"
+    ],
+    "kernaussage": "Nach § 553 Abs. 1 kann der Mieter die Erlaubnis verlangen, einen Teil der Wohnung einem Dritten zu überlassen, wenn nach Vertragsschluss ein berechtigtes Interesse entstanden ist, außer bei wichtigem Grund in der Person des Dritten, Überbelegung oder Unzumutbarkeit; nach Abs. 2 kann der Vermieter die Erlaubnis ggf. von einer angemessenen Mieterhöhung abhängig machen."
+  },
+  {
+    "id": 116,
+    "typ": "alltag",
+    "frage": "Meine Mutter ist gestorben und hatte eine Mietwohnung. Ich wohne woanders. Muss ich als Erbe den Vertrag weiterlaufen lassen?",
+    "paragraphen": [
+      "§ 564"
+    ],
+    "kernaussage": "Nach § 564 wird das Mietverhältnis mit dem Erben fortgesetzt, wenn niemand nach § 563 eintritt; Erbe und Vermieter können dann innerhalb eines Monats nach Kenntnis außerordentlich mit der gesetzlichen Frist kündigen."
+  },
+  {
+    "id": 117,
+    "typ": "alltag",
+    "frage": "Mein Freund wohnt seit Jahren bei mir, steht aber nicht im Mietvertrag. Was passiert mit ihm, wenn mir was zustößt und ich sterbe?",
+    "paragraphen": [
+      "§ 563"
+    ],
+    "kernaussage": "Nach § 563 Abs. 2 tritt auch eine Person, die mit dem Mieter einen auf Dauer angelegten gemeinsamen Haushalt führt, mit dessen Tod in das Mietverhältnis ein (sofern kein Ehegatte/Lebenspartner eintritt); nach Abs. 3 kann sie innerhalb eines Monats erklären, dass sie das Mietverhältnis nicht fortsetzen will."
+  },
+  {
+    "id": 118,
+    "typ": "alltag",
+    "frage": "Beim Auszug will der Vermieter Geld für abgelaufenes Parkett. Ich hab da zehn Jahre ganz normal gewohnt. Muss ich das zahlen?",
+    "paragraphen": [
+      "§ 538"
+    ],
+    "kernaussage": "Nach § 538 hat der Mieter Veränderungen oder Verschlechterungen, die durch den vertragsgemäßen Gebrauch entstehen, nicht zu vertreten; normale Abnutzung muss er also nicht ersetzen."
+  },
+  {
+    "id": 119,
+    "typ": "alltag",
+    "frage": "Mein Vermieter will die Miete auf einen Schlag um 20 Prozent erhöhen. Ist das erlaubt?",
+    "paragraphen": [
+      "§ 558"
+    ],
+    "kernaussage": "Nach § 558 Abs. 3 darf sich die Miete bei Erhöhungen bis zur ortsüblichen Vergleichsmiete innerhalb von drei Jahren um höchstens 20 Prozent erhöhen, in per Verordnung bestimmten Gebieten mit angespanntem Wohnungsmarkt nur um 15 Prozent; zudem darf die ortsübliche Vergleichsmiete nicht überschritten werden (Abs. 1)."
+  },
+  {
+    "id": 120,
+    "typ": "alltag",
+    "frage": "Ich hab ein Schreiben bekommen, dass ich einer Mieterhöhung zustimmen soll. Wie lange hab ich Zeit dafür?",
+    "paragraphen": [
+      "§ 558b"
+    ],
+    "kernaussage": "Nach § 558b Abs. 2 hat der Mieter bis zum Ablauf des zweiten Kalendermonats nach Zugang des Erhöhungsverlangens Zeit zuzustimmen; erst danach kann der Vermieter innerhalb von drei weiteren Monaten auf Zustimmung klagen."
+  },
+  {
+    "id": 121,
+    "typ": "alltag",
+    "frage": "Wir haben eine Staffelmiete. Kann der Vermieter zusätzlich noch nach Mietspiegel erhöhen?",
+    "paragraphen": [
+      "§ 557a"
+    ],
+    "kernaussage": "Nach § 557a Abs. 2 ist während der Laufzeit einer Staffelmiete eine Erhöhung nach den §§ 558 bis 559b, also auch auf die ortsübliche Vergleichsmiete, ausgeschlossen."
+  },
+  {
+    "id": 122,
+    "typ": "alltag",
+    "frage": "Wie viel Kaution darf ein Vermieter maximal verlangen und muss ich alles auf einmal zahlen?",
+    "paragraphen": [
+      "§ 551"
+    ],
+    "kernaussage": "Nach § 551 Abs. 1 darf die Kaution höchstens drei Monatsmieten ohne Betriebskosten betragen, und nach Abs. 2 darf der Mieter sie in drei gleichen monatlichen Raten zahlen, die erste zu Beginn des Mietverhältnisses."
+  },
+  {
+    "id": 123,
+    "typ": "alltag",
+    "frage": "Mein Vermieter hat meine Kaution einfach auf sein normales Girokonto gepackt. Darf der das?",
+    "paragraphen": [
+      "§ 551"
+    ],
+    "kernaussage": "Nach § 551 Abs. 3 muss der Vermieter die Kaution getrennt von seinem Vermögen bei einem Kreditinstitut (üblicherweise zum Zinssatz für Spareinlagen mit dreimonatiger Kündigungsfrist) anlegen; die Erträge stehen dem Mieter zu."
+  },
+  {
+    "id": 124,
+    "typ": "alltag",
+    "frage": "Der Vermieter will mir kündigen, weil seine Tochter in die Wohnung ziehen soll. Darf der das?",
+    "paragraphen": [
+      "§ 573"
+    ],
+    "kernaussage": "Nach § 573 Abs. 2 Nr. 2 hat der Vermieter ein berechtigtes Interesse an der Kündigung, wenn er die Wohnung für sich, seine Familienangehörigen oder Haushaltsangehörigen benötigt (Eigenbedarf); nach Abs. 3 muss er die Gründe im Kündigungsschreiben angeben."
+  },
+  {
+    "id": 125,
+    "typ": "alltag",
+    "frage": "Ich bin zwei Monate mit der Miete im Rückstand. Kann mich der Vermieter jetzt rauswerfen?",
+    "paragraphen": [
+      "§ 543"
+    ],
+    "kernaussage": "Nach § 543 Abs. 2 Satz 1 Nr. 3 kann der Vermieter fristlos kündigen, wenn der Mieter für zwei aufeinanderfolgende Termine mit der Miete oder einem nicht unerheblichen Teil in Verzug ist oder über einen längeren Zeitraum einen Rückstand von zwei Monatsmieten erreicht hat; die Kündigung ist ausgeschlossen, wenn der Vermieter vorher befriedigt wird (Abs. 2 Satz 2)."
+  },
+  {
+    "id": 126,
+    "typ": "alltag",
+    "frage": "Ich hab einen neuen Job in einer anderen Stadt. Wie schnell komme ich aus meinem Mietvertrag raus?",
+    "paragraphen": [
+      "§ 573c"
+    ],
+    "kernaussage": "Nach § 573c Abs. 1 Satz 1 kann der Mieter spätestens am dritten Werktag eines Kalendermonats zum Ablauf des übernächsten Monats kündigen, also mit knapp drei Monaten Frist; die Verlängerung nach Wohndauer gilt nur für den Vermieter."
+  },
+  {
+    "id": 127,
+    "typ": "ausserhalb",
+    "frage": "Laut Vertrag muss ich beim Auszug alles weiß streichen. Muss ich das wirklich?",
+    "paragraphen": [],
+    "kernaussage": "Das System soll sagen, dass es dazu in den vorliegenden Paragraphen nichts gefunden hat."
+  },
+  {
+    "id": 128,
+    "typ": "alltag",
+    "frage": "Unser Haus bekommt neue Fenster und eine Dämmung. Wie viel darf der Vermieter danach auf die Miete draufschlagen?",
+    "paragraphen": [
+      "§ 559"
+    ],
+    "kernaussage": "Nach § 559 Abs. 1 darf der Vermieter die jährliche Miete um 8 Prozent der für die Wohnung aufgewendeten Modernisierungskosten erhöhen; nach Abs. 3a darf die Monatsmiete dadurch innerhalb von sechs Jahren um höchstens 3 Euro je Quadratmeter steigen (2 Euro, wenn sie vorher unter 7 Euro/m² lag)."
+  },
+  {
+    "id": 129,
+    "typ": "alltag",
+    "frage": "Unser Haus wurde verkauft. Gilt mein alter Mietvertrag noch oder kann der Neue alles ändern?",
+    "paragraphen": [
+      "§ 566"
+    ],
+    "kernaussage": "Nach § 566 Abs. 1 tritt der Erwerber anstelle des bisherigen Vermieters in die Rechte und Pflichten aus dem bestehenden Mietverhältnis ein (Kauf bricht nicht Miete); der Vertrag gilt also unverändert weiter."
+  },
+  {
+    "id": 130,
+    "typ": "ausserhalb",
+    "frage": "Mein Nachbar parkt dauernd vor meiner Garageneinfahrt. Was kann ich dagegen machen?",
+    "paragraphen": [],
+    "kernaussage": "Das System soll sagen, dass es dazu in den vorliegenden Paragraphen nichts gefunden hat."
+  }
+]

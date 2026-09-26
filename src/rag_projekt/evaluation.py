@@ -3,6 +3,7 @@
 Start mit:  python -m rag_projekt.evaluation suche
             python -m rag_projekt.evaluation antworten [--anzahl N]
 Mit --synonyme frage|abschnitte|beide wird die Synonymliste eingeschaltet (siehe register.py).
+Mit --fragen evaluation/holdout.json wird ein anderer Fragenkatalog gemessen.
 """
 
 import argparse
@@ -98,7 +99,9 @@ def messe_suche(suche: Suche, fragen: list[Frage]) -> dict:
 
     gesamt = {"alle": kennzahlen([e["rang"] for e in einzeln])}
     for typ in TYPEN:
-        gesamt[typ] = kennzahlen([e["rang"] for e in einzeln if e["typ"] == typ])
+        raenge = [e["rang"] for e in einzeln if e["typ"] == typ]
+        if raenge:  # z. B. enthält der Holdout keine Fachfragen
+            gesamt[typ] = kennzahlen(raenge)
     return {"kennzahlen": gesamt, "fragen": einzeln}
 
 
@@ -200,10 +203,15 @@ def _lade_suche(synonyme: str | None) -> Suche:
     return Suche(zerlege(lade_mietrecht()), synonyme=synonyme)
 
 
-def main_suche(synonyme: str | None):
+def _art(art: str, fragen_datei: Path) -> str:
+    """Ergebnisse anderer Fragenkataloge bekommen den Dateinamen als Zusatz, z. B. "suche_holdout"."""
+    return art if fragen_datei == FRAGEN_DATEI else f"{art}_{fragen_datei.stem}"
+
+
+def main_suche(synonyme: str | None, fragen_datei: Path):
     from rag_projekt.zerlegen import MAX_WOERTER
 
-    ergebnis = messe_suche(_lade_suche(synonyme), lade_fragen())
+    ergebnis = messe_suche(_lade_suche(synonyme), lade_fragen(fragen_datei))
 
     print("\nNicht unter den ersten 5:")
     for e in ergebnis["fragen"]:
@@ -213,17 +221,18 @@ def main_suche(synonyme: str | None):
     print()
     zeige_kennzahlen(ergebnis["kennzahlen"])
 
-    datei = speichere(ergebnis, "suche", {"modell": MODELL, "max_woerter": MAX_WOERTER, "synonyme": synonyme})
+    einstellungen = {"modell": MODELL, "max_woerter": MAX_WOERTER, "synonyme": synonyme, "fragen": fragen_datei.name}
+    datei = speichere(ergebnis, _art("suche", fragen_datei), einstellungen)
     print(f"\nGespeichert: {datei.relative_to(EVALUATION_ORDNER.parent)}")
 
 
-def main_antworten(anzahl: int | None, synonyme: str | None):
+def main_antworten(anzahl: int | None, synonyme: str | None, fragen_datei: Path):
     from rag_projekt.antwort import SYSTEM_PROMPT
     from rag_projekt.llm import lade_sprachmodell
     from rag_projekt.zerlegen import MAX_WOERTER
 
     sprachmodell, pruefer = lade_sprachmodell(), lade_sprachmodell(pruefer=True)
-    fragen = lade_fragen()[:anzahl]
+    fragen = lade_fragen(fragen_datei)[:anzahl]
     ergebnis = messe_antworten(fragen, _lade_suche(synonyme), sprachmodell, pruefer)
 
     print("\nNicht korrekt oder nicht belegt (Begründung des Prüfers):")
@@ -234,9 +243,9 @@ def main_antworten(anzahl: int | None, synonyme: str | None):
     print()
     zeige_kennzahlen(ergebnis["kennzahlen"])
 
-    einstellungen = {"modell": MODELL, "max_woerter": MAX_WOERTER, "synonyme": synonyme, "sprachmodell": sprachmodell.modell,
+    einstellungen = {"modell": MODELL, "max_woerter": MAX_WOERTER, "synonyme": synonyme, "fragen": fragen_datei.name, "sprachmodell": sprachmodell.modell,
                      "pruefer": pruefer.modell, "system_prompt": SYSTEM_PROMPT, "anzahl_fragen": len(fragen)}
-    datei = speichere(ergebnis, "antworten", einstellungen)
+    datei = speichere(ergebnis, _art("antworten", fragen_datei), einstellungen)
     print(f"\nGespeichert: {datei.relative_to(EVALUATION_ORDNER.parent)}")
 
 
@@ -245,8 +254,10 @@ if __name__ == "__main__":
     parser.add_argument("art", choices=["suche", "antworten"])
     parser.add_argument("--anzahl", type=int, help="nur die ersten N Fragen (für einen kurzen Probelauf)")
     parser.add_argument("--synonyme", choices=SYNONYM_MODI, help="Synonymliste einschalten")
+    parser.add_argument("--fragen", type=Path, default=FRAGEN_DATEI, help="anderer Fragenkatalog (JSON)")
     argumente = parser.parse_args()
+    fragen_datei = argumente.fragen.resolve()
     if argumente.art == "suche":
-        main_suche(argumente.synonyme)
+        main_suche(argumente.synonyme, fragen_datei)
     else:
-        main_antworten(argumente.anzahl, argumente.synonyme)
+        main_antworten(argumente.anzahl, argumente.synonyme, fragen_datei)

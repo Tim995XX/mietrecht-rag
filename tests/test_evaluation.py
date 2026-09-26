@@ -162,3 +162,14 @@ def test_messe_antworten_macht_bei_netzwerkfehler_weiter():
 
     assert "fehler" in ergebnis["fragen"][0]
     assert ergebnis["fragen"][1]["korrekt"] is True
+
+
+def test_messe_suche_ohne_fachfragen():
+    from rag_projekt.evaluation import Frage, messe_suche
+
+    class _Suche:
+        def suche(self, frage, anzahl):
+            return []
+
+    fragen = [Frage(id=1, typ="alltag", frage="?", paragraphen=["§ 1"], kernaussage="")]
+    assert set(messe_suche(_Suche(), fragen)["kennzahlen"]) == {"alle", "alltag"}
