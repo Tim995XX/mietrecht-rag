@@ -1,0 +1,453 @@
+{
+  "zeitpunkt": "2026-09-27T15:50:27",
+  "einstellungen": {
+    "modell": "intfloat/multilingual-e5-base",
+    "max_woerter": 200,
+    "synonyme": "beide",
+    "umformulieren": false,
+    "beispielfragen": true,
+    "fragen": "holdout.json",
+    "wiederholungen": 1
+  },
+  "kennzahlen": {
+    "alle": {
+      "treffer@1": 0.44,
+      "treffer@3": 0.76,
+      "treffer@5": 0.8,
+      "mrr": 0.615
+    },
+    "alltag": {
+      "treffer@1": 0.44,
+      "treffer@3": 0.76,
+      "treffer@5": 0.8,
+      "mrr": 0.615
+    }
+  },
+  "fragen": [
+    {
+      "id": 101,
+      "typ": "alltag",
+      "frage": "Meine Nebenkostenabrechnung für 2023 kam erst im Februar 2025 bei mir an. Muss ich die 400 Euro Nachzahlung trotzdem noch überweisen?",
+      "erwartet": [
+        "§ 556"
+      ],
+      "rang": 2,
+      "gefunden": [
+        "BGB § 560",
+        "BGB § 556 Abs. 1–2",
+        "BGB § 566d",
+        "BGB § 556 Abs. 3–3a",
+        "BGB § 570"
+      ],
+      "anfrage": "Meine Nebenkostenabrechnung für 2023 kam erst im Februar 2025 bei mir an. Muss ich die 400 Euro Nachzahlung trotzdem noch überweisen? (Betriebskosten, Vorauszahlungen, Abrechnung)"
+    },
+    {
+      "id": 105,
+      "typ": "alltag",
+      "frage": "Ich hab in meiner Abrechnung Fehler gefunden, hab aber bisher nichts gemacht. Bis wann kann ich mich da noch beschweren?",
+      "erwartet": [
+        "§ 556"
+      ],
+      "rang": 2,
+      "gefunden": [
+        "BGB § 548",
+        "BGB § 556 Abs. 3–3a",
+        "BGB § 560",
+        "BGB § 536",
+        "BGB § 556g Abs. 2–4"
+      ],
+      "anfrage": "Ich hab in meiner Abrechnung Fehler gefunden, hab aber bisher nichts gemacht. Bis wann kann ich mich da noch beschweren?"
+    },
+    {
+      "id": 106,
+      "typ": "alltag",
+      "frage": "Nach der letzten Abrechnung will mein Vermieter die monatlichen Abschläge um 50 Euro hochsetzen. Darf der das einfach so?",
+      "erwartet": [
+        "§ 560"
+      ],
+      "rang": 6,
+      "gefunden": [
+        "BGB § 559e Abs. 3–5",
+        "BGB § 556d Abs. 1",
+        "BGB § 559 Abs. 3a",
+        "BGB § 559e Abs. 1–2",
+        "BGB § 573"
+      ],
+      "anfrage": "Nach der letzten Abrechnung will mein Vermieter die monatlichen Abschläge um 50 Euro hochsetzen. Darf der das einfach so?"
+    },
+    {
+      "id": 107,
+      "typ": "alltag",
+      "frage": "Wir sind zu viert in unserer Wohnung, der Nachbar wohnt allein auf gleich vielen Quadratmetern. Wie werden die Nebenkosten eigentlich verteilt, wenn im Vertrag nichts dazu steht?",
+      "erwartet": [
+        "§ 556a"
+      ],
+      "rang": 2,
+      "gefunden": [
+        "BGB § 559a",
+        "BGB § 556a",
+        "BGB § 557",
+        "BGB § 560",
+        "BGB § 570"
+      ],
+      "anfrage": "Wir sind zu viert in unserer Wohnung, der Nachbar wohnt allein auf gleich vielen Quadratmetern. Wie werden die Nebenkosten eigentlich verteilt, wenn im Vertrag nichts dazu steht? (Betriebskosten, Vorauszahlungen, Abrechnung; Hausfrieden nachhaltig stören)"
+    },
+    {
+      "id": 108,
+      "typ": "alltag",
+      "frage": "Im Mietvertrag steht eine Nebenkostenpauschale von 150 Euro. Jetzt will der Vermieter mehr, weil alles teurer geworden ist. Geht das?",
+      "erwartet": [
+        "§ 560"
+      ],
+      "rang": 2,
+      "gefunden": [
+        "BGB § 558 Abs. 5–6",
+        "BGB § 560",
+        "BGB § 556d Abs. 1",
+        "BGB § 556a",
+        "BGB § 557"
+      ],
+      "anfrage": "Im Mietvertrag steht eine Nebenkostenpauschale von 150 Euro. Jetzt will der Vermieter mehr, weil alles teurer geworden ist. Geht das? (Betriebskosten, Vorauszahlungen, Abrechnung; Erhöhung der Miete bis zur ortsüblichen Vergleichsmiete, Zustimmung, Kappungsgrenze)"
+    },
+    {
+      "id": 109,
+      "typ": "alltag",
+      "frage": "Seit drei Wochen geht bei uns die Heizung nicht. Darf ich weniger Miete zahlen?",
+      "erwartet": [
+        "§ 536"
+      ],
+      "rang": 1,
+      "gefunden": [
+        "BGB § 536",
+        "BGB § 536b",
+        "BGB § 549 Abs. 3",
+        "BGB § 543 Abs. 1",
+        "BGB § 559f Abs. 2"
+      ],
+      "anfrage": "Seit drei Wochen geht bei uns die Heizung nicht. Darf ich weniger Miete zahlen? (Minderung der Miete)"
+    },
+    {
+      "id": 110,
+      "typ": "alltag",
+      "frage": "Im Schlafzimmer hinterm Schrank ist Schimmel. Muss ich das dem Vermieter sagen oder ist das sein Problem?",
+      "erwartet": [
+        "§ 536c"
+      ],
+      "rang": 6,
+      "gefunden": [
+        "BGB § 536d",
+        "BGB § 535",
+        "BGB § 569 Abs. 1–2",
+        "BGB § 543 Abs. 1",
+        "BGB § 580a Abs. 4"
+      ],
+      "anfrage": "Im Schlafzimmer hinterm Schrank ist Schimmel. Muss ich das dem Vermieter sagen oder ist das sein Problem? (Mangel der Mietsache, Tauglichkeit zum vertragsgemäßen Gebrauch aufgehoben oder gemindert; erhebliche Gefährdung der Gesundheit)"
+    },
+    {
+      "id": 111,
+      "typ": "alltag",
+      "frage": "Der Vermieter reagiert seit Wochen nicht auf die kaputte Therme. Kann ich selber einen Handwerker holen und ihm die Rechnung schicken?",
+      "erwartet": [
+        "§ 536a"
+      ],
+      "rang": 2,
+      "gefunden": [
+        "BGB § 539",
+        "BGB § 536a",
+        "BGB § 543 Abs. 3–4",
+        "BGB § 556b",
+        "BGB § 548"
+      ],
+      "anfrage": "Der Vermieter reagiert seit Wochen nicht auf die kaputte Therme. Kann ich selber einen Handwerker holen und ihm die Rechnung schicken? (Mangel der Mietsache, Tauglichkeit zum vertragsgemäßen Gebrauch aufgehoben oder gemindert; Erhaltungsmaßnahmen, Instandhaltung oder Instandsetzung der Mietsache)"
+    },
+    {
+      "id": 112,
+      "typ": "alltag",
+      "frage": "Ich wusste schon beim Einzug, dass das Fenster im Bad undicht ist. Kann ich jetzt trotzdem die Miete kürzen?",
+      "erwartet": [
+        "§ 536b"
+      ],
+      "rang": 1,
+      "gefunden": [
+        "BGB § 536b",
+        "BGB § 536",
+        "BGB § 566d",
+        "BGB § 535",
+        "BGB § 556b"
+      ],
+      "anfrage": "Ich wusste schon beim Einzug, dass das Fenster im Bad undicht ist. Kann ich jetzt trotzdem die Miete kürzen? (Minderung der Miete; Kenntnis des Mieters vom Mangel bei Vertragsschluss)"
+    },
+    {
+      "id": 113,
+      "typ": "alltag",
+      "frage": "Durch einen Wasserschaden aus der Wohnung drüber ist mein Sofa hinüber. Muss mein Vermieter mir das ersetzen?",
+      "erwartet": [
+        "§ 536a"
+      ],
+      "rang": null,
+      "gefunden": [
+        "BGB § 562",
+        "BGB § 567",
+        "BGB § 536d",
+        "BGB § 555a",
+        "BGB § 556b"
+      ],
+      "anfrage": "Durch einen Wasserschaden aus der Wohnung drüber ist mein Sofa hinüber. Muss mein Vermieter mir das ersetzen? (Mangel der Mietsache, Tauglichkeit zum vertragsgemäßen Gebrauch aufgehoben oder gemindert)"
+    },
+    {
+      "id": 114,
+      "typ": "alltag",
+      "frage": "Die Wohnung ist wegen Schimmel so schlimm, dass meine Kinder dauernd krank sind. Kann ich sofort ausziehen, ohne Kündigungsfrist?",
+      "erwartet": [
+        "§ 569"
+      ],
+      "rang": 1,
+      "gefunden": [
+        "BGB § 569 Abs. 1–2",
+        "BGB § 580a Abs. 4",
+        "BGB § 543 Abs. 1",
+        "BGB § 543 Abs. 3–4",
+        "BGB § 574"
+      ],
+      "anfrage": "Die Wohnung ist wegen Schimmel so schlimm, dass meine Kinder dauernd krank sind. Kann ich sofort ausziehen, ohne Kündigungsfrist? (Mangel der Mietsache, Tauglichkeit zum vertragsgemäßen Gebrauch aufgehoben oder gemindert; erhebliche Gefährdung der Gesundheit; Rückgabe der Mietsache nach Beendigung des Mietverhältnisses; Fristen der ordentlichen Kündigung, spätestens am dritten Werktag eines Kalendermonats zum Ablauf des übernächsten Monats; Widerspruch gegen die Kündigung, Härte, angemessener Ersatzwohnraum)"
+    },
+    {
+      "id": 115,
+      "typ": "alltag",
+      "frage": "Ich möchte ein Zimmer an einen Freund untervermieten, weil ich mir die Miete allein nicht mehr leisten kann. Muss der Vermieter das erlauben?",
+      "erwartet": [
+        "§ 553"
+      ],
+      "rang": 1,
+      "gefunden": [
+        "BGB § 553",
+        "BGB § 537",
+        "BGB § 540",
+        "BGB § 543 Abs. 2",
+        "BGB § 569 Abs. 5"
+      ],
+      "anfrage": "Ich möchte ein Zimmer an einen Freund untervermieten, weil ich mir die Miete allein nicht mehr leisten kann. Muss der Vermieter das erlauben? (Gebrauchsüberlassung an Dritte, Erlaubnis des Vermieters, berechtigtes Interesse)"
+    },
+    {
+      "id": 116,
+      "typ": "alltag",
+      "frage": "Meine Mutter ist gestorben und hatte eine Mietwohnung. Ich wohne woanders. Muss ich als Erbe den Vertrag weiterlaufen lassen?",
+      "erwartet": [
+        "§ 564"
+      ],
+      "rang": 2,
+      "gefunden": [
+        "BGB § 563 Abs. 5",
+        "BGB § 564",
+        "BGB § 563 Abs. 1–4",
+        "BGB § 563b",
+        "BGB § 563a"
+      ],
+      "anfrage": "Meine Mutter ist gestorben und hatte eine Mietwohnung. Ich wohne woanders. Muss ich als Erbe den Vertrag weiterlaufen lassen? (Tod des Mieters, Eintrittsrecht des Ehegatten, Fortsetzung mit dem Erben)"
+    },
+    {
+      "id": 117,
+      "typ": "alltag",
+      "frage": "Mein Freund wohnt seit Jahren bei mir, steht aber nicht im Mietvertrag. Was passiert mit ihm, wenn mir was zustößt und ich sterbe?",
+      "erwartet": [
+        "§ 563"
+      ],
+      "rang": 1,
+      "gefunden": [
+        "BGB § 563 Abs. 5",
+        "BGB § 564",
+        "BGB § 563a",
+        "BGB § 563 Abs. 1–4",
+        "BGB § 540"
+      ],
+      "anfrage": "Mein Freund wohnt seit Jahren bei mir, steht aber nicht im Mietvertrag. Was passiert mit ihm, wenn mir was zustößt und ich sterbe?"
+    },
+    {
+      "id": 118,
+      "typ": "alltag",
+      "frage": "Beim Auszug will der Vermieter Geld für abgelaufenes Parkett. Ich hab da zehn Jahre ganz normal gewohnt. Muss ich das zahlen?",
+      "erwartet": [
+        "§ 538"
+      ],
+      "rang": null,
+      "gefunden": [
+        "BGB § 562d",
+        "BGB § 548",
+        "BGB § 571",
+        "BGB § 562b",
+        "BGB § 546a"
+      ],
+      "anfrage": "Beim Auszug will der Vermieter Geld für abgelaufenes Parkett. Ich hab da zehn Jahre ganz normal gewohnt. Muss ich das zahlen? (Rückgabe der Mietsache nach Beendigung des Mietverhältnisses)"
+    },
+    {
+      "id": 119,
+      "typ": "alltag",
+      "frage": "Mein Vermieter will die Miete auf einen Schlag um 20 Prozent erhöhen. Ist das erlaubt?",
+      "erwartet": [
+        "§ 558"
+      ],
+      "rang": 1,
+      "gefunden": [
+        "BGB § 558 Abs. 3–4",
+        "BGB § 556d Abs. 1",
+        "BGB § 559d",
+        "BGB § 559a",
+        "BGB § 559e Abs. 1–2"
+      ],
+      "anfrage": "Mein Vermieter will die Miete auf einen Schlag um 20 Prozent erhöhen. Ist das erlaubt?"
+    },
+    {
+      "id": 120,
+      "typ": "alltag",
+      "frage": "Ich hab ein Schreiben bekommen, dass ich einer Mieterhöhung zustimmen soll. Wie lange hab ich Zeit dafür?",
+      "erwartet": [
+        "§ 558b"
+      ],
+      "rang": 1,
+      "gefunden": [
+        "BGB § 558b",
+        "BGB § 561",
+        "BGB § 559b",
+        "BGB § 557b",
+        "BGB § 555d Abs. 1–3"
+      ],
+      "anfrage": "Ich hab ein Schreiben bekommen, dass ich einer Mieterhöhung zustimmen soll. Wie lange hab ich Zeit dafür?"
+    },
+    {
+      "id": 121,
+      "typ": "alltag",
+      "frage": "Wir haben eine Staffelmiete. Kann der Vermieter zusätzlich noch nach Mietspiegel erhöhen?",
+      "erwartet": [
+        "§ 557a"
+      ],
+      "rang": 1,
+      "gefunden": [
+        "BGB § 557a",
+        "BGB § 558d",
+        "BGB § 559 Abs. 1–3",
+        "BGB § 558 Abs. 1–2",
+        "BGB § 559c Abs. 4–5"
+      ],
+      "anfrage": "Wir haben eine Staffelmiete. Kann der Vermieter zusätzlich noch nach Mietspiegel erhöhen?"
+    },
+    {
+      "id": 122,
+      "typ": "alltag",
+      "frage": "Wie viel Kaution darf ein Vermieter maximal verlangen und muss ich alles auf einmal zahlen?",
+      "erwartet": [
+        "§ 551"
+      ],
+      "rang": 1,
+      "gefunden": [
+        "BGB § 551",
+        "BGB § 569 Abs. 2a",
+        "BGB § 549 Abs. 3",
+        "BGB § 566a",
+        "BGB § 566d"
+      ],
+      "anfrage": "Wie viel Kaution darf ein Vermieter maximal verlangen und muss ich alles auf einmal zahlen? (Mietsicherheit, Sicherheitsleistung)"
+    },
+    {
+      "id": 123,
+      "typ": "alltag",
+      "frage": "Mein Vermieter hat meine Kaution einfach auf sein normales Girokonto gepackt. Darf der das?",
+      "erwartet": [
+        "§ 551"
+      ],
+      "rang": 3,
+      "gefunden": [
+        "BGB § 549 Abs. 3",
+        "BGB § 570",
+        "BGB § 551",
+        "BGB § 566a",
+        "BGB § 569 Abs. 2a"
+      ],
+      "anfrage": "Mein Vermieter hat meine Kaution einfach auf sein normales Girokonto gepackt. Darf der das? (Mietsicherheit, Sicherheitsleistung)"
+    },
+    {
+      "id": 124,
+      "typ": "alltag",
+      "frage": "Der Vermieter will mir kündigen, weil seine Tochter in die Wohnung ziehen soll. Darf der das?",
+      "erwartet": [
+        "§ 573"
+      ],
+      "rang": 1,
+      "gefunden": [
+        "BGB § 573",
+        "BGB § 580",
+        "BGB § 576",
+        "BGB § 569 Abs. 5",
+        "BGB § 549 Abs. 3"
+      ],
+      "anfrage": "Der Vermieter will mir kündigen, weil seine Tochter in die Wohnung ziehen soll. Darf der das?"
+    },
+    {
+      "id": 125,
+      "typ": "alltag",
+      "frage": "Ich bin zwei Monate mit der Miete im Rückstand. Kann mich der Vermieter jetzt rauswerfen?",
+      "erwartet": [
+        "§ 543"
+      ],
+      "rang": 4,
+      "gefunden": [
+        "BGB § 573",
+        "BGB § 569 Abs. 2a",
+        "BGB § 569 Abs. 3–4",
+        "BGB § 543 Abs. 2",
+        "BGB § 580a Abs. 4"
+      ],
+      "anfrage": "Ich bin zwei Monate mit der Miete im Rückstand. Kann mich der Vermieter jetzt rauswerfen? (Verzug mit der Entrichtung der Miete, fristlose Kündigung aus wichtigem Grund)"
+    },
+    {
+      "id": 126,
+      "typ": "alltag",
+      "frage": "Ich hab einen neuen Job in einer anderen Stadt. Wie schnell komme ich aus meinem Mietvertrag raus?",
+      "erwartet": [
+        "§ 573c"
+      ],
+      "rang": 8,
+      "gefunden": [
+        "BGB § 575a",
+        "BGB § 573d",
+        "BGB § 543 Abs. 1",
+        "BGB § 545",
+        "BGB § 576"
+      ],
+      "anfrage": "Ich hab einen neuen Job in einer anderen Stadt. Wie schnell komme ich aus meinem Mietvertrag raus?"
+    },
+    {
+      "id": 128,
+      "typ": "alltag",
+      "frage": "Unser Haus bekommt neue Fenster und eine Dämmung. Wie viel darf der Vermieter danach auf die Miete draufschlagen?",
+      "erwartet": [
+        "§ 559"
+      ],
+      "rang": 1,
+      "gefunden": [
+        "BGB § 559 Abs. 1–3",
+        "BGB § 559 Abs. 3a",
+        "BGB § 559e Abs. 3–5",
+        "BGB § 559e Abs. 1–2",
+        "BGB § 558 Abs. 1–2"
+      ],
+      "anfrage": "Unser Haus bekommt neue Fenster und eine Dämmung. Wie viel darf der Vermieter danach auf die Miete draufschlagen? (Modernisierungsmaßnahmen, bauliche Veränderungen, Einsparung von Endenergie)"
+    },
+    {
+      "id": 129,
+      "typ": "alltag",
+      "frage": "Unser Haus wurde verkauft. Gilt mein alter Mietvertrag noch oder kann der Neue alles ändern?",
+      "erwartet": [
+        "§ 566"
+      ],
+      "rang": 3,
+      "gefunden": [
+        "BGB § 566c",
+        "BGB § 566e",
+        "BGB § 566",
+        "BGB § 567b",
+        "BGB § 566d"
+      ],
+      "anfrage": "Unser Haus wurde verkauft. Gilt mein alter Mietvertrag noch oder kann der Neue alles ändern? (Wohnraum an einen Dritten veräußert, Erwerber tritt anstelle des Vermieters ein, Kauf bricht nicht Miete)"
+    }
+  ]
+}

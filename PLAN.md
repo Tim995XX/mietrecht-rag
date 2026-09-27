@@ -106,7 +106,22 @@ Fehleranalyse aus Etappe 3 (Ursache → Lösung):
   - [x] Gebaut: `anreicherung.py` (Umformulieren mit Zwischenspeicher je Lauf, damit U/U+D/S+U+D dieselben Umformulierungen bekommen; Beispielfragen erzeugen, fortsetzbar nach Abbruch), `register/beispielfragen.json` (129 Abschnitte × 8 = 1.032 Fragen, gpt-oss-120b), Suche: Beispielfragen als eigene Vektoren, Abschnitt zählt mit seinem besten Vektor; Cache-Dateiname mit Fingerabdruck der Texte; Mess-Skript `--umformulieren`, `--beispielfragen`, `--wiederholungen N` (Mittelwert + Spannweite)
   - Geprüft: Kein Abschnitt überschreitet 512 Tokens (max. 392 mit Stichwörtern), nichts wird abgeschnitten
   - Beobachtung Beispielfragen: teils über den Abschnitt hinaus (§ 542: „Kündigung bei zu später Miete“ gehört zu § 543); eine Frage zu § 536b ähnelt Holdout 112 (zufällig, aus dem Gesetz erzeugt)
-  - [ ] **Stufe 1 messen** (beide Fragensätze): ohne, S (schon gemessen), U, D, U+D, S+U+D; Varianten mit U je 3 Läufe. Stand 2026-09-27: Messung ist **nie durchgelaufen** (keine Ergebnisdatei, kein Vektor-Zwischenspeicher für Beispielfragen). Zuerst D und S+D (deterministisch, ohne Groq), dann die Varianten mit U, z. B. `python -m rag_projekt.evaluation suche --fragen evaluation/holdout.json --umformulieren --beispielfragen --wiederholungen 3`
+  - [ ] **Stufe 1 messen** (beide Fragensätze): ohne, S (schon gemessen), U, D, U+D, S+U+D; Varianten mit U je 3 Läufe
+    - [x] D und S+D gemessen (2026-09-27, deterministisch, ohne Groq; Einbetten der 1.032 Beispielfragen ≈ 1,5 Min., danach im Zwischenspeicher)
+    - **Fehler in der Verrechnung gefunden:** Erster Lauf mit „der bessere Wert gewinnt“ (Text oder beste Beispielfrage): D verschlechterte den Katalog (0,82 → 0,71, Fach 1,00 → 0,67). Ursache: Frage ↔ Beispielfrage liegt schon wegen der Satzform höher (Mittel 0,93) als Frage ↔ Text (0,85); **337 von 340** Top-5-Plätzen kamen über Beispielfragen. Beispiel Frage 29: § 551 im Text auf Platz 1, verdrängt durch Beispielfragen anderer Paragraphen („Wie muss der Vermieter …“)
+    - **Lösung: Reciprocal Rank Fusion (RRF)** in `suche.py`: Plätze statt Werte verbinden, 1/(60 + Platz Text) + 1/(60 + Platz beste Beispielfrage); k = 60 Standardwert, nicht eingestellt. Gleichstand teilt sich den Platz
+    - Ergebnisse mit RRF, Treffer@5 / MRR:
+
+      | Variante | Holdout (25) | Katalog (38) | Katalog Fach (6) |
+      |---|---|---|---|
+      | ohne | 0,76 / 0,59 | 0,82 / 0,64 | 1,00 |
+      | S | 0,88 / 0,75 | 1,00 / 0,88 | 1,00 |
+      | D | **0,96** / 0,77 | 0,82 / 0,67 | 0,67 |
+      | S+D | 0,92 / **0,84** | 0,91 / 0,84 | 0,67 |
+    - D bringt auf dem Holdout +5 Fragen gegenüber „ohne“ und +2 gegenüber S (erfüllt die Entscheidungsregel). Übrig bleibt nur 118 (Parkett → § 538, nicht unter 10); 126 (§ 573c) und 113 (§ 536a) jetzt gefunden
+    - **Schwäche:** Fachfragen leiden (1,00 → 0,67). Die Beispielfragen sind Alltagssprache; Frage 29 „Mietsicherheit anlegen“: § 551 im Text Platz 1, über Beispielfragen Platz 112 → RRF zieht ihn herunter. Kandidat zur Behebung: Reranker (Stufe 2), nicht weiter an RRF drehen
+    - Einschränkung: Der Holdout galt schon als „verbraucht“ (S wurde daran bewertet). Die Beispielfragen entstanden aber nur aus dem Gesetz, und die RRF-Korrektur wurde am Katalog (Frage 29) entdeckt, nicht am Holdout
+    - [ ] Varianten mit U (Groq, je 3 Läufe): z. B. `python -m rag_projekt.evaluation suche --fragen evaluation/holdout.json --umformulieren --beispielfragen --wiederholungen 3`
   - [ ] Stufe 2: Reranker auf die beste Variante aus Stufe 1
   - **Vorab festgelegte Entscheidungsregel:** Ein Baustein kommt nur in die Endfassung, wenn er auf dem Holdout mindestens 2 Fragen mehr unter die Top 5 bringt oder bei gleichem Ergebnis schneller ist
   - Danach: Siegervariante ins Kommandozeilen-Programm, Antworten messen (2–3 Läufe)

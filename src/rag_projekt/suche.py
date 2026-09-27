@@ -25,10 +25,18 @@ SYNONYM_MODI = ("frage", "abschnitte", "beide")  # siehe register.py
 DATEN_ORDNER = Path(__file__).resolve().parents[2] / "daten"
 
 
+RRF_K = 60  # Standardwert aus Cormack u. a. (2009), bewusst nicht am Holdout eingestellt
+
+
 @dataclass
 class Treffer:
     abschnitt: Dokument
-    aehnlichkeit: float  # zwischen -1 und 1, höher = passender
+    aehnlichkeit: float  # höher = passender; zwischen -1 und 1, mit Beispielfragen RRF-Punktzahl
+
+
+def _plaetze(werte: np.ndarray) -> np.ndarray:
+    """Platz jedes Werts, der höchste = 1. Gleiche Werte teilen sich den Platz (1, 2, 2, 4)."""
+    return (werte[None, :] > werte[:, None]).sum(axis=1) + 1
 
 
 def _passage_text(abschnitt: Dokument, register: list[Eintrag] | None = None) -> str:
@@ -53,7 +61,8 @@ class Suche:
         umformulierer: übersetzt die Frage vor der Suche in Gesetzessprache (siehe anreicherung.py);
             gesucht wird mit Originalfrage plus Umformulierung.
         beispielfragen: Laienfragen je Abschnitt (Schlüssel: Quelle). Jede bekommt einen eigenen
-            Vektor; ein Abschnitt zählt so viel wie sein bester Vektor.
+            Vektor; die beste davon bestimmt den Platz des Abschnitts in einer zweiten Rangliste,
+            die mit der Text-Rangliste verschmolzen wird (siehe _verschmelze).
         """
         if synonyme not in (None, *SYNONYM_MODI):
             raise ValueError(f"Unbekannter Synonym-Modus: {synonyme}")
@@ -97,6 +106,19 @@ class Suche:
         np.savez(cache_datei, texte=np.array(texte), vektoren=vektoren)
         return vektoren
 
+    def _verschmelze(self, text_werte: np.ndarray, frage_werte: np.ndarray) -> np.ndarray:
+        """Verbindet Text- und Beispielfragen-Rangliste mit Reciprocal Rank Fusion (RRF).
+
+        Die Werte selbst sind nicht vergleichbar: Frage ähnelt Frage schon wegen der Satzform
+        (im Mittel 0,93 gegenüber 0,85 für Frage ↔ Text). Mit "der bessere Wert gewinnt" kamen
+        337 von 340 Top-5-Plätzen über Beispielfragen, der Gesetzestext zählte kaum.
+        RRF nutzt deshalb nur die Plätze: Punktzahl = 1/(k + Platz im Text) + 1/(k + Platz über
+        die beste Beispielfrage), mit dem üblichen k = 60.
+        """
+        beste_frage = np.full(len(self.abschnitte), -np.inf)
+        np.maximum.at(beste_frage, self.frage_abschnitt, frage_werte)
+        return 1 / (RRF_K + _plaetze(text_werte)) + 1 / (RRF_K + _plaetze(beste_frage))
+
     def suche(self, frage: str, anzahl: int = 5) -> list[Treffer]:
         """Gibt die `anzahl` passendsten Abschnitte zurück, der beste zuerst."""
         if self.umformulierer:
@@ -107,8 +129,7 @@ class Suche:
         frage_vektor = self.modell.encode(f"query: {frage}", normalize_embeddings=True)
         aehnlichkeiten = self.vektoren @ frage_vektor
         if self.frage_vektoren is not None:
-            # Für jeden Abschnitt den besseren Wert: sein Text oder seine passendste Beispielfrage
-            np.maximum.at(aehnlichkeiten, self.frage_abschnitt, self.frage_vektoren @ frage_vektor)
+            aehnlichkeiten = self._verschmelze(aehnlichkeiten, self.frage_vektoren @ frage_vektor)
         beste = np.argsort(-aehnlichkeiten)[:anzahl]
         return [Treffer(self.abschnitte[i], float(aehnlichkeiten[i])) for i in beste]
 

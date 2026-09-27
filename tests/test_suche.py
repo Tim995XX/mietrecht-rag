@@ -98,11 +98,11 @@ def test_umformulierer_ergaenzt_frage(tmp_path):
 
 def test_beispielfrage_zaehlt_fuer_ihren_abschnitt(tmp_path):
     # Die Beispielfrage zu § 1 enthält "Kündigung", der Text von § 1 nicht
-    fragen = {"BGB § 1": ["Kündigung wegen Miete?"]}
+    fragen = {"BGB § 1": ["Kündigung wegen Miete?"], "BGB § 2": ["Kaution?"], "BGB § 3": ["Kündigung?"]}
     suche = Suche(ABSCHNITTE, cache_ordner=tmp_path, beispielfragen=fragen)
     ergebnis = suche.suche("Kündigung", anzahl=3)
-    assert ergebnis[0].abschnitt.quelle == "BGB § 3"  # Text passt genau
-    assert ergebnis[1].abschnitt.quelle == "BGB § 1"  # über die Beispielfrage
+    assert ergebnis[0].abschnitt.quelle == "BGB § 3"  # Text und Beispielfrage auf Platz 1
+    assert ergebnis[1].abschnitt.quelle == "BGB § 1"  # Text gleichauf mit § 2, Beispielfrage besser
     assert len(ergebnis) == 3  # jeder Abschnitt nur einmal
 
 
@@ -110,3 +110,9 @@ def test_varianten_bekommen_eigene_cache_dateien(tmp_path):
     Suche(ABSCHNITTE, cache_ordner=tmp_path)
     Suche(ABSCHNITTE, cache_ordner=tmp_path, beispielfragen={"BGB § 1": ["Miete?"]})
     assert len(list(tmp_path.glob("vektoren_*.npz"))) == 2
+
+
+def test_plaetze_bei_gleichstand():
+    werte = np.array([0.9, 0.5, 0.5, 0.1])
+    assert suche_modul._plaetze(werte).tolist() == [1, 2, 2, 4]
+
