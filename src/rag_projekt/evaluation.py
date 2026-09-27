@@ -4,13 +4,14 @@ Start mit:  python -m rag_projekt.evaluation suche
             python -m rag_projekt.evaluation antworten [--anzahl N]
 Mit --synonyme frage|abschnitte|beide wird die Synonymliste eingeschaltet (siehe register.py).
 Mit --fragen evaluation/holdout.json wird ein anderer Fragenkatalog gemessen.
-Weitere Bausteine: --umformulieren, --beispielfragen (siehe anreicherung.py);
+Weitere Bausteine: --umformulieren, --beispielfragen (siehe anreicherung.py), --reranker;
 --wiederholungen N misst die Suche N-mal (nötig, sobald das Sprachmodell mitspielt).
 """
 
 import argparse
 import json
 import re
+import time
 from dataclasses import dataclass
 from datetime import datetime
 from pathlib import Path
@@ -19,7 +20,7 @@ import requests
 
 from rag_projekt.antwort import Antwort, beantworte, formatiere_abschnitte
 from rag_projekt.llm import Sprachmodell
-from rag_projekt.suche import MODELL, SYNONYM_MODI, Suche
+from rag_projekt.suche import KANDIDATEN, MODELL, RERANKER, SYNONYM_MODI, Suche
 
 EVALUATION_ORDNER = Path(__file__).resolve().parents[2] / "evaluation"
 FRAGEN_DATEI = EVALUATION_ORDNER / "fragen.json"
@@ -95,17 +96,20 @@ def messe_suche(suche: Suche, fragen: list[Frage]) -> dict:
     for frage in fragen:
         if frage.typ not in TYPEN:
             continue
+        start = time.perf_counter()
         quellen = [t.abschnitt.quelle for t in suche.suche(frage.frage, SUCHTIEFE)]
         einzeln.append({"id": frage.id, "typ": frage.typ, "frage": frage.frage,
                         "erwartet": frage.paragraphen, "rang": rang(frage, quellen),
-                        "gefunden": quellen[:5], "anfrage": suche.letzte_anfrage})
+                        "gefunden": quellen[:5], "anfrage": suche.letzte_anfrage,
+                        "sekunden": round(time.perf_counter() - start, 3)})
 
     gesamt = {"alle": kennzahlen([e["rang"] for e in einzeln])}
     for typ in TYPEN:
         raenge = [e["rang"] for e in einzeln if e["typ"] == typ]
         if raenge:  # z. B. enthält der Holdout keine Fachfragen
             gesamt[typ] = kennzahlen(raenge)
-    return {"kennzahlen": gesamt, "fragen": einzeln}
+    sekunden = sorted(e["sekunden"] for e in einzeln)
+    return {"kennzahlen": gesamt, "fragen": einzeln, "sekunden_median": sekunden[len(sekunden) // 2]}
 
 
 def lies_json(text: str) -> dict:
@@ -211,7 +215,8 @@ def _lade_suche(varianten: dict) -> Suche:
         umformulierer = Umformulierer(lade_sprachmodell(), UMFORMULIER_ORDNER)
     beispielfragen = lade_beispielfragen() if varianten["beispielfragen"] else None
     return Suche(zerlege(lade_mietrecht()), synonyme=varianten["synonyme"],
-                 umformulierer=umformulierer, beispielfragen=beispielfragen)
+                 umformulierer=umformulierer, beispielfragen=beispielfragen,
+                 reranker=RERANKER if varianten["reranker"] else None)
 
 
 def _art(art: str, fragen_datei: Path) -> str:
@@ -266,6 +271,7 @@ def main_suche(varianten: dict, fragen_datei: Path, wiederholungen: int):
     if wiederholungen == 1:
         ergebnis = laeufe[0]
         zeige_kennzahlen(ergebnis["kennzahlen"])
+        print(f"\nSuchzeit je Frage (Median): {ergebnis['sekunden_median']:.2f} s")
     else:
         mittel, spannweite = fasse_zusammen(laeufe)
         ergebnis = {"kennzahlen": mittel, "spannweite": spannweite, "laeufe": laeufe}
@@ -306,11 +312,12 @@ if __name__ == "__main__":
     parser.add_argument("--synonyme", choices=SYNONYM_MODI, help="Synonymliste einschalten")
     parser.add_argument("--umformulieren", action="store_true", help="Frage vom Sprachmodell umformulieren lassen")
     parser.add_argument("--beispielfragen", action="store_true", help="Beispielfragen je Abschnitt mit durchsuchen")
+    parser.add_argument("--reranker", action="store_true", help=f"Top {KANDIDATEN} mit {RERANKER} neu sortieren")
     parser.add_argument("--wiederholungen", type=int, default=1, help="nur suche: N Läufe, Mittelwert und Spannweite")
     argumente = parser.parse_args()
     fragen_datei = argumente.fragen.resolve()
     varianten = {"synonyme": argumente.synonyme, "umformulieren": argumente.umformulieren,
-                 "beispielfragen": argumente.beispielfragen}
+                 "beispielfragen": argumente.beispielfragen, "reranker": argumente.reranker}
     if argumente.art == "suche":
         main_suche(varianten, fragen_datei, argumente.wiederholungen)
     else:

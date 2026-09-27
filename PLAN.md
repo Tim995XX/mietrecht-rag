@@ -122,8 +122,20 @@ Fehleranalyse aus Etappe 3 (Ursache → Lösung):
     - D bringt auf dem Holdout +5 Fragen gegenüber „ohne“ und +2 gegenüber S (erfüllt die Entscheidungsregel). Übrig bleibt nur 118 (Parkett → § 538, nicht unter 10); 126 (§ 573c) und 113 (§ 536a) jetzt gefunden
     - **Schwäche:** Fachfragen leiden (1,00 → 0,67). Die Beispielfragen sind Alltagssprache; Frage 29 „Mietsicherheit anlegen“: § 551 im Text Platz 1, über Beispielfragen Platz 112 → RRF zieht ihn herunter. Kandidat zur Behebung: Reranker (Stufe 2), nicht weiter an RRF drehen
     - Einschränkung: Der Holdout galt schon als „verbraucht“ (S wurde daran bewertet). Die Beispielfragen entstanden aber nur aus dem Gesetz, und die RRF-Korrektur wurde am Katalog (Frage 29) entdeckt, nicht am Holdout
-    - [ ] Varianten mit U (Groq, je 3 Läufe): z. B. `python -m rag_projekt.evaluation suche --fragen evaluation/holdout.json --umformulieren --beispielfragen --wiederholungen 3`
-  - [ ] Stufe 2: Reranker auf die beste Variante aus Stufe 1
+    - [x] ~~Varianten mit U~~ **nicht gemessen** (2026-09-27, mit dem Nutzer entschieden): D erreicht auf dem Holdout schon 24/25, U+D kann höchstens +1 Frage bringen und damit die Entscheidungsregel (≥ 2 Fragen) nicht erfüllen. Außerdem bräuchte U im Betrieb bei jeder Frage eine zusätzliche Anfrage an das Sprachmodell (langsamer, abhängig von Groq), D wird einmal vorab berechnet. Ein angefangener Lauf wurde abgebrochen (`evaluation/ergebnisse/umformulierungen/lauf_1.json`, unvollständig, nicht im Git)
+  - [ ] **Stufe 2: Reranker** auf die besten Varianten aus Stufe 1 (D und S+D)
+    - [x] Gebaut: `Suche(reranker=...)`, Mess-Skript `--reranker`; `BAAI/bge-reranker-v2-m3` (Cross-Encoder, 568 Mio. Parameter, ≈ 2,3 GB) sortiert die **Top 20** der Vektorsuche neu. Vorab festgelegt: Er bekommt die Originalfrage (ohne Synonyme) und „Quelle Titel + Text“ (ohne Stichwörter). Mess-Skript gibt jetzt die Suchzeit je Frage aus (Median)
+    - Holdout gemessen (2026-09-27), Treffer@5 / MRR / Zeit je Frage:
+
+      | Variante | ohne Reranker | mit Reranker |
+      |---|---|---|
+      | D | **0,96** / 0,77 / < 1 s | 0,84 / 0,65 / **63 s** |
+      | S+D | 0,92 / **0,84** / < 1 s | 0,80 / 0,67 / 63 s |
+    - **Der Reranker verschlechtert** um 3 Fragen und braucht 63 s je Frage auf der CPU (20 Paare, Median). Neu verfehlt: 112 (§ 536b, nicht unter 10), 129 (§ 566), bei D auch 126 (§ 573c), bei S+D auch 113 (§ 536a)
+    - Vermutung (ungeprüft): Der Reranker erkennt Wortüberschneidungen, aber nicht, dass ein Gesetzestext eine Alltagsfrage juristisch beantwortet; die Beispielfragen wurden dagegen aus unserem Gesetz erzeugt
+    - [ ] **Offen (verschoben auf 2026-09-28):** Holdout „ohne + R“; Katalog (38 Fragen) mit D + R, S+D + R, ohne + R. Je ≈ 26 Min. (Holdout) bzw. ≈ 36 Min. (Katalog). Befehl z. B. `python -m rag_projekt.evaluation suche --beispielfragen --reranker`. Frage beim Katalog: Holt der Reranker die Fachfragen zurück (Frage 29, § 551)?
+    - [ ] Einzelne Fälle ansehen (112, 129): Welche Abschnitte zieht der Reranker nach vorn und warum?
+    - Falls der Reranker bei den Fachfragen hilft: kleineres Modell vergleichen (z. B. `cross-encoder/mmarco-mMiniLMv2-L12-H384-v1`), 63 s je Frage sind im Betrieb nicht zumutbar
   - **Vorab festgelegte Entscheidungsregel:** Ein Baustein kommt nur in die Endfassung, wenn er auf dem Holdout mindestens 2 Fragen mehr unter die Top 5 bringt oder bei gleichem Ergebnis schneller ist
   - Danach: Siegervariante ins Kommandozeilen-Programm, Antworten messen (2–3 Läufe)
 

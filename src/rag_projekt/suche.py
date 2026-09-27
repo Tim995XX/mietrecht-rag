@@ -15,12 +15,14 @@ from dataclasses import dataclass
 from pathlib import Path
 
 import numpy as np
-from sentence_transformers import SentenceTransformer
+from sentence_transformers import CrossEncoder, SentenceTransformer
 
 from rag_projekt.dokument import Dokument
 from rag_projekt.register import Eintrag, erweitere_frage, lade_register, stichwoerter
 
 MODELL = "intfloat/multilingual-e5-base"
+RERANKER = "BAAI/bge-reranker-v2-m3"
+KANDIDATEN = 20  # so viele Treffer der Vektorsuche sortiert der Reranker neu
 SYNONYM_MODI = ("frage", "abschnitte", "beide")  # siehe register.py
 DATEN_ORDNER = Path(__file__).resolve().parents[2] / "daten"
 
@@ -31,7 +33,7 @@ RRF_K = 60  # Standardwert aus Cormack u. a. (2009), bewusst nicht am Holdout ei
 @dataclass
 class Treffer:
     abschnitt: Dokument
-    aehnlichkeit: float  # höher = passender; zwischen -1 und 1, mit Beispielfragen RRF-Punktzahl
+    aehnlichkeit: float  # höher = passender; Kosinus, RRF-Punktzahl (Beispielfragen) oder Reranker-Wert
 
 
 def _plaetze(werte: np.ndarray) -> np.ndarray:
@@ -56,6 +58,7 @@ class Suche:
         register: list[Eintrag] | None = None,
         umformulierer: Callable[[str], str] | None = None,
         beispielfragen: dict[str, list[str]] | None = None,
+        reranker: str | None = None,
     ):
         """
         umformulierer: übersetzt die Frage vor der Suche in Gesetzessprache (siehe anreicherung.py);
@@ -63,6 +66,8 @@ class Suche:
         beispielfragen: Laienfragen je Abschnitt (Schlüssel: Quelle). Jede bekommt einen eigenen
             Vektor; die beste davon bestimmt den Platz des Abschnitts in einer zweiten Rangliste,
             die mit der Text-Rangliste verschmolzen wird (siehe _verschmelze).
+        reranker: Name eines Cross-Encoder-Modells. Es liest Frage und Abschnitt gemeinsam und
+            sortiert die besten KANDIDATEN Treffer der Vektorsuche neu (genauer, aber langsamer).
         """
         if synonyme not in (None, *SYNONYM_MODI):
             raise ValueError(f"Unbekannter Synonym-Modus: {synonyme}")
@@ -73,6 +78,7 @@ class Suche:
         self._frage_register = register if synonyme in ("frage", "beide") else None
         self.umformulierer = umformulierer
         self.letzte_anfrage = ""  # der zuletzt tatsächlich gesuchte Text, für die Auswertung
+        self.reranker = CrossEncoder(reranker, device="cpu") if reranker else None
         abschnitt_register = register if synonyme in ("abschnitte", "beide") else None
         self._cache_ordner = cache_ordner
         self._cache_name = modell_name.replace("/", "_")
@@ -121,6 +127,7 @@ class Suche:
 
     def suche(self, frage: str, anzahl: int = 5) -> list[Treffer]:
         """Gibt die `anzahl` passendsten Abschnitte zurück, der beste zuerst."""
+        original = frage
         if self.umformulierer:
             frage = f"{frage}\n{self.umformulierer(frage)}"
         if self._frage_register:
@@ -130,8 +137,21 @@ class Suche:
         aehnlichkeiten = self.vektoren @ frage_vektor
         if self.frage_vektoren is not None:
             aehnlichkeiten = self._verschmelze(aehnlichkeiten, self.frage_vektoren @ frage_vektor)
+        if self.reranker:
+            return self._sortiere_neu(original, np.argsort(-aehnlichkeiten)[:KANDIDATEN])[:anzahl]
         beste = np.argsort(-aehnlichkeiten)[:anzahl]
         return [Treffer(self.abschnitte[i], float(aehnlichkeiten[i])) for i in beste]
+
+    def _sortiere_neu(self, frage: str, kandidaten: np.ndarray) -> list[Treffer]:
+        """Der Reranker bewertet jedes Paar (Originalfrage, Abschnitt) und sortiert danach.
+
+        Er bekommt bewusst die Frage ohne Synonyme/Umformulierung und den Abschnitt ohne
+        Stichwörter: Er soll selbst verstehen, ob der Gesetzestext die Frage beantwortet.
+        """
+        texte = [f"{a.quelle} {a.titel}\n{a.text}" for a in (self.abschnitte[i] for i in kandidaten)]
+        werte = self.reranker.predict([(frage, t) for t in texte])
+        reihenfolge = np.argsort(-werte)
+        return [Treffer(self.abschnitte[kandidaten[j]], float(werte[j])) for j in reihenfolge]
 
 
 if __name__ == "__main__":

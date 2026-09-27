@@ -116,3 +116,34 @@ def test_plaetze_bei_gleichstand():
     werte = np.array([0.9, 0.5, 0.5, 0.1])
     assert suche_modul._plaetze(werte).tolist() == [1, 2, 2, 4]
 
+
+
+class _FalscherReranker:
+    """Bewertet ein Paar danach, ob das Wort "Kaution" im Abschnitt steht."""
+
+    def __init__(self, modell_name, device):
+        self.paare = []
+
+    def predict(self, paare):
+        self.paare = paare
+        return np.array([float("Kaution" in text) for _, text in paare])
+
+
+def test_reranker_sortiert_neu(tmp_path, monkeypatch):
+    monkeypatch.setattr(suche_modul, "CrossEncoder", _FalscherReranker)
+    suche = Suche(ABSCHNITTE, cache_ordner=tmp_path, reranker="falsch")
+    ergebnis = suche.suche("Kündigung", anzahl=2)
+    # Die Vektorsuche hätte § 3 vorn, der Reranker zieht § 2 nach oben
+    assert ergebnis[0].abschnitt.quelle == "BGB § 2"
+    assert len(ergebnis) == 2
+    assert len(suche.reranker.paare) == 3  # alle Kandidaten bewertet, nicht nur die ersten 2
+
+
+def test_reranker_bekommt_originalfrage(tmp_path, monkeypatch):
+    from rag_projekt.register import Eintrag
+
+    monkeypatch.setattr(suche_modul, "CrossEncoder", _FalscherReranker)
+    register = [Eintrag(alltag=["Sicherheit"], gesetz="Kaution", paragraphen=["§ 2"])]
+    suche = Suche(ABSCHNITTE, cache_ordner=tmp_path, synonyme="frage", register=register, reranker="falsch")
+    suche.suche("Sicherheit zahlen?")
+    assert {frage for frage, _ in suche.reranker.paare} == {"Sicherheit zahlen?"}
