@@ -1,0 +1,78 @@
+{
+  "lauf": "antworten_2026-09-24_1700.json",
+  "bewerter": "Nutzer (Mensch); Fragen 7 und 8 nach Rückfrage von Claude korrigiert (2026-09-27)",
+  "bewertungen": [
+    {
+      "id": 2,
+      "korrekt": null,
+      "belegt": false,
+      "notiz": "finde dazu keine antwort"
+    },
+    {
+      "id": 3,
+      "korrekt": true,
+      "belegt": null,
+      "notiz": ""
+    },
+    {
+      "id": 7,
+      "korrekt": true,
+      "belegt": false,
+      "notiz": "sicher erst nach einem jahr? ich kann doch auch schon nach einem halben jahr ausziehen oder nicht?"
+    },
+    {
+      "id": 8,
+      "korrekt": false,
+      "belegt": true,
+      "notiz": ""
+    },
+    {
+      "id": 9,
+      "korrekt": null,
+      "belegt": true,
+      "notiz": "BGB § 573  (1) Der Vermieter kann nur kündigen, wenn er ein berechtigtes Interesse an der Beendigung des Mietverhältnisses hat. Die Kündigung zum Zwecke der Mieterhöhung ist ausgeschlossen. (2) Ein berechtigtes Interesse des Vermieters an der Beendigung des Mietverhältnisses liegt insbesondere vor, wenn 1. der Mieter seine vertraglichen Pflichten schuldhaft nicht unerheblich verletzt hat, 2. der Vermieter die Räume als Wohnung für sich, seine Familienangehörigen oder Angehörige seines Haushalts benötigt oder 3. der Vermieter durch die Fortsetzung des Mietverhältnisses an einer angemessenen wirtschaftlichen Verwertung des Grundstücks gehindert und dadurch erhebliche Nachteile erleiden würde; die Möglichkeit, durch eine anderweitige Vermietung als Wohnraum eine höhere Miete zu erzielen, bleibt außer Betracht; der Vermieter kann sich auch nicht darauf berufen, dass er die Mieträume im Zusammenhang mit einer beabsichtigten oder nach Überlassung an den Mieter erfolgten Begründung von Wohnungseigentum veräußern will."
+    },
+    {
+      "id": 15,
+      "korrekt": null,
+      "belegt": null,
+      "notiz": ""
+    },
+    {
+      "id": 16,
+      "korrekt": true,
+      "belegt": null,
+      "notiz": ""
+    },
+    {
+      "id": 18,
+      "korrekt": null,
+      "belegt": null,
+      "notiz": ""
+    },
+    {
+      "id": 22,
+      "korrekt": true,
+      "belegt": false,
+      "notiz": "finde nichts im gesetztestext, müsste aber eigentlich geregelt sein."
+    },
+    {
+      "id": 24,
+      "korrekt": null,
+      "belegt": null,
+      "notiz": ""
+    },
+    {
+      "id": 29,
+      "korrekt": null,
+      "belegt": null,
+      "notiz": ""
+    },
+    {
+      "id": 36,
+      "korrekt": null,
+      "belegt": null,
+      "notiz": ""
+    }
+  ]
+}

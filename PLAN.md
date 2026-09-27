@@ -61,7 +61,11 @@ Zwei austauschbare Stellen ("Steckdosen"):
 - [x] Prüfer abgleichen (`python -m rag_projekt.abgleich erstellen|auswerten`): 12 zufällig gewählte Antworten (Startwert 42), Bewertungsseite `evaluation/abgleich.html`
   - Referenz-Bewertung durch Claude (`evaluation/abgleich_claude.json`, **kein Mensch**, nicht blind): **korrekt 100 %** Übereinstimmung, **belegt nur 75 %**. Der Prüfer sagt bei „belegt“ immer ja; übersehen: Frage 7 (§ 550 falsch verallgemeinert), 8 (8 statt 9 Monate), 22 (§ 566a zu „Kauf bricht nicht Miete“ verallgemeinert). Bei 22 übernimmt der Prüfer sogar die falsche Deutung der Antwort
   - Folgerung: „korrekt“ ist verlässlich, „belegt“ überschätzt die Belegtheit deutlich (Referenz: 9/12 belegt, Prüfer: 12/12)
-- [ ] Offen: Nutzer prüft die 3 strittigen Fälle (7, 8, 22) selbst
+- [x] Menschliche Bewertung (`evaluation/abgleich.json`, 2026-09-27): Nutzer hat 7 der 12 Antworten bewertet, blind gegenüber Prüfer und Claude; Fragen 7 und 8 nach Rückfrage korrigiert (8: 8 statt 9 Monate übersehen; 7: Notiz passte nicht zu „belegt = ja“)
+  - korrekt: **100 %** Übereinstimmung mit dem Prüfer (5 Antworten); belegt: nur **40 %** (5 Antworten, Mensch 2× ja, Prüfer 5× ja)
+  - Strittige Fälle: 7 und 22 bestätigt nicht belegt (wie Claude); 8 vom Mensch als belegt gewertet (Claude: Grenzfall). Zu 22 vermutete der Nutzer selbst, dass die Regel woanders stehen muss (§ 566, nicht gefunden)
+  - Frage 2: Mensch sagt „nicht belegt“ bei ehrlichem „nichts gefunden“, die Regel der Bewertungsseite sagt „belegt“ → Auslegungsfrage, kein Prüferfehler
+  - **Bestätigt:** „belegt“ vom Prüfer ist unzuverlässig (sagt immer ja) → Etappe 4, Schritt 4
 - [x] Mess-Skript, das alle Werte auf einen Blick ausgibt (Tabelle nach Gruppen, Ergebnisse als JSON in `evaluation/ergebnisse/`)
 
 ## Etappe 4: Verbessern und belegen
@@ -86,6 +90,7 @@ Fehleranalyse aus Etappe 3 (Ursache → Lösung):
     - (b) Abschnitte ergänzen: 0,97 / 0,86 (0,96 / 0,83); Frage 22 (Hausverkauf) weiterhin nicht unter 10
     - beide: **1,00 / 0,88** (1,00 / 0,85)
     - § 550 unter den Top 5: ohne 11/34, (a) 4, (b) 8, beide 5
+  - Erweiterung zum Erläuterungsregister (z. B. § 573c: Grundfrist knapp drei Monate, nach 5/8 Jahren sechs/neun Monate); als Erläuterung kennzeichnen, nicht als Gesetzestext
   - **Vorsicht:** Das sind die Fragen, deren Fehlschläge beim Schreiben der Liste bekannt waren → Werte sind geschönt. Beleg erst durch Holdout-Fragen
   - [x] Holdout `evaluation/holdout.json`: 30 Fragen (25 Alltag, 5 außerhalb), geschrieben von einem **frischen Subagenten** ohne Zugriff auf Synonymliste, Fragenkatalog und Plan (auf Wunsch des Nutzers statt eigener Fragen). Erst Fragen formuliert, dann Gesetz gelesen, nicht nachträglich umformuliert. Themen gewichtet nach DMB-Statistik (s. u.). Paragraphen und Kernaussagen von Claude am Gesetzestext geprüft, nichts geändert
   - [x] Holdout gemessen (`--fragen evaluation/holdout.json`), Treffer@5 / MRR (25 Fragen, 1 Frage = 0,04):
@@ -101,7 +106,7 @@ Fehleranalyse aus Etappe 3 (Ursache → Lösung):
   - [x] Gebaut: `anreicherung.py` (Umformulieren mit Zwischenspeicher je Lauf, damit U/U+D/S+U+D dieselben Umformulierungen bekommen; Beispielfragen erzeugen, fortsetzbar nach Abbruch), `register/beispielfragen.json` (129 Abschnitte × 8 = 1.032 Fragen, gpt-oss-120b), Suche: Beispielfragen als eigene Vektoren, Abschnitt zählt mit seinem besten Vektor; Cache-Dateiname mit Fingerabdruck der Texte; Mess-Skript `--umformulieren`, `--beispielfragen`, `--wiederholungen N` (Mittelwert + Spannweite)
   - Geprüft: Kein Abschnitt überschreitet 512 Tokens (max. 392 mit Stichwörtern), nichts wird abgeschnitten
   - Beobachtung Beispielfragen: teils über den Abschnitt hinaus (§ 542: „Kündigung bei zu später Miete“ gehört zu § 543); eine Frage zu § 536b ähnelt Holdout 112 (zufällig, aus dem Gesetz erzeugt)
-  - [ ] **Stufe 1 messen** (beide Fragensätze): ohne, S (schon gemessen), U, D, U+D, S+U+D; Varianten mit U je 3 Läufe. Skript lief am 2026-09-26 abends an (`evaluation/ergebnisse/suche_*` mit `beispielfragen`/`umformulieren` in den Einstellungen); falls unvollständig, fehlende Varianten neu starten, z. B. `python -m rag_projekt.evaluation suche --fragen evaluation/holdout.json --umformulieren --beispielfragen --wiederholungen 3`
+  - [ ] **Stufe 1 messen** (beide Fragensätze): ohne, S (schon gemessen), U, D, U+D, S+U+D; Varianten mit U je 3 Läufe. Stand 2026-09-27: Messung ist **nie durchgelaufen** (keine Ergebnisdatei, kein Vektor-Zwischenspeicher für Beispielfragen). Zuerst D und S+D (deterministisch, ohne Groq), dann die Varianten mit U, z. B. `python -m rag_projekt.evaluation suche --fragen evaluation/holdout.json --umformulieren --beispielfragen --wiederholungen 3`
   - [ ] Stufe 2: Reranker auf die beste Variante aus Stufe 1
   - **Vorab festgelegte Entscheidungsregel:** Ein Baustein kommt nur in die Endfassung, wenn er auf dem Holdout mindestens 2 Fragen mehr unter die Top 5 bringt oder bei gleichem Ergebnis schneller ist
   - Danach: Siegervariante ins Kommandozeilen-Programm, Antworten messen (2–3 Läufe)
@@ -111,8 +116,6 @@ Fehleranalyse aus Etappe 3 (Ursache → Lösung):
 - Streitgegenstände vor Gericht 2025: Vertragsverletzungen 28,4 % · Mieterhöhung 21,8 % · Betriebskosten 16,4 % · Mietkaution 15,7 % · Eigenbedarf 6,8 % · fristlose Kündigung 4,9 % · ordentliche Kündigung 1,3 %. Beratungen wegen Eigenbedarf laut DMB in den letzten Jahren +30–50 %
 - **Folgerung:** Das häufigste Thema liegt großteils außerhalb unserer Daten: Umlagefähige Kosten regelt die Betriebskostenverordnung (BetrKV), die Verteilung der Heizkosten die Heizkostenverordnung, im BGB stehen nur Rahmenregeln (z. B. Abrechnungsfrist § 556 Abs. 3). Schönheitsreparaturen regelt fast nur die Rechtsprechung (BGH). → Kandidat für Etappe 5: BetrKV aufnehmen
 - Quellen: [DMB-Statistik 2023](https://mieterbund.de/aktuelles/meldungen/deutscher-mieterbund-legt-beratungs-und-prozessstatistik-2023-vor/), [DMB-Prozessstatistik 2025 (12.01.2026)](https://mieterbund.de/aktuelles/meldungen/deutscher-mieterbund-legt-prozess-statistik-2025-vor/), [DMB-Statistik 2022](https://mieterbund.de/aktuelles/meldungen/deutscher-mieterbund-legt-beratungs-und-prozessstatistik-2022-vor/) (abgerufen 2026-09-26)
-  - Anschließend gegen „Sprachmodell formuliert die Frage um“ vergleichen
-  - Erweiterung zum Erläuterungsregister (z. B. § 573c: Grundfrist knapp drei Monate, nach 5/8 Jahren sechs/neun Monate); als Erläuterung kennzeichnen, nicht als Gesetzestext
 - [ ] **Schritt 3: Reranker** (z. B. `BAAI/bge-reranker-v2-m3`, lokal): Top 20 neu sortieren; Ziel u. a.: § 550 seltener unter den Top 5
 - [ ] **Schritt 4: Prüfer mit Einzelaussagen** (Claim Decomposition); Erfolg = erkennt Fälle 7, 8, 22 in `abgleich_claude.json`
 
@@ -123,7 +126,7 @@ Fehleranalyse aus Etappe 3 (Ursache → Lösung):
 - [ ] Gliederung als Zusatzinfo nutzen (z. B. "Mietverhältnisse über Wohnraum")
 - [ ] Sprachmodelle vergleichen (lokal vs. API) und das Ergebnis dokumentieren
 - [ ] Jede Änderung mit Zahlen aus Etappe 3 belegen, **mit mehreren Läufen je Variante** (Streuung!)
-- [ ] Mess-Skript erweitern: `--wiederholungen N`, Ausgabe Mittelwert und Spannweite
+- [x] Mess-Skript erweitern: `--wiederholungen N`, Ausgabe Mittelwert und Spannweite (in Schritt 2b gebaut)
 
 ## Etappe 5: Erweiterung und Veröffentlichung
 
