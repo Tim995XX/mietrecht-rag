@@ -109,6 +109,7 @@ Fehleranalyse aus Etappe 3 (Ursache → Lösung):
   - [ ] **Stufe 1 messen** (beide Fragensätze): ohne, S (schon gemessen), U, D, U+D, S+U+D; Varianten mit U je 3 Läufe
     - [x] D und S+D gemessen (2026-09-27, deterministisch, ohne Groq; Einbetten der 1.032 Beispielfragen ≈ 1,5 Min., danach im Zwischenspeicher)
     - **Fehler in der Verrechnung gefunden:** Erster Lauf mit „der bessere Wert gewinnt“ (Text oder beste Beispielfrage): D verschlechterte den Katalog (0,82 → 0,71, Fach 1,00 → 0,67). Ursache: Frage ↔ Beispielfrage liegt schon wegen der Satzform höher (Mittel 0,93) als Frage ↔ Text (0,85); **337 von 340** Top-5-Plätzen kamen über Beispielfragen. Beispiel Frage 29: § 551 im Text auf Platz 1, verdrängt durch Beispielfragen anderer Paragraphen („Wie muss der Vermieter …“)
+      Ergebnisdateien dieses fehlerhaften Laufs (nur als Beleg): `suche_holdout_2026-09-27_154833/155027`, `suche_2026-09-27_155055/155125`
     - **Lösung: Reciprocal Rank Fusion (RRF)** in `suche.py`: Plätze statt Werte verbinden, 1/(60 + Platz Text) + 1/(60 + Platz beste Beispielfrage); k = 60 Standardwert, nicht eingestellt. Gleichstand teilt sich den Platz
     - Ergebnisse mit RRF, Treffer@5 / MRR:
 
