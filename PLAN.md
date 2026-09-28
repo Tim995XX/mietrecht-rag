@@ -106,7 +106,7 @@ Fehleranalyse aus Etappe 3 (Ursache → Lösung):
   - [x] Gebaut: `anreicherung.py` (Umformulieren mit Zwischenspeicher je Lauf, damit U/U+D/S+U+D dieselben Umformulierungen bekommen; Beispielfragen erzeugen, fortsetzbar nach Abbruch), `register/beispielfragen.json` (129 Abschnitte × 8 = 1.032 Fragen, gpt-oss-120b), Suche: Beispielfragen als eigene Vektoren, Abschnitt zählt mit seinem besten Vektor; Cache-Dateiname mit Fingerabdruck der Texte; Mess-Skript `--umformulieren`, `--beispielfragen`, `--wiederholungen N` (Mittelwert + Spannweite)
   - Geprüft: Kein Abschnitt überschreitet 512 Tokens (max. 392 mit Stichwörtern), nichts wird abgeschnitten
   - Beobachtung Beispielfragen: teils über den Abschnitt hinaus (§ 542: „Kündigung bei zu später Miete“ gehört zu § 543); eine Frage zu § 536b ähnelt Holdout 112 (zufällig, aus dem Gesetz erzeugt)
-  - [ ] **Stufe 1 messen** (beide Fragensätze): ohne, S (schon gemessen), U, D, U+D, S+U+D; Varianten mit U je 3 Läufe
+  - [x] **Stufe 1 messen** (beide Fragensätze): ohne, S (schon gemessen), U, D, U+D, S+U+D; Varianten mit U je 3 Läufe
     - [x] D und S+D gemessen (2026-09-27, deterministisch, ohne Groq; Einbetten der 1.032 Beispielfragen ≈ 1,5 Min., danach im Zwischenspeicher)
     - **Fehler in der Verrechnung gefunden:** Erster Lauf mit „der bessere Wert gewinnt“ (Text oder beste Beispielfrage): D verschlechterte den Katalog (0,82 → 0,71, Fach 1,00 → 0,67). Ursache: Frage ↔ Beispielfrage liegt schon wegen der Satzform höher (Mittel 0,93) als Frage ↔ Text (0,85); **337 von 340** Top-5-Plätzen kamen über Beispielfragen. Beispiel Frage 29: § 551 im Text auf Platz 1, verdrängt durch Beispielfragen anderer Paragraphen („Wie muss der Vermieter …“)
       Ergebnisdateien dieses fehlerhaften Laufs (nur als Beleg): `suche_holdout_2026-09-27_154833/155027`, `suche_2026-09-27_155055/155125`
@@ -123,7 +123,7 @@ Fehleranalyse aus Etappe 3 (Ursache → Lösung):
     - **Schwäche:** Fachfragen leiden (1,00 → 0,67). Die Beispielfragen sind Alltagssprache; Frage 29 „Mietsicherheit anlegen“: § 551 im Text Platz 1, über Beispielfragen Platz 112 → RRF zieht ihn herunter. Kandidat zur Behebung: Reranker (Stufe 2), nicht weiter an RRF drehen
     - Einschränkung: Der Holdout galt schon als „verbraucht“ (S wurde daran bewertet). Die Beispielfragen entstanden aber nur aus dem Gesetz, und die RRF-Korrektur wurde am Katalog (Frage 29) entdeckt, nicht am Holdout
     - [x] ~~Varianten mit U~~ **nicht gemessen** (2026-09-27, mit dem Nutzer entschieden): D erreicht auf dem Holdout schon 24/25, U+D kann höchstens +1 Frage bringen und damit die Entscheidungsregel (≥ 2 Fragen) nicht erfüllen. Außerdem bräuchte U im Betrieb bei jeder Frage eine zusätzliche Anfrage an das Sprachmodell (langsamer, abhängig von Groq), D wird einmal vorab berechnet. Ein angefangener Lauf wurde abgebrochen (`evaluation/ergebnisse/umformulierungen/lauf_1.json`, unvollständig, nicht im Git)
-  - [ ] **Stufe 2: Reranker** auf die besten Varianten aus Stufe 1 (D und S+D)
+  - [x] **Stufe 2: Reranker** auf die besten Varianten aus Stufe 1 (D und S+D)
     - [x] Gebaut: `Suche(reranker=...)`, Mess-Skript `--reranker`; `BAAI/bge-reranker-v2-m3` (Cross-Encoder, 568 Mio. Parameter, ≈ 2,3 GB) sortiert die **Top 20** der Vektorsuche neu. Vorab festgelegt: Er bekommt die Originalfrage (ohne Synonyme) und „Quelle Titel + Text“ (ohne Stichwörter). Mess-Skript gibt jetzt die Suchzeit je Frage aus (Median)
     - Holdout gemessen (2026-09-27), Treffer@5 / MRR / Zeit je Frage:
 
@@ -155,7 +155,20 @@ Fehleranalyse aus Etappe 3 (Ursache → Lösung):
       - Holdout ohne + R: +2 Fragen (111 Therme, 114 Schimmel + krank jetzt Platz 1), 113 fällt von 2 auf 5. Median 116 s je Frage
       - Katalog D + R: Treffer@1 steigt von 18 auf 28 von 34 Fragen; 12 Fragen rücken auf Platz 1. Frage 30 (Fach, Zeitmietvertrag) 8 → 1, **Frage 29 (§ 551) weiter nicht unter 10**. Verschlechtert: 24 (1 → 6), 28 (1 → 3), 22 (6 → 8), 9 (6 → 9). § 550 in den Top 5: 6 → 4
       - **Widerspruch:** Auf dem Katalog hilft der Reranker deutlich (vor allem Platz 1), auf dem Holdout mit D schadet er (−3 Fragen). Beide Fragensätze sind klein; die Ursache ist noch offen
-    - [ ] **Offen:** Katalog S+D + R und ohne + R (laufen, je ≈ 45 Min.). Befehl z. B. `python -m rag_projekt.evaluation suche --beispielfragen --reranker`
+    - [x] Katalog S+D + R und ohne + R gemessen (2026-09-28, je ≈ 45 Min. reine Rechenzeit; Laptop war zwischendurch im Ruhezustand, das Programm stand dann nur still). Ergebnisse `suche_2026-09-28_131622` (S+D + R), `suche_2026-09-28_170249` (ohne + R)
+    - **Gesamtbild Reranker**, Treffer@5 / MRR / Treffer@1:
+
+      | Variante | Holdout ohne R | Holdout mit R | Katalog ohne R | Katalog mit R | Katalog Fach (6) ohne → mit R |
+      |---|---|---|---|---|---|
+      | ohne | 0,76 / 0,59 / 0,48 | 0,84 / 0,67 / 0,52 | 0,82 / 0,64 / 0,53 | **0,91 / 0,87 / 0,85** | 1,00 → 1,00 |
+      | D | **0,96** / 0,77 | 0,84 / 0,65 | 0,82 / 0,67 / 0,53 | 0,85 / 0,85 / 0,82 | 0,67 → 0,83 |
+      | S+D | 0,92 / 0,84 | 0,80 / 0,67 | 0,91 / 0,84 / 0,79 | 0,88 / 0,85 / 0,82 | 0,67 → 0,83 |
+      - Katalog ohne + R: 11 Fragen rücken auf Platz 1, darunter **1 und 2 (Kaution)**, vorher nicht unter 10, und 6 (Eigenbedarf) 8 → 1. Der Reranker kennt also selbst Kaution ↔ Mietsicherheit. Verschlechtert nur 24 (1 → 5). § 550 in den Top 5: 11 → 4
+      - Katalog S+D + R: Verbessert 6, 13, 15, 25, 30, 33 (alle auf Platz 1); **verdrängt** 9 (1 → 9), 18 (1 → 7), 24 (1 → 6), 22 (1 → 4), 28 (1 → 3). Frage 29 (§ 551) bleibt nicht unter 10
+      - **Deutung:** Mit Reranker landen alle Varianten ungefähr beim selben Wert (Holdout 0,80–0,84, Katalog 0,85–0,91), egal wie gut die Vektorsuche vorher war. Er hebt eine schwache Suche an („ohne“) und zieht eine starke herunter (D, S+D auf dem Holdout). Die Reihenfolge bestimmt dann fast nur noch der Reranker; die Vorstufe entscheidet nur, welche 20 Abschnitte er zu sehen bekommt. Seine Schwäche mit Gesetzessprache (Frage 129) begrenzt das Ergebnis nach oben
+      - Der Widerspruch „Katalog hilft, Holdout schadet“ löst sich damit großteils auf: Er hilft dort, wo die Ausgangsvariante schwach ist (Katalog ohne, Katalog D, Fachfragen mit D), und schadet, wo sie schon stark ist
+    - **Entscheidung nach der vorab festgelegten Regel:** `bge-reranker-v2-m3` kommt **nicht** in die Endfassung. Keine Variante mit Reranker erreicht auf dem Holdout den Wert von D ohne Reranker (0,96), und er braucht ≈ 60 s statt < 1 s je Frage. **Sieger von Schritt 2b: D** (Beispielfragen per RRF, ohne Synonymliste, ohne Reranker)
+    - Offene Schwäche von D: Fachfragen im Katalog 0,67 (29, 30). Ein kleinerer Reranker könnte hier helfen, müsste aber auch den Holdout halten → nur als optionaler Versuch, nicht Voraussetzung für die nächsten Schritte
     - Laufzeit geprüft (2026-09-28, 20 Paare): schwankt stark (24–88 s für dieselbe Eingabe, wird mit der Zeit langsamer → vermutlich Wärmedrosselung). 8 statt 4 Threads langsamer (nur 4 echte Kerne); Paketgröße 4 statt 32 nicht zuverlässig schneller → nichts geändert
     - Falls der Reranker bei den Fachfragen hilft: kleineres Modell vergleichen (z. B. `cross-encoder/mmarco-mMiniLMv2-L12-H384-v1`), 63 s je Frage sind im Betrieb nicht zumutbar
   - **Vorab festgelegte Entscheidungsregel:** Ein Baustein kommt nur in die Endfassung, wenn er auf dem Holdout mindestens 2 Fragen mehr unter die Top 5 bringt oder bei gleichem Ergebnis schneller ist
@@ -166,7 +179,7 @@ Fehleranalyse aus Etappe 3 (Ursache → Lösung):
 - Streitgegenstände vor Gericht 2025: Vertragsverletzungen 28,4 % · Mieterhöhung 21,8 % · Betriebskosten 16,4 % · Mietkaution 15,7 % · Eigenbedarf 6,8 % · fristlose Kündigung 4,9 % · ordentliche Kündigung 1,3 %. Beratungen wegen Eigenbedarf laut DMB in den letzten Jahren +30–50 %
 - **Folgerung:** Das häufigste Thema liegt großteils außerhalb unserer Daten: Umlagefähige Kosten regelt die Betriebskostenverordnung (BetrKV), die Verteilung der Heizkosten die Heizkostenverordnung, im BGB stehen nur Rahmenregeln (z. B. Abrechnungsfrist § 556 Abs. 3). Schönheitsreparaturen regelt fast nur die Rechtsprechung (BGH). → Kandidat für Etappe 5: BetrKV aufnehmen
 - Quellen: [DMB-Statistik 2023](https://mieterbund.de/aktuelles/meldungen/deutscher-mieterbund-legt-beratungs-und-prozessstatistik-2023-vor/), [DMB-Prozessstatistik 2025 (12.01.2026)](https://mieterbund.de/aktuelles/meldungen/deutscher-mieterbund-legt-prozess-statistik-2025-vor/), [DMB-Statistik 2022](https://mieterbund.de/aktuelles/meldungen/deutscher-mieterbund-legt-beratungs-und-prozessstatistik-2022-vor/) (abgerufen 2026-09-26)
-- [ ] **Schritt 3: Reranker** (z. B. `BAAI/bge-reranker-v2-m3`, lokal): Top 20 neu sortieren; Ziel u. a.: § 550 seltener unter den Top 5
+- [x] **Schritt 3: Reranker** (z. B. `BAAI/bge-reranker-v2-m3`, lokal): in Schritt 2b, Stufe 2 erledigt; verworfen (siehe dort). § 550 wird zwar seltener, die Treffer auf dem Holdout aber schlechter
 - [ ] **Schritt 4: Prüfer mit Einzelaussagen** (Claim Decomposition); Erfolg = erkennt Fälle 7, 8, 22 in `abgleich_claude.json`
 
 - [ ] Varianten vergleichen: Abschnittsgrößen, Embedding-Modelle, Anzahl der Treffer
