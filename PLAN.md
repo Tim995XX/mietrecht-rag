@@ -132,9 +132,31 @@ Fehleranalyse aus Etappe 3 (Ursache → Lösung):
       | D | **0,96** / 0,77 / < 1 s | 0,84 / 0,65 / **63 s** |
       | S+D | 0,92 / **0,84** / < 1 s | 0,80 / 0,67 / 63 s |
     - **Der Reranker verschlechtert** um 3 Fragen und braucht 63 s je Frage auf der CPU (20 Paare, Median). Neu verfehlt: 112 (§ 536b, nicht unter 10), 129 (§ 566), bei D auch 126 (§ 573c), bei S+D auch 113 (§ 536a)
-    - Vermutung (ungeprüft): Der Reranker erkennt Wortüberschneidungen, aber nicht, dass ein Gesetzestext eine Alltagsfrage juristisch beantwortet; die Beispielfragen wurden dagegen aus unserem Gesetz erzeugt
-    - [ ] **Offen (verschoben auf 2026-09-28):** Holdout „ohne + R“; Katalog (38 Fragen) mit D + R, S+D + R, ohne + R. Je ≈ 26 Min. (Holdout) bzw. ≈ 36 Min. (Katalog). Befehl z. B. `python -m rag_projekt.evaluation suche --beispielfragen --reranker`. Frage beim Katalog: Holt der Reranker die Fachfragen zurück (Frage 29, § 551)?
-    - [ ] Einzelne Fälle ansehen (112, 129): Welche Abschnitte zieht der Reranker nach vorn und warum?
+    - Vermutung: Der Reranker erkennt Wortüberschneidungen, aber nicht, dass ein Gesetzestext eine Alltagsfrage juristisch beantwortet; die Beispielfragen wurden dagegen aus unserem Gesetz erzeugt
+    - [x] **Einzelfälle angesehen (2026-09-28), Vermutung für Frage 129 bestätigt:**
+      - Der Reranker zieht den Hub **§ 550** nach vorn (129: Platz 1, 126: Platz 1), also das Gegenteil des Ziels „§ 550 seltener in den Top 5“. Bei 112 (Fenster undicht) landen § 573b und § 573 (Kündigung) vor § 536b
+      - Technischer Fehler ausgeschlossen: Modell lädt vollständig (XLMRoberta, 1 Ausgabe, Sigmoid); Kontrolle Englisch „panda“ ↔ passender Satz 0,70, Unsinn 0,00002
+      - Frage 129 („Haus verkauft, gilt mein Vertrag noch?“), Werte des Rerankers (0 bis 1):
+        | Text | Wert |
+        |---|---|
+        | § 566 wie in der Suche (Quelle, Titel, Gesetzestext) | 0,002 |
+        | § 550 (falscher Hub) | 0,014 |
+        | nur Titel „Kauf bricht nicht Miete“ | 0,0003 |
+        | § 566 Abs. 1, Gesetzeswortlaut | 0,0015 |
+        | derselbe Inhalt in Alltagsdeutsch (von Claude formuliert) | **0,29** |
+      - Gleicher Inhalt, ≈ 190-mal höherer Wert in Alltagssprache → Der Reranker scheitert an der **Gesetzessprache**, nicht am Inhalt. Nur ein Beispiel, aber ein deutliches
+    - Weitere Läufe (2026-09-28), Treffer@5 / MRR / Treffer@1:
+
+      | Variante | ohne Reranker | mit Reranker |
+      |---|---|---|
+      | Holdout ohne | 0,76 / 0,59 / 0,48 | 0,84 / 0,67 / 0,52 |
+      | Katalog D | 0,82 / 0,67 / 0,53 | 0,85 / **0,85** / **0,82** |
+      | Katalog D, nur Fach (6) | 0,67 | 0,83 |
+      - Holdout ohne + R: +2 Fragen (111 Therme, 114 Schimmel + krank jetzt Platz 1), 113 fällt von 2 auf 5. Median 116 s je Frage
+      - Katalog D + R: Treffer@1 steigt von 18 auf 28 von 34 Fragen; 12 Fragen rücken auf Platz 1. Frage 30 (Fach, Zeitmietvertrag) 8 → 1, **Frage 29 (§ 551) weiter nicht unter 10**. Verschlechtert: 24 (1 → 6), 28 (1 → 3), 22 (6 → 8), 9 (6 → 9). § 550 in den Top 5: 6 → 4
+      - **Widerspruch:** Auf dem Katalog hilft der Reranker deutlich (vor allem Platz 1), auf dem Holdout mit D schadet er (−3 Fragen). Beide Fragensätze sind klein; die Ursache ist noch offen
+    - [ ] **Offen:** Katalog S+D + R und ohne + R (laufen, je ≈ 45 Min.). Befehl z. B. `python -m rag_projekt.evaluation suche --beispielfragen --reranker`
+    - Laufzeit geprüft (2026-09-28, 20 Paare): schwankt stark (24–88 s für dieselbe Eingabe, wird mit der Zeit langsamer → vermutlich Wärmedrosselung). 8 statt 4 Threads langsamer (nur 4 echte Kerne); Paketgröße 4 statt 32 nicht zuverlässig schneller → nichts geändert
     - Falls der Reranker bei den Fachfragen hilft: kleineres Modell vergleichen (z. B. `cross-encoder/mmarco-mMiniLMv2-L12-H384-v1`), 63 s je Frage sind im Betrieb nicht zumutbar
   - **Vorab festgelegte Entscheidungsregel:** Ein Baustein kommt nur in die Endfassung, wenn er auf dem Holdout mindestens 2 Fragen mehr unter die Top 5 bringt oder bei gleichem Ergebnis schneller ist
   - Danach: Siegervariante ins Kommandozeilen-Programm, Antworten messen (2–3 Läufe)
