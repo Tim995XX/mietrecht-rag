@@ -5,6 +5,7 @@ Start mit:  python -m rag_projekt
 
 import requests
 
+from rag_projekt.anreicherung import lade_beispielfragen
 from rag_projekt.antwort import beantworte
 from rag_projekt.llm import lade_sprachmodell
 from rag_projekt.loader.gesetz import lade_mietrecht
@@ -19,7 +20,8 @@ def main():
     # und nicht erst nach dem langsamen Laden des Embedding-Modells.
     sprachmodell = lade_sprachmodell()
     print("Lade Gesetz und Suchmodell ...")
-    suche = Suche(zerlege(lade_mietrecht()))
+    # Beispielfragen je Abschnitt: Sieger der Messungen in Etappe 4, Schritt 2b (siehe PLAN.md)
+    suche = Suche(zerlege(lade_mietrecht()), beispielfragen=lade_beispielfragen())
 
     print(f"Bereit ({sprachmodell.modell}). Frage eingeben, leere Zeile beendet.\n")
     while frage := input("Frage: ").strip():
@@ -30,8 +32,9 @@ def main():
             continue
         print(f"\n{antwort.text}\n")
         print("Gefundene Abschnitte:")
-        for treffer in antwort.treffer:
-            print(f"  {treffer.aehnlichkeit:.3f}  {treffer.abschnitt.quelle}: {treffer.abschnitt.titel}")
+        # Platz statt Wert: Die RRF-Punktzahl (≈ 0,03) sagt für sich allein nichts aus
+        for platz, treffer in enumerate(antwort.treffer, start=1):
+            print(f"  {platz}. {treffer.abschnitt.quelle}: {treffer.abschnitt.titel}")
         print(f"\n{HINWEIS}\n")
 
 
