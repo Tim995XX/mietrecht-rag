@@ -172,7 +172,14 @@ Fehleranalyse aus Etappe 3 (Ursache → Lösung):
     - Laufzeit geprüft (2026-09-28, 20 Paare): schwankt stark (24–88 s für dieselbe Eingabe, wird mit der Zeit langsamer → vermutlich Wärmedrosselung). 8 statt 4 Threads langsamer (nur 4 echte Kerne); Paketgröße 4 statt 32 nicht zuverlässig schneller → nichts geändert
     - Falls der Reranker bei den Fachfragen hilft: kleineres Modell vergleichen (z. B. `cross-encoder/mmarco-mMiniLMv2-L12-H384-v1`), 63 s je Frage sind im Betrieb nicht zumutbar
   - **Vorab festgelegte Entscheidungsregel:** Ein Baustein kommt nur in die Endfassung, wenn er auf dem Holdout mindestens 2 Fragen mehr unter die Top 5 bringt oder bei gleichem Ergebnis schneller ist
-  - Danach: Siegervariante ins Kommandozeilen-Programm, Antworten messen (2–3 Läufe)
+  - [x] Siegervariante D ins Kommandozeilen-Programm (2026-09-28); angezeigt wird der Platz statt der RRF-Punktzahl
+  - [ ] **Antworten messen** (Katalog, gleicher Prompt wie Lauf 2026-09-24 20:43 mit Regel „Voraussetzungen prüfen“)
+    - D, 3 Läufe (`antworten_2026-09-28_173137/173856/174625`): **korrekt 0,87 in allen drei Läufen**, richtige Quelle 0,65–0,76, belegt 0,97–1,00, Suche richtig 0,82. Falsch jedes Mal dieselben 5 Fragen (9, 13, 18, 29, 30), alle mit Suche daneben. Liegt der richtige Abschnitt vor, ist die Antwort in allen drei Läufen zu 100 % korrekt
+    - Streuung sitzt jetzt im **Zitieren**: richtiger Abschnitt vorhanden, aber nicht zitiert, z. B. 14 und 27 in allen drei Läufen, Lauf 3 zusätzlich 6, 11, 12, 15, 33
+    - Vergleich ohne D, bisher **nur 1 Lauf** (2026-09-24 20:43): korrekt 0,78, falsch 1, 2, 6, 7, 8, 9, 18, 22. D behebt 1, 2 (Kaution), 6, 7, 8, 22 und verliert 13, 29, 30 (29, 30 = Fachfragen, bei denen D die Suche verschlechtert)
+    - Die 2 geplanten Läufe ohne D sind am **Groq-Tageslimit** gescheitert (Lauf 1 ab Frage 21, Lauf 2 komplett; Dateien gelöscht). Das Anfragelimit war es nicht (noch 863 von 1.000 übrig), vermutlich das Tageslimit für Tokens: nach ≈ 3,5 Läufen an einem Tag erschöpft. Das Programm gibt jetzt die Fehlermeldung des Anbieters aus, wenn es aufgibt
+    - [ ] Offen: 2 Läufe ohne D (Katalog) nachholen, damit beide Seiten mehrere Läufe haben. Höchstens ≈ 3 Läufe pro Tag einplanen
+    - [ ] Sinnvoller Zusatz: Antworten auf dem **Holdout** messen (D gegen ohne), denn nur dort unterscheidet sich die Suche deutlich (0,96 gegen 0,76); auf dem Katalog liegen beide bei 0,82
 
 **Statistik: Welche Fragen kommen im Mietrecht am häufigsten vor?** (Deutscher Mieterbund)
 - Beratungsthemen der Mietervereine 2023 (≈ 1 Mio. Beratungen): Betriebskosten inkl. Heizkosten 37,0 % · Wohnungsmängel 18,2 % · allg. Vertragsangelegenheiten 12,4 % · Mieterhöhung (Vergleichsmiete) 9,2 % · Mietkaution 5,0 % · Kündigung durch Vermieter 4,9 % · Kündigung durch Mieter 2,9 % · Schönheitsreparaturen 2,5 % · Modernisierung 1,9 % · Umwandlung/Eigentümerwechsel 0,7 %. Reihenfolge seit Jahren stabil (2022: Betriebskosten 41,7 %, Mängel 17,0 %)

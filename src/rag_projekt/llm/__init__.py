@@ -74,6 +74,8 @@ class Sprachmodell:
                 break
             wartezeit = float(antwort.headers.get("retry-after", STANDARD_WARTEZEIT))
             if wartezeit > MAX_WARTEZEIT:
+                print(f"Anfragelimit erreicht, Wartezeit {wartezeit:.0f} s, gebe auf: {antwort.text[:300]}",
+                      file=sys.stderr)
                 break
             print(f"Anfragelimit erreicht, warte {wartezeit:.0f} s ...", file=sys.stderr)
             time.sleep(wartezeit)
