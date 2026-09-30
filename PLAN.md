@@ -183,7 +183,13 @@ Fehleranalyse aus Etappe 3 (Ursache → Lösung):
       - D behebt stabil 1, 2 (Kaution), 6 (Eigenbedarf), 7 (Kündigungsfrist), 22 (Kauf bricht nicht Miete), verliert stabil 13, 29, 30 (29, 30 = Fachfragen). Beide Seiten scheitern an 9 und 18 (Suche daneben)
       - Die Streuung der Antworten ist klein (±1 Frage); sie liegt fast nur beim Zitieren der Quelle, nicht bei der Richtigkeit
       - Die Suche allein ist auf dem Katalog gleich (0,82), die Antworten sind mit D trotzdem besser: D findet bei Alltagsfragen den richtigen Abschnitt, „ohne“ bei Fachfragen, und Alltagsfragen sind im Katalog in der Mehrzahl (28 gegen 6)
-    - [ ] Sinnvoller Zusatz: Antworten auf dem **Holdout** messen (D gegen ohne), denn nur dort unterscheidet sich die Suche deutlich (0,96 gegen 0,76); auf dem Katalog liegen beide bei 0,82
+    - [ ] Sinnvoller Zusatz: Antworten auf dem **Holdout** messen (D gegen ohne), denn nur dort unterscheidet sich die Suche deutlich (0,96 gegen 0,76); auf dem Katalog liegen beide bei 0,82. Je 3 Läufe, höchstens ≈ 3 Läufe pro Tag
+      - [x] D, Lauf 1 (2026-09-30, `antworten_holdout_2026-09-30_125840`): **korrekt 0,77**, richtige Quelle 0,84, belegt 0,90, Suche richtig 0,96. Alltag 0,84, **außerhalb nur 0,40** (Katalog: 1,00)
+      - [ ] D, Lauf 2 und 3 · [ ] ohne, Lauf 1–3
+      - Beobachtungen aus Lauf 1 (Einzelfälle angesehen):
+        - **Fragen außerhalb der Daten** (103 Grundsteuer, 104 Heizkosten nach Verbrauch/Fläche, 130 Nachbar parkt): Das Modell antwortet, statt „nichts gefunden“ zu sagen. 103 und 104 streifen § 556a (Umlage von Betriebskosten), die eigentliche Regel steht aber in der BetrKV bzw. Heizkostenverordnung. Die Holdout-Fragen außerhalb liegen also näher am Thema als die im Katalog → schwerer. Weiterer Grund, die BetrKV aufzunehmen (Etappe 5)
+        - 130: Das Modell überträgt § 541 (Anspruch des Vermieters gegen den Mieter) auf einen Nachbarn → genau der Fall, den die Prompt-Regel „Voraussetzungen prüfen“ verhindern soll. Der Prüfer behauptet zusätzlich, § 541 fehle in den Abschnitten; das stimmt nicht (war Platz 4) → **Fehler des Prüfers** bei „belegt“
+        - **126 (§ 573c): „etwa zwei Monate“** statt knapp drei, obwohl der Gesetzestext richtig zitiert wird. Derselbe Rechenfehler wie Katalog-Frage 7 (ohne D) → systematischer Fehler beim Umrechnen der Frist, Kandidat für eine Prompt-Regel oder für den Prüfer mit Einzelaussagen (Schritt 4)
 
 **Statistik: Welche Fragen kommen im Mietrecht am häufigsten vor?** (Deutscher Mieterbund)
 - Beratungsthemen der Mietervereine 2023 (≈ 1 Mio. Beratungen): Betriebskosten inkl. Heizkosten 37,0 % · Wohnungsmängel 18,2 % · allg. Vertragsangelegenheiten 12,4 % · Mieterhöhung (Vergleichsmiete) 9,2 % · Mietkaution 5,0 % · Kündigung durch Vermieter 4,9 % · Kündigung durch Mieter 2,9 % · Schönheitsreparaturen 2,5 % · Modernisierung 1,9 % · Umwandlung/Eigentümerwechsel 0,7 %. Reihenfolge seit Jahren stabil (2022: Betriebskosten 41,7 %, Mängel 17,0 %)
