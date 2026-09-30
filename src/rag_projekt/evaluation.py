@@ -18,7 +18,13 @@ from pathlib import Path
 
 import requests
 
-from rag_projekt.antwort import Antwort, beantworte, formatiere_abschnitte
+from rag_projekt.antwort import (
+    Antwort,
+    beantworte,
+    formatiere_abschnitte,
+    paragraphen_in,
+    zitierte_paragraphen,
+)
 from rag_projekt.llm import Sprachmodell
 from rag_projekt.suche import KANDIDATEN, MODELL, RERANKER, SYNONYM_MODI, Suche
 
@@ -27,11 +33,6 @@ FRAGEN_DATEI = EVALUATION_ORDNER / "fragen.json"
 ERGEBNIS_ORDNER = EVALUATION_ORDNER / "ergebnisse"
 UMFORMULIER_ORDNER = ERGEBNIS_ORDNER / "umformulierungen"  # je Lauf dieselben für alle Varianten
 
-# "§ 558", "§558", "§ 558 Abs. 1" (auch mit schmalen Leerzeichen wie U+202F) → "§ 558"
-PARAGRAPH = re.compile(r"§\s*(\d+[a-z]?)")
-# Als Zitat zählt nur, was in eckigen Klammern steht, wie im Prompt verlangt. Verweise im
-# Fließtext ("Entschädigung nach § 546a", "§ 721 ZPO") sind keine Quellenangaben.
-ZITAT = re.compile(r"\[([^\]]*)\]")
 TYPEN = ("alltag", "fachlich")  # Fragen vom Typ "ausserhalb" haben keinen richtigen Paragraphen
 SUCHTIEFE = 10
 
@@ -62,16 +63,6 @@ class Frage:
 
 def lade_fragen(datei: Path = FRAGEN_DATEI) -> list[Frage]:
     return [Frage(**eintrag) for eintrag in json.loads(datei.read_text(encoding="utf-8"))]
-
-
-def paragraphen_in(text: str) -> list[str]:
-    """Alle Paragraphen, die in einem Text genannt werden, einheitlich geschrieben."""
-    return [f"§ {nummer}" for nummer in PARAGRAPH.findall(text)]
-
-
-def zitierte_paragraphen(antwort: str) -> set[str]:
-    """Die Paragraphen, die eine Antwort in eckigen Klammern als Quelle angibt."""
-    return {p for zitat in ZITAT.findall(antwort) for p in paragraphen_in(zitat)}
 
 
 def rang(frage: Frage, quellen: list[str]) -> int | None:

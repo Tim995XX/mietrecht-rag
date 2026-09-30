@@ -35,6 +35,8 @@ def _element_zu_text(element: ET.Element) -> str:
     """Wandelt ein XML-Element samt Unterelementen in lesbaren Text um.
 
     Aufzählungen (<DT> = Nummer, <DD> = Inhalt) kommen dabei auf eigene Zeilen.
+    Nach einem Satzteil (<LA>) kommt ein Leerzeichen, weil zwei davon im XML direkt
+    aneinanderstoßen können (BetrKV § 2: "des Grundstücks,</LA><LA>hierzu gehört").
     """
     teile = [element.text or ""]
     for kind in element:
@@ -44,6 +46,8 @@ def _element_zu_text(element: ET.Element) -> str:
             teile.append(_element_zu_text(kind))
         if kind.tag == "DL":
             teile.append("\n")
+        elif kind.tag == "LA":
+            teile.append(" ")
         teile.append(kind.tail or "")
     return "".join(teile)
 
@@ -95,6 +99,24 @@ def parse_gesetz(xml_daten: bytes, von: str, bis: str) -> list[Dokument]:
 def lade_mietrecht() -> list[Dokument]:
     """Das Mietrecht des BGB: §§ 535 bis 580a."""
     return parse_gesetz(lade_gesetz_xml("bgb"), von="§ 535", bis="§ 580a")
+
+
+def lade_betriebskosten() -> list[Dokument]:
+    """Die Betriebskostenverordnung: welche Nebenkosten auf Mieter umgelegt werden dürfen.
+
+    Nebenkosten sind das häufigste Thema der Mieterberatung (siehe PLAN.md, Etappe 4),
+    das BGB regelt aber nur Abrechnung und Fristen, nicht die einzelnen Kostenarten.
+    """
+    return parse_gesetz(lade_gesetz_xml("betrkv"), von="§ 1", bis="§ 2")
+
+
+def lade_alle_quellen() -> list[Dokument]:
+    """Alles, was die Anwendung durchsucht: Mietrecht des BGB und Betriebskostenverordnung.
+
+    Die Evaluation misst bewusst weiter nur mit lade_mietrecht(), damit ihre Zahlen mit den
+    bisherigen Läufen vergleichbar bleiben.
+    """
+    return lade_mietrecht() + lade_betriebskosten()
 
 
 if __name__ == "__main__":

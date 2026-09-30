@@ -1,7 +1,9 @@
 """Der eigentliche RAG-Schritt: passende Abschnitte suchen und daraus eine Antwort erzeugen."""
 
+import re
 from dataclasses import dataclass
 
+from rag_projekt.dokument import Dokument
 from rag_projekt.llm import Sprachmodell
 from rag_projekt.suche import Suche, Treffer
 
@@ -23,6 +25,20 @@ Regeln:
 - Antworte auf Deutsch, in wenigen Sätzen und so, dass Laien es verstehen."""
 
 
+# "§ 558", "§558", "§ 558 Abs. 1" (auch mit schmalen Leerzeichen wie U+202F) → "§ 558"
+PARAGRAPH = re.compile(r"§\s*(\d+[a-z]?)")
+# Als Zitat zählt nur, was in eckigen Klammern steht, wie im Prompt verlangt. Verweise im
+# Fließtext ("Entschädigung nach § 546a", "§ 721 ZPO") sind keine Quellenangaben.
+ZITAT = re.compile(r"\[([^\]]*)\]")
+# Absatz oder Nummer in einem Zitat: "Abs. 3", "Abs.\u202f3", "(1)", "Nr. 14"
+ZITAT_ABSATZ = re.compile(r"(?:Abs\.\s*|\()(\d+[a-z]?)")
+ZITAT_NUMMER = re.compile(r"Nr\.\s*(\d+)")
+# Absätze und Nummern am Zeilenanfang eines Abschnitts: "(3a) ...", "14. die Kosten ..."
+TEXT_ABSATZ = re.compile(r"^\((\d+[a-z]?)\) ", re.MULTILINE)
+TEXT_NUMMER = re.compile(r"^(\d+)\. ", re.MULTILINE)
+
+HINWEIS = "Hinweis: Automatisch erzeugte Antwort, keine Rechtsberatung."
+
 # Unsichtbare Zeichen, die manche Sprachmodelle einstreuen, z. B. in "[\u200bBGB § 536]".
 UNSICHTBARE_ZEICHEN = dict.fromkeys(map(ord, "\u200b\u200c\u200d\u2060\ufeff"))
 
@@ -31,6 +47,36 @@ UNSICHTBARE_ZEICHEN = dict.fromkeys(map(ord, "\u200b\u200c\u200d\u2060\ufeff"))
 class Antwort:
     text: str
     treffer: list[Treffer]  # die Abschnitte, die das Sprachmodell zu sehen bekam
+
+
+def paragraphen_in(text: str) -> list[str]:
+    """Alle Paragraphen, die in einem Text genannt werden, einheitlich geschrieben."""
+    return [f"§ {nummer}" for nummer in PARAGRAPH.findall(text)]
+
+
+def zitierte_paragraphen(antwort: str) -> set[str]:
+    """Die Paragraphen, die eine Antwort in eckigen Klammern als Quelle angibt."""
+    return {p for zitat in ZITAT.findall(antwort) for p in paragraphen_in(zitat)}
+
+
+def ist_zitiert(abschnitt: Dokument, antwort: str) -> bool:
+    """Gibt die Antwort diesen Abschnitt als Quelle an?
+
+    Sprachmodelle zitieren uneinheitlich ("[BGB § 556 Abs. 3]", "[§\u202f556 Abs.\u202f3 BGB]",
+    "[§ 536c (1)]"), deshalb kein exakter Textvergleich: Der Paragraph muss stimmen, und nennt
+    das Zitat Absätze oder Nummern, muss mindestens einer davon im Abschnitt stehen.
+    """
+    paragraphen = set(paragraphen_in(abschnitt.quelle))
+    for zitat in ZITAT.findall(antwort):
+        if not paragraphen & set(paragraphen_in(zitat)):
+            continue
+        for im_zitat, im_text in ((ZITAT_ABSATZ, TEXT_ABSATZ), (ZITAT_NUMMER, TEXT_NUMMER)):
+            genannt, vorhanden = set(im_zitat.findall(zitat)), set(im_text.findall(abschnitt.text))
+            if genannt and vorhanden and not genannt & vorhanden:
+                break
+        else:
+            return True
+    return False
 
 
 def formatiere_abschnitte(treffer: list[Treffer]) -> str:

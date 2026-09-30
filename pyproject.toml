@@ -20,6 +20,10 @@ dependencies = [
 dev = [
     "pytest>=8",
 ]
+# Weboberfläche, Start mit: streamlit run src/rag_projekt/web.py
+web = [
+    "streamlit>=1.50",
+]
 
 [tool.setuptools.packages.find]
 where = ["src"]

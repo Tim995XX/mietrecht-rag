@@ -213,8 +213,22 @@ Fehleranalyse aus Etappe 3 (Ursache → Lösung):
 - [ ] Falls weitere Gesetzesbereiche dazukommen: Paragraphen mit Text „(weggefallen)“ herausfiltern (im BGB 17 Stück, keiner in §§ 535–580a)
 - [ ] Website-Loader (`loader/website.py`): Link → Haupttext extrahieren (z. B. mit `trafilatura`)
 - [ ] Optional: PDF-Loader
-- [ ] Betriebskostenverordnung (BetrKV) aufnehmen: häufigstes Beratungsthema (37 %), steht aber nicht im BGB (siehe Statistik in Etappe 4)
-- [ ] Weboberfläche (Streamlit oder Gradio)
+- [x] Betriebskostenverordnung (BetrKV) aufnehmen: häufigstes Beratungsthema (37 %), steht aber nicht im BGB (siehe Statistik in Etappe 4) (2026-09-30)
+  - `lade_betriebskosten()` (BetrKV § 1–2, mehr gibt es auf gesetze-im-internet.de nicht), `lade_alle_quellen()` = BGB + BetrKV für Kommandozeile und Weboberfläche
+  - **Die Evaluation misst bewusst weiter nur das BGB** (`lade_mietrecht()`), damit die laufende Holdout-Serie und alle bisherigen Zahlen vergleichbar bleiben
+  - Loader-Fix: Zwei `<LA>`-Satzteile stoßen im XML aneinander („Grundstücks,hierzu“) → Leerzeichen dazwischen
+  - Zerleger teilt jetzt auch an Nummern „1.“, „2.“, wenn ein Paragraph keine Absätze hat: § 2 (1.079 Wörter, wäre ab ≈ 512 Tokens abgeschnitten worden) → 7 Abschnitte „BetrKV § 2 Nr. 1–3“ … „Nr. 17“, höchstens 368 Tokens. Insgesamt 137 statt 129 Abschnitte
+  - **Geprüft: BGB-Abschnitte Zeichen für Zeichen unverändert** (Texte und Quellen, 129 Stück)
+  - Beispielfragen für die 8 neuen Abschnitte erzeugt (gpt-oss-120b, Prompt um „oder Betriebskostenverordnung“ ergänzt). **Von Hand bereinigt:** Bei Nr. 17 („sonstige Betriebskosten“) nannten 5 von 8 Fragen Kosten, die ausdrücklich in anderen Nummern stehen (Treppenhaus, Garten, Flurlicht, Versicherung, Heizungsprüfung), 2 lasen den Stichtag 1.12.2021 falsch (gilt nur für Nr. 15). Nur die Sondermüll-Frage behalten, sonst würden diese Fragen auf Nr. 17 statt auf die richtige Nummer lenken
+  - Stichprobe Suche (ohne Groq): „Muss ich den Hausmeister bezahlen?“ → BetrKV § 2 Nr. 11–14 auf Platz 1 (vorher nichts Passendes); Kaution unverändert
+  - **Bekannte Schwäche:** Holdout-Frage 103 (Grundsteuer, lange Formulierung): „BetrKV § 2 Nr. 1–3“ über die Beispielfrage Platz 1 (0,971), über den Text nur Platz 28 (Text handelt größtenteils von Wasser) → RRF gesamt Platz 8. Kurz gefragt („Muss ich Grundsteuer zahlen?“) Platz 1. Nicht nachgestellt, weil 103 zum Holdout gehört
+  - [ ] Eigene Testfragen zu Nebenkosten (von einem frischen Subagenten, ohne Blick auf die Beispielfragen) und Messung BGB gegen BGB + BetrKV; dabei Holdout-Fragen 103/104 neu bewerten, denn 103 ist mit BetrKV nicht mehr „außerhalb der Daten“
+- [x] Weboberfläche mit **Streamlit** (2026-09-30): `src/rag_projekt/web.py`, Start mit `streamlit run src/rag_projekt/web.py` → http://localhost:8501
+  - Chat-Ansicht, jede Frage einzeln beantwortet (wie Kommandozeile), gleiche Suche (D, BGB + BetrKV); unter jeder Antwort aufklappbar die gefundenen Abschnitte mit Volltext, zitierte markiert; Seitenleiste: was durchsucht wird, was fehlt, 4 Beispielfragen
+  - Modelle werden mit `st.cache_resource` nur einmal geladen (Streamlit führt das Skript bei jeder Eingabe neu aus)
+  - `.streamlit/config.toml`: nur `localhost`, keine Nutzungsstatistik an Streamlit
+  - Zitat-Funktionen von `evaluation.py` nach `antwort.py` verschoben; neu `ist_zitiert()`: Paragraph muss stimmen, und nennt das Zitat Absatz/Nummer, muss er im Abschnitt stehen (Modelle zitieren uneinheitlich: nur 13 von 56 Zitaten exakt wie die Quelle). Evaluation unverändert
+  - Getestet mit `streamlit.testing` (AppTest, ohne Browser): Start ohne Fehler, Klick auf Beispielfrage → Antwort mit [BetrKV § 2 Nr. 14]
 - [ ] README: Problem, Architektur, Messergebnisse, nächste Schritte
 - [ ] Code-Qualität: Tests, Type Hints, Formatierung
 - [ ] Nur mit Zustimmung: GitHub-Repository (öffentlich/privat klären), Online-Demo (z. B. Hugging Face Spaces)

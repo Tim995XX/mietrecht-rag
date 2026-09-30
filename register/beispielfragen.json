@@ -1288,5 +1288,78 @@
     "Muss mein Vermieter die gleiche Frist einhalten, wenn er die Wohnung wegen Eigenbedarfs plötzlich nicht mehr vermieten kann?",
     "Gilt die reguläre Kündigungsfrist auch, wenn ich wegen einer Scheidung die Wohnung schnell verlassen muss?",
     "Wie verhält es sich mit der Kündigungsfrist, wenn ich wegen einer drohenden Gefahr im Haus (z. B. Schimmel) sofort ausziehen will?"
+  ],
+  "BetrKV § 1": [
+    "Muss ich als Mieter für die Arbeit vom Hausmeister zahlen, wenn der Vermieter ihn selbst beschäftigt?",
+    "Kann der Vermieter mir die Kosten für die jährliche Prüfung des Jahresabschlusses in die Nebenkosten packen?",
+    "Darf der Vermieter die Kosten für die Reparatur eines kaputten Fensters auf mich umlegen?",
+    "Wenn der Vermieter die Gartenpflege selbst macht, darf er dafür das gleiche Geld verlangen wie ein externer Gärtner?",
+    "Muss ich für die Kosten der Aufsicht über das Gebäude, also die Verwaltung, extra zahlen?",
+    "Wie sieht es aus, wenn der Vermieter die Heizungswartung selbst durchführt – kann er dafür die üblichen Preise ansetzen?",
+    "Darf der Vermieter die Mehrwertsteuer, die ein externer Dienstleister zahlen müsste, in den Nebenkosten aufführen?",
+    "Kann ich für die Instandsetzung des Dachs, die wegen Sturm nötig war, zur Kasse gebeten werden?"
+  ],
+  "BetrKV § 2 Nr. 1–3": [
+    "Muss ich als Mieter die Grundsteuer mit meiner Nebenkostenabrechnung zahlen?",
+    "Wer zahlt die Grundgebühr für den Wasserzähler, ich oder der Vermieter?",
+    "Wenn mein Wasserzähler kaputt geht, wer übernimmt die Reparaturkosten?",
+    "Muss ich für das Wasser, das ich nicht verbrauche, trotzdem etwas zahlen?",
+    "Wer bezahlt die Kosten für die Wartung der Wasserregler im Haus?",
+    "Falls das Haus eine eigene Wasseraufbereitungsanlage hat, wer trägt die Kosten für die Chemikalien?",
+    "Wer kommt für die Gebühren der Abwasserentsorgung auf?",
+    "Wenn die Entwässerungspumpe im Keller ausfällt, wer muss die Reparatur bezahlen?"
+  ],
+  "BetrKV § 2 Nr. 4": [
+    "Muss ich für den Strom zahlen, den die zentrale Heizung verbraucht?",
+    "Wer bezahlt die Kosten für die Brennstofflieferung zur Heizungsanlage?",
+    "Wie wird die Reinigung der Heizungsanlage in der Abrechnung berücksichtigt?",
+    "Muss ich für die regelmäßige Überprüfung und Einstellung der Heizung mitzahlen?",
+    "Falls wir eine eigene Wärmelieferung haben, wird das extra berechnet?",
+    "Wer trägt die Kosten für die Messgeräte, die unseren Wärmeverbrauch erfassen?",
+    "Muss ich für die Wartung und Reinigung meiner Einzelheizung in der Wohnung zahlen?",
+    "Wie wird die Reinigung des Heizungsraums in den Nebenkosten abgerechnet?"
+  ],
+  "BetrKV § 2 Nr. 5–6": [
+    "Wie hoch ist eigentlich mein Anteil an den Kosten für die zentrale Warmwasserbereitung im Haus?",
+    "Muss ich extra für die Reinigung und Wartung des Boilers in meiner Wohnung zahlen?",
+    "Wer trägt die Kosten, wenn das Warmwasser von einem externen Anbieter geliefert wird?",
+    "Sind die Kosten für die Wasseraufbereitung im Warmwasseranschluss bereits in meiner Nebenkostenabrechnung enthalten?",
+    "Wie wird abgerechnet, wenn die Heizung und das Warmwasser über dieselbe Anlage laufen?",
+    "Muss ich für die regelmäßige Prüfung der Warmwassergeräte durch einen Fachmann mitzahlen?",
+    "Wer zahlt für die Instandhaltung der gemeinschaftlichen Warmwasser‑ und Heizungsanlage, wenn wir ein Etagenheizsystem haben?",
+    "Falls das Warmwasser aus einer zentralen Anlage kommt, werden die reinen Wasserkosten dafür gesondert ausgewiesen?"
+  ],
+  "BetrKV § 2 Nr. 7–10": [
+    "Muss ich für den Aufzug mitzahlen, wenn er nur selten benutzt wird?",
+    "Wer zahlt die Kosten für die Müllabfuhr, wenn wir im Haus einen eigenen Müllschlucker haben?",
+    "Wie wird die Reinigung des Treppenhauses abgerechnet – kommt das auf meine Nebenkosten?",
+    "Wer übernimmt die Kosten, wenn ein Kammerjäger wegen Kakerlaken kommt?",
+    "Muss ich für die Pflege des Gemeinschaftsgartens extra zahlen, wenn ich nur im Erdgeschoss wohne?",
+    "Wer bezahlt die Gebühren für die Straßenreinigung vor meinem Haus?",
+    "Wie wird die Wartung des Aufzugs, also die Prüfungen und die Pflege, auf die Mieter umgelegt?",
+    "Falls wir einen neuen Spielplatz im Innenhof bekommen, wer trägt die Kosten für den Sand und die Pflanzen?"
+  ],
+  "BetrKV § 2 Nr. 11–14": [
+    "Muss ich für das Licht im Treppenhaus und im Keller mit meiner Nebenkostenabrechnung zahlen?",
+    "Wer übernimmt die Kosten für die Schornsteinreinigung, wenn ich keinen eigenen Kamin habe?",
+    "Sind die Kosten für die Gebäudeversicherung, zum Beispiel gegen Feuer oder Sturm, in meiner Nebenkostenabrechnung enthalten?",
+    "Muss ich für die Glasversicherung des Hauses mitzahlen, obwohl ich nur meine Wohnung nutze?",
+    "Wie wird die Haftpflichtversicherung des Gebäudes abgerechnet – wird das auf alle Mieter umgelegt?",
+    "Wird das Gehalt meines Hausmeisters, inklusive seiner Sozialabgaben, auf mich umgelegt?",
+    "Darf der Vermieter mir Kosten für Reparaturen, die der Hausmeister selbst gemacht hat, extra berechnen?",
+    "Falls der Hausmeister auch die Gartenpflege macht, wird das dann in den Nebenkosten für mich auftauchen?"
+  ],
+  "BetrKV § 2 Nr. 15–16": [
+    "Muss ich für die Antenne am Haus extra zahlen, wenn ich nur Radio höre?",
+    "Wer zahlt den Strom für die Gemeinschaftsantenne, wenn ich sie nicht benutze?",
+    "Wie hoch ist die Gebühr für den Breitbandanschluss, wenn ich meinen eigenen Anbieter wähle?",
+    "Muss ich die monatliche Grundgebühr für das Internet mitzahlen, obwohl ich keinen Vertrag habe?",
+    "Kann ich mir einen anderen Internetanbieter aussuchen, wenn das Gebäude nur über Glasfaser läuft?",
+    "Wer trägt die Kosten für das Bereitstellungsentgelt, wenn ich den Glasfaseranschluss nutze?",
+    "Muss ich für die Waschküche im Haus Strom und Wasser extra bezahlen?",
+    "Wer übernimmt die Kosten für die regelmäßige Wartung und Prüfung der Waschmaschinen im Haus?"
+  ],
+  "BetrKV § 2 Nr. 17": [
+    "Wie werden die Kosten für die Entsorgung von Sondermüll abgerechnet, wenn das nicht in der Aufstellung steht?"
   ]
 }

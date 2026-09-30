@@ -54,6 +54,12 @@ def test_element_zu_text_setzt_aufzaehlungen_auf_eigene_zeilen():
     assert _bereinige(_element_zu_text(element)) == "Gilt für\n1. Keller,\n2. Garagen."
 
 
+def test_element_zu_text_trennt_aneinanderstossende_satzteile():
+    # So steht es in BetrKV § 2: zwei <LA> ohne Leerzeichen dazwischen
+    element = ET.fromstring("<DD><LA>des Grundstücks,</LA><LA>hierzu gehört die Grundsteuer;</LA></DD>")
+    assert _bereinige(_element_zu_text(element)) == "des Grundstücks, hierzu gehört die Grundsteuer;"
+
+
 # --- parse_gesetz ------------------------------------------------------------
 
 

@@ -44,6 +44,21 @@ def test_zu_langer_text_ohne_absaetze_bleibt_ganz():
     assert zerlege_dokument(dokument, max_woerter=2) == [dokument]
 
 
+def test_ohne_absaetze_wird_an_nummern_geteilt():
+    # Wie BetrKV § 2: Einleitungssatz, dann eine Aufzählung ohne Absätze
+    dokument = _dokument("Kosten sind:\n1. a b.\n2. c d.\n3. e f.")
+    abschnitte = zerlege_dokument(dokument, max_woerter=8)
+
+    assert [a.text for a in abschnitte] == ["Kosten sind:\n1. a b.\n2. c d.", "3. e f."]
+    assert [a.quelle for a in abschnitte] == ["BGB § 1 Nr. 1–2", "BGB § 1 Nr. 3"]
+
+
+def test_absaetze_haben_vorrang_vor_nummern():
+    dokument = _dokument("(1) Gilt für\n1. a,\n2. b.\n(2) c d.")
+    abschnitte = zerlege_dokument(dokument, max_woerter=5)
+    assert [a.quelle for a in abschnitte] == ["BGB § 1 Abs. 1", "BGB § 1 Abs. 2"]
+
+
 def test_zerlege_behaelt_reihenfolge():
     kurz = _dokument("kurz.")
     lang = Dokument(text="(1) a b.\n(2) c d.", quelle="BGB § 2")

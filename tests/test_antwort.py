@@ -1,6 +1,6 @@
 """Tests für den RAG-Schritt mit falscher Suche und falschem Sprachmodell."""
 
-from rag_projekt.antwort import SYSTEM_PROMPT, baue_nachricht, beantworte
+from rag_projekt.antwort import SYSTEM_PROMPT, baue_nachricht, beantworte, ist_zitiert
 from rag_projekt.dokument import Dokument
 from rag_projekt.suche import Treffer
 
@@ -48,3 +48,33 @@ def test_unsichtbare_zeichen_werden_entfernt():
 
     antwort = beantworte("Kaution?", _FalscheSuche(), _Modell())
     assert antwort.text == "Drei Monatsmieten [BGB § 551]."
+
+
+# --- ist_zitiert ---------------------------------------------------------------
+
+
+def test_zitat_mit_absatz_trifft_nur_den_passenden_abschnitt():
+    abs_1 = Dokument(text="(1) a.\n(2) b.", quelle="BGB § 556 Abs. 1–2")
+    abs_3 = Dokument(text="(3) c.\n(3a) d.", quelle="BGB § 556 Abs. 3–3a")
+    # Schreibweise aus einer echten Antwort: schmale Leerzeichen, Gesetz hinten
+    antwort = "Die Frist ist ein Jahr [§ 556 Abs. 3a BGB]."
+    assert not ist_zitiert(abs_1, antwort)
+    assert ist_zitiert(abs_3, antwort)
+
+
+def test_zitat_ohne_absatz_trifft_alle_abschnitte_des_paragraphen():
+    abs_1 = Dokument(text="(1) a.\n(2) b.", quelle="BGB § 556 Abs. 1–2")
+    assert ist_zitiert(abs_1, "Ja [**BGB § 556**].")
+
+
+def test_zitat_mit_absatz_in_klammern_und_nummer():
+    mangel = Dokument(text="(1) a.\n(2) b.", quelle="BGB § 536c")
+    hauswart = Dokument(text="11. Beleuchtung\n12. Schornstein\n14. Hauswart", quelle="BetrKV § 2 Nr. 11–14")
+    assert ist_zitiert(mangel, "Sie müssen es melden [§ 536c (1)].")
+    assert ist_zitiert(hauswart, "Ja [BetrKV § 2 Nr. 14].")
+    assert not ist_zitiert(hauswart, "Ja [BetrKV § 2 Nr. 8].")
+
+
+def test_verweis_im_fliesstext_ist_kein_zitat():
+    abschnitt = Dokument(text="a.", quelle="BGB § 546a")
+    assert not ist_zitiert(abschnitt, "Entschädigung nach § 546a.")

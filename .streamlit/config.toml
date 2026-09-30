@@ -1,0 +1,9 @@
+# Wird von "streamlit run" gelesen, wenn es im Projektordner gestartet wird.
+
+[server]
+# Nur auf diesem Rechner erreichbar, nicht für andere Geräte im Netzwerk
+address = "localhost"
+
+[browser]
+# Keine Nutzungsstatistik an Streamlit senden
+gatherUsageStats = false

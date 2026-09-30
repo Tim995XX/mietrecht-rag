@@ -34,7 +34,7 @@ Regeln:
 - Nenne keine Paragraphennummern.
 - Gib nur die Umformulierung aus, ohne Einleitung."""
 
-BEISPIEL_PROMPT = """Du bekommst einen Abschnitt aus dem deutschen Mietrecht (BGB).
+BEISPIEL_PROMPT = """Du bekommst einen Abschnitt aus dem deutschen Mietrecht (BGB oder Betriebskostenverordnung).
 
 Schreibe 8 kurze Fragen, wie Mieter oder Vermieter ohne juristische Vorkenntnisse sie stellen
 würden, wenn genau dieser Abschnitt die Antwort enthält.
@@ -115,9 +115,9 @@ def erzeuge_beispielfragen(
 
 if __name__ == "__main__":
     from rag_projekt.llm import lade_sprachmodell
-    from rag_projekt.loader.gesetz import lade_mietrecht
+    from rag_projekt.loader.gesetz import lade_alle_quellen
     from rag_projekt.zerlegen import zerlege
 
     if sys.argv[1:] != ["beispielfragen"]:
         sys.exit("Aufruf: python -m rag_projekt.anreicherung beispielfragen")
-    erzeuge_beispielfragen(zerlege(lade_mietrecht()), lade_sprachmodell())
+    erzeuge_beispielfragen(zerlege(lade_alle_quellen()), lade_sprachmodell())
