@@ -229,6 +229,6 @@ Fehleranalyse aus Etappe 3 (Ursache → Lösung):
   - `.streamlit/config.toml`: nur `localhost`, keine Nutzungsstatistik an Streamlit
   - Zitat-Funktionen von `evaluation.py` nach `antwort.py` verschoben; neu `ist_zitiert()`: Paragraph muss stimmen, und nennt das Zitat Absatz/Nummer, muss er im Abschnitt stehen (Modelle zitieren uneinheitlich: nur 13 von 56 Zitaten exakt wie die Quelle). Evaluation unverändert
   - Getestet mit `streamlit.testing` (AppTest, ohne Browser): Start ohne Fehler, Klick auf Beispielfrage → Antwort mit [BetrKV § 2 Nr. 14]
-- [ ] README: Problem, Architektur, Messergebnisse, nächste Schritte
+- [x] README: Problem, Architektur, Messergebnisse, verworfene Ansätze, Grenzen, Installation, nächste Schritte (2026-09-30; auf Deutsch, Zahlen gegen PLAN.md und Ergebnisdateien geprüft)
 - [ ] Code-Qualität: Tests, Type Hints, Formatierung
 - [ ] Nur mit Zustimmung: GitHub-Repository (öffentlich/privat klären), Online-Demo (z. B. Hugging Face Spaces)
