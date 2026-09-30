@@ -178,7 +178,11 @@ Fehleranalyse aus Etappe 3 (Ursache → Lösung):
     - Streuung sitzt jetzt im **Zitieren**: richtiger Abschnitt vorhanden, aber nicht zitiert, z. B. 14 und 27 in allen drei Läufen, Lauf 3 zusätzlich 6, 11, 12, 15, 33
     - Vergleich ohne D, bisher **nur 1 Lauf** (2026-09-24 20:43): korrekt 0,78, falsch 1, 2, 6, 7, 8, 9, 18, 22. D behebt 1, 2 (Kaution), 6, 7, 8, 22 und verliert 13, 29, 30 (29, 30 = Fachfragen, bei denen D die Suche verschlechtert)
     - Die 2 geplanten Läufe ohne D sind am **Groq-Tageslimit** gescheitert (Lauf 1 ab Frage 21, Lauf 2 komplett; Dateien gelöscht). Das Anfragelimit war es nicht (noch 863 von 1.000 übrig), vermutlich das Tageslimit für Tokens: nach ≈ 3,5 Läufen an einem Tag erschöpft. Das Programm gibt jetzt die Fehlermeldung des Anbieters aus, wenn es aufgibt
-    - [ ] Offen: 2 Läufe ohne D (Katalog) nachholen, damit beide Seiten mehrere Läufe haben. Höchstens ≈ 3 Läufe pro Tag einplanen
+    - [x] 2 Läufe ohne D (Katalog) nachgeholt (2026-09-30, `antworten_2026-09-30_124459/125209`, gleiches Sprachmodell, gleicher Prüfer, gleicher Prompt): **korrekt 0,82 in beiden**, richtige Quelle 0,74–0,79, belegt 0,97, Fach 1,00. Falsch jedes Mal 1, 2, 6, 7, 9, 18, 22 (8 aus dem Lauf vom 24.09. diesmal richtig)
+      - **Vergleich über je 3 Läufe**, korrekt: ohne D 0,78 / 0,82 / 0,82 (Mittel 0,81 ≈ 30,7 von 38) · D 0,87 / 0,87 / 0,87 (33 von 38) → **D ≈ +2 Fragen**, die Spannweiten überlappen nicht
+      - D behebt stabil 1, 2 (Kaution), 6 (Eigenbedarf), 7 (Kündigungsfrist), 22 (Kauf bricht nicht Miete), verliert stabil 13, 29, 30 (29, 30 = Fachfragen). Beide Seiten scheitern an 9 und 18 (Suche daneben)
+      - Die Streuung der Antworten ist klein (±1 Frage); sie liegt fast nur beim Zitieren der Quelle, nicht bei der Richtigkeit
+      - Die Suche allein ist auf dem Katalog gleich (0,82), die Antworten sind mit D trotzdem besser: D findet bei Alltagsfragen den richtigen Abschnitt, „ohne“ bei Fachfragen, und Alltagsfragen sind im Katalog in der Mehrzahl (28 gegen 6)
     - [ ] Sinnvoller Zusatz: Antworten auf dem **Holdout** messen (D gegen ohne), denn nur dort unterscheidet sich die Suche deutlich (0,96 gegen 0,76); auf dem Katalog liegen beide bei 0,82
 
 **Statistik: Welche Fragen kommen im Mietrecht am häufigsten vor?** (Deutscher Mieterbund)
