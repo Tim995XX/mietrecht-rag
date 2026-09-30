@@ -89,6 +89,18 @@ Wert ist geschönt. Der Holdout zeigt den ehrlichen Gewinn.
 Die Beispielfragen beheben stabil die Alltagsfragen zu Kaution, Eigenbedarf, Kündigungsfrist
 und Hausverkauf, verlieren aber zwei von sechs Fachfragen.
 
+**Nebenkosten** (20 eigene Testfragen, ebenfalls von einem separaten KI-Agenten geschrieben),
+Treffer@5 mit Beispielfragen:
+
+| Durchsucht | Treffer@5 |
+|---|---|
+| nur BGB | 0,45 |
+| **BGB + Betriebskostenverordnung** | **0,85** |
+
+Auf den übrigen Fragen kostet die zusätzliche Quelle wenig (Katalog unverändert, Holdout eine
+Frage weniger): Reparaturfragen („Handwerker selbst holen“) ziehen jetzt auch Abschnitte über
+Instandhaltungskosten an.
+
 ## Verworfene Ansätze
 
 - **Reranker** (`BAAI/bge-reranker-v2-m3`, Cross-Encoder): verschlechterte die Endfassung auf dem
@@ -114,8 +126,10 @@ und Hausverkauf, verlieren aber zwei von sechs Fachfragen.
   die menschliche Bewertung nur in 2 von 5.
 - **Kleine Fragensätze:** Eine Frage entspricht 3–4 Prozentpunkten. Der Holdout diente
   inzwischen mehrfach als Maßstab und ist damit nicht mehr ganz unabhängig.
-- Keine Rechtsprechung, keine Heizkostenverordnung, keine Mietspiegel. Der Nutzen der
-  Betriebskostenverordnung ist bisher nur an Stichproben geprüft.
+- **Grundsteuer:** Die Betriebskostenverordnung ist in Abschnitte bis 200 Wörter geteilt. Die
+  Grundsteuer steht in einem Abschnitt, der fast nur von Wasser handelt, und wird deshalb über
+  den Gesetzestext kaum gefunden.
+- Keine Rechtsprechung, keine Heizkostenverordnung, keine Mietspiegel.
 
 ## Installation und Start
 
@@ -165,7 +179,7 @@ PLAN.md              ausführliches Projekttagebuch mit allen Messungen und Ents
 
 ## Nächste Schritte
 
-- Nutzen der Betriebskostenverordnung mit eigenen Testfragen messen
+- Betriebskostenverordnung feiner zerlegen (eine Kostenart je Abschnitt) und mit neuen Fragen prüfen
 - Fragen außerhalb der Daten zuverlässiger ablehnen; Fristen richtig wiedergeben
 - Prüfer, der jede Aussage einzeln gegen die Quelle prüft (Claim Decomposition)
 - Webseiten als weitere Quelle (Link einfügen → Fragen zur Seite stellen)
