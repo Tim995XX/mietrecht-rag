@@ -201,6 +201,10 @@ Fehleranalyse aus Etappe 3 (Ursache → Lösung):
 
 - [ ] Varianten vergleichen: Abschnittsgrößen, Embedding-Modelle, Anzahl der Treffer
 - [ ] Hybride Suche: Embeddings + Stichwortsuche (BM25). Achtung: hilft bei exakten Fachbegriffen und §-Nummern, **nicht** bei Synonymen (Kaution ≠ Mietsicherheit)
+  - Anlass (2026-09-30): „Grundsteuer auf Mieter umlegen – geht das?“ findet BetrKV § 2 Nr. 1 über den Text nur auf Platz 100, obwohl der Abschnitt ein Satz mit „Grundsteuer“ ist
+  - Plan: BM25 selbst geschrieben (≈ 30 Zeilen NumPy, keine neue Abhängigkeit) über „Quelle Titel + Text“ jedes Abschnitts, Wörter klein geschrieben, keine Stoppwortliste, keine Grundformen. BM25-Rangliste als **dritte Liste in die bestehende RRF** (Text, Beispielfragen, BM25)
+  - **Vorab festgelegt, nichts wird eingestellt:** k1 = 1,5, b = 0,75 (Standardwerte, Robertson u. a.), RRF k = 60 wie bisher
+  - **Vorab festgelegte Regel:** Weil nichts eingestellt wird, zählen alle vier Fragensätze als Prüfstein (Katalog 34, Holdout 25, Nebenkosten 20, Nebenkosten 2 14 = 93 Fragen), jeweils mit D und `--quellen alle`. BM25 wird übernommen, wenn es insgesamt **mindestens 2 Fragen mehr** unter die Top 5 bringt **und kein Fragensatz mehr als 1 Frage verliert**. (Die alte Holdout-Regel „+2“ ist nicht erfüllbar: 24 von 25 schon gefunden)
 - [ ] Frage vor der Suche vom Sprachmodell in Gesetzessprache umformulieren lassen
 - [ ] Stärkere Embedding-Modelle vergleichen (z. B. `BAAI/bge-m3`)
 - [ ] Gliederung als Zusatzinfo nutzen (z. B. "Mietverhältnisse über Wohnraum")
