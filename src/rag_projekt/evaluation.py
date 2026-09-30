@@ -4,7 +4,8 @@ Start mit:  python -m rag_projekt.evaluation suche
             python -m rag_projekt.evaluation antworten [--anzahl N]
 Mit --synonyme frage|abschnitte|beide wird die Synonymliste eingeschaltet (siehe register.py).
 Mit --fragen evaluation/holdout.json wird ein anderer Fragenkatalog gemessen.
-Weitere Bausteine: --umformulieren, --beispielfragen (siehe anreicherung.py), --reranker;
+Weitere Bausteine: --umformulieren, --beispielfragen (siehe anreicherung.py), --stichwortsuche
+(BM25, siehe bm25.py), --reranker;
 --wiederholungen N misst die Suche N-mal (nötig, sobald das Sprachmodell mitspielt).
 """
 
@@ -230,7 +231,8 @@ def _lade_suche(varianten: dict) -> Suche:
     dokumente = lade_alle_quellen() if varianten["quellen"] == "alle" else lade_mietrecht()
     return Suche(zerlege(dokumente), synonyme=varianten["synonyme"],
                  umformulierer=umformulierer, beispielfragen=beispielfragen,
-                 reranker=RERANKER if varianten["reranker"] else None)
+                 reranker=RERANKER if varianten["reranker"] else None,
+                 stichwortsuche=varianten["stichwortsuche"])
 
 
 def _art(art: str, fragen_datei: Path) -> str:
@@ -326,6 +328,7 @@ if __name__ == "__main__":
     parser.add_argument("--synonyme", choices=SYNONYM_MODI, help="Synonymliste einschalten")
     parser.add_argument("--umformulieren", action="store_true", help="Frage vom Sprachmodell umformulieren lassen")
     parser.add_argument("--beispielfragen", action="store_true", help="Beispielfragen je Abschnitt mit durchsuchen")
+    parser.add_argument("--stichwortsuche", action="store_true", help="BM25 als weitere Rangliste (RRF)")
     parser.add_argument("--reranker", action="store_true", help=f"Top {KANDIDATEN} mit {RERANKER} neu sortieren")
     parser.add_argument("--quellen", choices=QUELLEN, default="bgb",
                         help="bgb: nur BGB-Mietrecht (Standard, wie alle bisherigen Messungen); alle: BGB + BetrKV")
@@ -334,7 +337,7 @@ if __name__ == "__main__":
     fragen_datei = argumente.fragen.resolve()
     varianten = {"synonyme": argumente.synonyme, "umformulieren": argumente.umformulieren,
                  "beispielfragen": argumente.beispielfragen, "reranker": argumente.reranker,
-                 "quellen": argumente.quellen}
+                 "quellen": argumente.quellen, "stichwortsuche": argumente.stichwortsuche}
     if argumente.art == "suche":
         main_suche(varianten, fragen_datei, argumente.wiederholungen)
     else:

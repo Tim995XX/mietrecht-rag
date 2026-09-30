@@ -147,3 +147,14 @@ def test_reranker_bekommt_originalfrage(tmp_path, monkeypatch):
     suche = Suche(ABSCHNITTE, cache_ordner=tmp_path, synonyme="frage", register=register, reranker="falsch")
     suche.suche("Sicherheit zahlen?")
     assert {frage for frage, _ in suche.reranker.paare} == {"Sicherheit zahlen?"}
+
+
+def test_stichwortsuche_findet_seltenes_wort(tmp_path):
+    # Das falsche Modell kennt "Grundsteuer" nicht (Vektor nur aus miete/kaution/kündigung),
+    # die Vektorsuche allein setzt den Grundsteuer-Abschnitt deshalb nicht nach vorn.
+    abschnitte = ABSCHNITTE + [Dokument(text="Die Grundsteuer ist umlagefähig, Miete.", quelle="BetrKV § 2 Nr. 1")]
+    frage = "Grundsteuer auf die Miete umlegen?"
+    ohne = Suche(abschnitte, cache_ordner=tmp_path).suche(frage, anzahl=1)
+    mit = Suche(abschnitte, cache_ordner=tmp_path, stichwortsuche=True).suche(frage, anzahl=1)
+    assert ohne[0].abschnitt.quelle == "BGB § 1"
+    assert mit[0].abschnitt.quelle == "BetrKV § 2 Nr. 1"

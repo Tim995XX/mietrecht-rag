@@ -115,6 +115,10 @@ nichts (0,82 und 0,96 wie ohne sie).
   erreichten schon 24 von 25 Holdout-Fragen, mehr als +1 war nicht möglich, und im Betrieb
   hätte jede Frage eine zusätzliche Anfrage an das Sprachmodell gekostet.
 - **Prompt-Regel „Fristen vorrechnen“:** machte den Rechenfehler sichtbar, behob ihn aber nicht.
+- **Stichwortsuche BM25** als dritte Rangliste: fand zwar „Grundsteuer“, verlor aber insgesamt
+  7 von 93 Fragen (Holdout −5). Laienfragen und Gesetz benutzen selten dieselben Wörter
+  („verkauft“ gegen „veräußert“); übrig bleiben Füllwörter, die falsche Paragraphen nach vorn
+  ziehen.
 
 ## Bekannte Grenzen
 
@@ -129,8 +133,8 @@ nichts (0,82 und 0,96 wie ohne sie).
   inzwischen mehrfach als Maßstab und ist damit nicht mehr ganz unabhängig.
 - **Seltene Fachwörter:** „Grundsteuer auf Mieter umlegen – geht das?“ findet den passenden
   Abschnitt nicht, obwohl er nur aus einem Satz mit dem Wort „Grundsteuer“ besteht. Das
-  Embedding-Modell gewichtet die übrigen Wörter stärker. Eine Stichwortsuche (BM25) könnte hier
-  helfen.
+  Embedding-Modell gewichtet die übrigen Wörter stärker. Eine Stichwortsuche (BM25) löst das,
+  schadet aber an anderer Stelle mehr (siehe oben).
 - Keine Rechtsprechung, keine Heizkostenverordnung, keine Mietspiegel.
 
 ## Installation und Start
@@ -181,7 +185,7 @@ PLAN.md              ausführliches Projekttagebuch mit allen Messungen und Ents
 
 ## Nächste Schritte
 
-- Hybride Suche: Vektorsuche plus Stichwortsuche (BM25) für seltene Fachwörter
+- Seltene Fachwörter anders erkennen, z. B. Stichwortsuche nur über die Beispielfragen
 - Fragen außerhalb der Daten zuverlässiger ablehnen; Fristen richtig wiedergeben
 - Prüfer, der jede Aussage einzeln gegen die Quelle prüft (Claim Decomposition)
 - Webseiten als weitere Quelle (Link einfügen → Fragen zur Seite stellen)

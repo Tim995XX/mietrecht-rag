@@ -17,6 +17,7 @@ from pathlib import Path
 import numpy as np
 from sentence_transformers import CrossEncoder, SentenceTransformer
 
+from rag_projekt.bm25 import BM25
 from rag_projekt.dokument import Dokument
 from rag_projekt.register import Eintrag, erweitere_frage, lade_register, stichwoerter
 
@@ -33,12 +34,22 @@ RRF_K = 60  # Standardwert aus Cormack u. a. (2009), bewusst nicht am Holdout ei
 @dataclass
 class Treffer:
     abschnitt: Dokument
-    aehnlichkeit: float  # höher = passender; Kosinus, RRF-Punktzahl (Beispielfragen) oder Reranker-Wert
+    aehnlichkeit: float  # höher = passender; Kosinus, RRF-Punktzahl (mehrere Ranglisten) oder Reranker-Wert
 
 
 def _plaetze(werte: np.ndarray) -> np.ndarray:
     """Platz jedes Werts, der höchste = 1. Gleiche Werte teilen sich den Platz (1, 2, 2, 4)."""
     return (werte[None, :] > werte[:, None]).sum(axis=1) + 1
+
+
+def _rrf(werte_je_liste: list[np.ndarray]) -> np.ndarray:
+    """Reciprocal Rank Fusion: verbindet mehrere Ranglisten nur über die Plätze.
+
+    Die Werte der Listen sind nicht vergleichbar (Kosinus Frage ↔ Text, Kosinus Frage ↔
+    Beispielfrage, BM25-Punkte). Punktzahl je Abschnitt = Summe über alle Listen von
+    1/(k + Platz in dieser Liste), mit dem üblichen k = 60.
+    """
+    return sum(1 / (RRF_K + _plaetze(werte)) for werte in werte_je_liste)
 
 
 def _passage_text(abschnitt: Dokument, register: list[Eintrag] | None = None) -> str:
@@ -59,13 +70,16 @@ class Suche:
         umformulierer: Callable[[str], str] | None = None,
         beispielfragen: dict[str, list[str]] | None = None,
         reranker: str | None = None,
+        stichwortsuche: bool = False,
     ):
         """
         umformulierer: übersetzt die Frage vor der Suche in Gesetzessprache (siehe anreicherung.py);
             gesucht wird mit Originalfrage plus Umformulierung.
         beispielfragen: Laienfragen je Abschnitt (Schlüssel: Quelle). Jede bekommt einen eigenen
             Vektor; die beste davon bestimmt den Platz des Abschnitts in einer zweiten Rangliste,
-            die mit der Text-Rangliste verschmolzen wird (siehe _verschmelze).
+            die mit der Text-Rangliste verschmolzen wird (siehe _rrf).
+        stichwortsuche: BM25 über Quelle, Titel und Text als weitere Rangliste in der RRF
+            (siehe bm25.py); hilft bei seltenen, exakten Fachwörtern.
         reranker: Name eines Cross-Encoder-Modells. Es liest Frage und Abschnitt gemeinsam und
             sortiert die besten KANDIDATEN Treffer der Vektorsuche neu (genauer, aber langsamer).
         """
@@ -84,6 +98,7 @@ class Suche:
         self._cache_name = modell_name.replace("/", "_")
         texte = [_passage_text(a, abschnitt_register) for a in abschnitte]
         self.vektoren = self._lade_oder_berechne(texte)
+        self.bm25 = BM25([f"{a.quelle} {a.titel}\n{a.text}" for a in abschnitte]) if stichwortsuche else None
 
         # Beispielfragen: alle in einer Liste, dazu je Frage die Nummer ihres Abschnitts
         self.frage_vektoren, self.frage_abschnitt = None, None
@@ -112,18 +127,17 @@ class Suche:
         np.savez(cache_datei, texte=np.array(texte), vektoren=vektoren)
         return vektoren
 
-    def _verschmelze(self, text_werte: np.ndarray, frage_werte: np.ndarray) -> np.ndarray:
-        """Verbindet Text- und Beispielfragen-Rangliste mit Reciprocal Rank Fusion (RRF).
+    def _beste_beispielfrage(self, frage_werte: np.ndarray) -> np.ndarray:
+        """Je Abschnitt der Wert seiner ähnlichsten Beispielfrage (ohne Beispielfragen: -∞).
 
-        Die Werte selbst sind nicht vergleichbar: Frage ähnelt Frage schon wegen der Satzform
-        (im Mittel 0,93 gegenüber 0,85 für Frage ↔ Text). Mit "der bessere Wert gewinnt" kamen
-        337 von 340 Top-5-Plätzen über Beispielfragen, der Gesetzestext zählte kaum.
-        RRF nutzt deshalb nur die Plätze: Punktzahl = 1/(k + Platz im Text) + 1/(k + Platz über
-        die beste Beispielfrage), mit dem üblichen k = 60.
+        Die Werte selbst dürfen nicht direkt mit Frage ↔ Text verglichen werden: Frage ähnelt
+        Frage schon wegen der Satzform (im Mittel 0,93 gegenüber 0,85 für Frage ↔ Text). Mit
+        "der bessere Wert gewinnt" kamen 337 von 340 Top-5-Plätzen über Beispielfragen, der
+        Gesetzestext zählte kaum. Deshalb wird nur ihr Platz verwendet (siehe _rrf).
         """
         beste_frage = np.full(len(self.abschnitte), -np.inf)
         np.maximum.at(beste_frage, self.frage_abschnitt, frage_werte)
-        return 1 / (RRF_K + _plaetze(text_werte)) + 1 / (RRF_K + _plaetze(beste_frage))
+        return beste_frage
 
     def suche(self, frage: str, anzahl: int = 5) -> list[Treffer]:
         """Gibt die `anzahl` passendsten Abschnitte zurück, der beste zuerst."""
@@ -135,8 +149,13 @@ class Suche:
         self.letzte_anfrage = frage
         frage_vektor = self.modell.encode(f"query: {frage}", normalize_embeddings=True)
         aehnlichkeiten = self.vektoren @ frage_vektor
+        ranglisten = [aehnlichkeiten]
         if self.frage_vektoren is not None:
-            aehnlichkeiten = self._verschmelze(aehnlichkeiten, self.frage_vektoren @ frage_vektor)
+            ranglisten.append(self._beste_beispielfrage(self.frage_vektoren @ frage_vektor))
+        if self.bm25 is not None:
+            ranglisten.append(self.bm25.werte(frage))
+        if len(ranglisten) > 1:
+            aehnlichkeiten = _rrf(ranglisten)
         if self.reranker:
             return self._sortiere_neu(original, np.argsort(-aehnlichkeiten)[:KANDIDATEN])[:anzahl]
         beste = np.argsort(-aehnlichkeiten)[:anzahl]

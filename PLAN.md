@@ -200,11 +200,26 @@ Fehleranalyse aus Etappe 3 (Ursache → Lösung):
 - [ ] **Schritt 4: Prüfer mit Einzelaussagen** (Claim Decomposition); Erfolg = erkennt Fälle 7, 8, 22 in `abgleich_claude.json`
 
 - [ ] Varianten vergleichen: Abschnittsgrößen, Embedding-Modelle, Anzahl der Treffer
-- [ ] Hybride Suche: Embeddings + Stichwortsuche (BM25). Achtung: hilft bei exakten Fachbegriffen und §-Nummern, **nicht** bei Synonymen (Kaution ≠ Mietsicherheit)
+- [x] Hybride Suche: Embeddings + Stichwortsuche (BM25). Achtung: hilft bei exakten Fachbegriffen und §-Nummern, **nicht** bei Synonymen (Kaution ≠ Mietsicherheit) → **gemessen und verworfen** (2026-09-30)
   - Anlass (2026-09-30): „Grundsteuer auf Mieter umlegen – geht das?“ findet BetrKV § 2 Nr. 1 über den Text nur auf Platz 100, obwohl der Abschnitt ein Satz mit „Grundsteuer“ ist
   - Plan: BM25 selbst geschrieben (≈ 30 Zeilen NumPy, keine neue Abhängigkeit) über „Quelle Titel + Text“ jedes Abschnitts, Wörter klein geschrieben, keine Stoppwortliste, keine Grundformen. BM25-Rangliste als **dritte Liste in die bestehende RRF** (Text, Beispielfragen, BM25)
   - **Vorab festgelegt, nichts wird eingestellt:** k1 = 1,5, b = 0,75 (Standardwerte, Robertson u. a.), RRF k = 60 wie bisher
   - **Vorab festgelegte Regel:** Weil nichts eingestellt wird, zählen alle vier Fragensätze als Prüfstein (Katalog 34, Holdout 25, Nebenkosten 20, Nebenkosten 2 14 = 93 Fragen), jeweils mit D und `--quellen alle`. BM25 wird übernommen, wenn es insgesamt **mindestens 2 Fragen mehr** unter die Top 5 bringt **und kein Fragensatz mehr als 1 Frage verliert**. (Die alte Holdout-Regel „+2“ ist nicht erfüllbar: 24 von 25 schon gefunden)
+  - Gebaut: `bm25.py` (eigene Umsetzung, 4 Tests), `Suche(stichwortsuche=True)`, Mess-Skript `--stichwortsuche`. RRF in `suche.py` dafür allgemein für beliebig viele Ranglisten geschrieben (`_rrf`). **Gegenprobe:** D ohne BM25 liefert danach auf allen vier Fragensätzen Frage für Frage dieselben Plätze und Top 5 wie vorher
+  - **Ergebnis** (D, `--quellen alle`), Treffer@5 als Anzahl / MRR:
+
+    | Fragensatz | ohne BM25 | mit BM25 |
+    |---|---|---|
+    | Katalog (34) | 28 / 0,67 | 27 / 0,59 |
+    | Holdout (25) | 24 / 0,77 | **19** / 0,64 |
+    | Nebenkosten (20) | 18 / 0,79 | 17 / 0,66 |
+    | Nebenkosten 2 (14) | 11 / 0,65 | 11 / 0,50 |
+    | **gesamt (93)** | **81** | **74** |
+  - **Entscheidung nach der Regel: verworfen** (−7 Fragen, Holdout −5, Treffer@1 überall schlechter). Code bleibt, standardmäßig aus (wie der Reranker)
+  - Gewonnen: 303 Grundsteuer (nicht unter 10 → 5), 205 Verwaltungskosten (8 → 3), 315 Mietminderung Aufzug (10 → 4), 13 Modernisierung (8 → 5). Verloren u. a. 129 Hausverkauf, 126 Kündigungsfrist, 112 Fenster (alle aus den Top 5 gefallen), 23 und 28 (Platz 1 → 7 bzw. 9)
+  - **Ursache (Einzelfälle angesehen):** BM25 braucht gleiche Wörter in Frage und Text, und genau die fehlen bei Laienfragen. 129 „Haus verkauft, gilt mein Mietvertrag“: Das Gesetz sagt „veräußert“, übrig bleiben Füllwörter („oder“, „gilt“) → § 577 auf Platz 1, § 566 auf Platz 126. 126 „wie schnell komme ich aus meinem Mietvertrag raus“: „Mietvertrag“ ist im Gesetz selten (meist „Mietverhältnis“), bekommt daher hohes Gewicht und zieht falsche Abschnitte nach vorn (§ 573c Platz 111). Die dritte Rangliste verwässert dann in der RRF die guten Plätze der Vektorsuche
+  - Ideen, **nicht** gemessen (bräuchten wieder neue Fragen): BM25 über die Beispielfragen statt über den Gesetzestext (Laiensprache auf beiden Seiten); BM25 nur als Zusatz, wenn ein seltenes Wort exakt vorkommt; Stoppwortliste
+  - Ergebnisdateien mit BM25: `suche_2026-09-30_171618`, `suche_holdout_2026-09-30_171713`, `suche_nebenkosten_2026-09-30_171806`, `suche_nebenkosten_2_2026-09-30_171856`
 - [ ] Frage vor der Suche vom Sprachmodell in Gesetzessprache umformulieren lassen
 - [ ] Stärkere Embedding-Modelle vergleichen (z. B. `BAAI/bge-m3`)
 - [ ] Gliederung als Zusatzinfo nutzen (z. B. "Mietverhältnisse über Wohnraum")
