@@ -4,7 +4,9 @@ Embedding-Modelle verarbeiten nur eine begrenzte Textmenge, und ein kurzer Text
 mit einem Thema lässt sich besser finden als ein langer mit vielen Themen.
 Deshalb teilen wir lange Paragraphen an ihren Absätzen "(1)", "(2)", ...
 Hat ein Paragraph keine Absätze, aber eine lange Aufzählung (BetrKV § 2 mit 17 Kostenarten),
-teilen wir an den Nummern "1.", "2.", ...
+teilen wir an den Nummern "1.", "2.", ... und zwar jede Nummer für sich: Absätze bauen
+aufeinander auf, die Nummern einer Aufzählung sind eigenständige Posten. In Gruppen bis
+200 Wörter ging die Grundsteuer (eine Zeile in Nr. 1) im Text über Wasser (Nr. 2, 3) unter.
 """
 
 import re
@@ -19,12 +21,12 @@ ABSATZ_ANFANG = re.compile(r"\n(?=\(\d+[a-z]?\) )")
 ABSATZ_NUMMER = re.compile(r"\((\d+[a-z]?)\) ")
 
 # Eine neue Nummer beginnt am Zeilenanfang mit "1. ", "2. " usw.
-# Der Einleitungssatz davor ("Betriebskosten im Sinne von § 1 sind:") wird mit Nummer 1 gruppiert.
+# Der Einleitungssatz davor ("Betriebskosten im Sinne von § 1 sind:") kommt zu Nummer 1.
 NUMMER_ANFANG = re.compile(r"\n(?=\d+\. )")
 NUMMER = re.compile(r"(\d+)\. ")
 
-# (Trennmuster, Muster für die Nummer, Kürzel in der Quelle), in dieser Reihenfolge versucht
-GLIEDERUNGEN = [(ABSATZ_ANFANG, ABSATZ_NUMMER, "Abs."), (NUMMER_ANFANG, NUMMER, "Nr.")]
+# (Trennmuster, Muster für die Nummer, Kürzel in der Quelle, gruppieren?), in dieser Reihenfolge versucht
+GLIEDERUNGEN = [(ABSATZ_ANFANG, ABSATZ_NUMMER, "Abs.", True), (NUMMER_ANFANG, NUMMER, "Nr.", False)]
 
 
 def _wortzahl(text: str) -> int:
@@ -55,19 +57,37 @@ def _gruppiere(teile: list[str], max_woerter: int) -> list[list[str]]:
     return gruppen
 
 
+def _einzeln(teile: list[str], nummer: re.Pattern) -> list[list[str]]:
+    """Jede Nummer wird ein eigener Abschnitt; Text ohne Nummer davor (Einleitung) kommt dazu."""
+    gruppen: list[list[str]] = []
+    davor: list[str] = []
+    for teil in teile:
+        if nummer.match(teil):
+            gruppen.append(davor + [teil])
+            davor = []
+        else:
+            davor.append(teil)
+    if davor and gruppen:  # Text ohne Nummer am Ende gehört zur letzten Nummer
+        gruppen[-1].extend(davor)
+    elif davor:  # gar keine Nummer gefunden
+        gruppen.append(davor)
+    return gruppen
+
+
 def zerlege_dokument(dokument: Dokument, max_woerter: int = MAX_WOERTER) -> list[Dokument]:
     """Teilt ein Dokument an Absatzgrenzen in Abschnitte mit höchstens `max_woerter` Wörtern.
 
     Aufeinanderfolgende Absätze werden zusammengefasst, solange sie gemeinsam unter
     der Grenze bleiben. Ein einzelner Absatz über der Grenze wird nicht weiter
     zerschnitten, damit kein Satz auseinandergerissen wird. Gibt es keine Absätze,
-    wird genauso an den Nummern einer Aufzählung geteilt.
+    wird an den Nummern einer Aufzählung geteilt, jede Nummer für sich.
     """
     if _wortzahl(dokument.text) <= max_woerter:
         return [dokument]
 
-    for trenner, nummer, kuerzel in GLIEDERUNGEN:
-        gruppen = _gruppiere(trenner.split(dokument.text), max_woerter)
+    for trenner, nummer, kuerzel, gruppieren in GLIEDERUNGEN:
+        teile = trenner.split(dokument.text)
+        gruppen = _gruppiere(teile, max_woerter) if gruppieren else _einzeln(teile, nummer)
         if len(gruppen) > 1:
             return [
                 Dokument(

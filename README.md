@@ -97,9 +97,10 @@ Treffer@5 mit Beispielfragen:
 | nur BGB | 0,45 |
 | **BGB + Betriebskostenverordnung** | **0,85** |
 
-Auf den übrigen Fragen kostet die zusätzliche Quelle wenig (Katalog unverändert, Holdout eine
-Frage weniger): Reparaturfragen („Handwerker selbst holen“) ziehen jetzt auch Abschnitte über
-Instandhaltungskosten an.
+Die Betriebskostenverordnung ist fein zerlegt, eine Kostenart je Abschnitt. Das wurde an 14
+weiteren, unabhängigen Fragen geprüft: dort gleich gut wie Abschnitte bis 200 Wörter, auf Katalog
+und Holdout eine Frage besser. Auf Katalog und Holdout kostet die zusätzliche Quelle damit
+nichts (0,82 und 0,96 wie ohne sie).
 
 ## Verworfene Ansätze
 
@@ -126,9 +127,10 @@ Instandhaltungskosten an.
   die menschliche Bewertung nur in 2 von 5.
 - **Kleine Fragensätze:** Eine Frage entspricht 3–4 Prozentpunkten. Der Holdout diente
   inzwischen mehrfach als Maßstab und ist damit nicht mehr ganz unabhängig.
-- **Grundsteuer:** Die Betriebskostenverordnung ist in Abschnitte bis 200 Wörter geteilt. Die
-  Grundsteuer steht in einem Abschnitt, der fast nur von Wasser handelt, und wird deshalb über
-  den Gesetzestext kaum gefunden.
+- **Seltene Fachwörter:** „Grundsteuer auf Mieter umlegen – geht das?“ findet den passenden
+  Abschnitt nicht, obwohl er nur aus einem Satz mit dem Wort „Grundsteuer“ besteht. Das
+  Embedding-Modell gewichtet die übrigen Wörter stärker. Eine Stichwortsuche (BM25) könnte hier
+  helfen.
 - Keine Rechtsprechung, keine Heizkostenverordnung, keine Mietspiegel.
 
 ## Installation und Start
@@ -179,7 +181,7 @@ PLAN.md              ausführliches Projekttagebuch mit allen Messungen und Ents
 
 ## Nächste Schritte
 
-- Betriebskostenverordnung feiner zerlegen (eine Kostenart je Abschnitt) und mit neuen Fragen prüfen
+- Hybride Suche: Vektorsuche plus Stichwortsuche (BM25) für seltene Fachwörter
 - Fragen außerhalb der Daten zuverlässiger ablehnen; Fristen richtig wiedergeben
 - Prüfer, der jede Aussage einzeln gegen die Quelle prüft (Claim Decomposition)
 - Webseiten als weitere Quelle (Link einfügen → Fragen zur Seite stellen)

@@ -44,13 +44,20 @@ def test_zu_langer_text_ohne_absaetze_bleibt_ganz():
     assert zerlege_dokument(dokument, max_woerter=2) == [dokument]
 
 
-def test_ohne_absaetze_wird_an_nummern_geteilt():
-    # Wie BetrKV § 2: Einleitungssatz, dann eine Aufzählung ohne Absätze
+def test_ohne_absaetze_wird_jede_nummer_ein_abschnitt():
+    # Wie BetrKV § 2: Einleitungssatz, dann eine Aufzählung ohne Absätze. Die Nummern werden
+    # nicht gruppiert, auch wenn mehrere zusammen unter die Grenze passen würden.
     dokument = _dokument("Kosten sind:\n1. a b.\n2. c d.\n3. e f.")
     abschnitte = zerlege_dokument(dokument, max_woerter=8)
 
-    assert [a.text for a in abschnitte] == ["Kosten sind:\n1. a b.\n2. c d.", "3. e f."]
-    assert [a.quelle for a in abschnitte] == ["BGB § 1 Nr. 1–2", "BGB § 1 Nr. 3"]
+    assert [a.text for a in abschnitte] == ["Kosten sind:\n1. a b.", "2. c d.", "3. e f."]
+    assert [a.quelle for a in abschnitte] == ["BGB § 1 Nr. 1", "BGB § 1 Nr. 2", "BGB § 1 Nr. 3"]
+
+
+def test_schlusssatz_ohne_nummer_bleibt_bei_der_letzten_nummer():
+    dokument = _dokument("1. a b.\n2. c d.\nGilt nicht für alte Anlagen.")
+    abschnitte = zerlege_dokument(dokument, max_woerter=5)
+    assert [a.text for a in abschnitte] == ["1. a b.", "2. c d.\nGilt nicht für alte Anlagen."]
 
 
 def test_absaetze_haben_vorrang_vor_nummern():
