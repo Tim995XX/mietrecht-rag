@@ -1,7 +1,7 @@
 """Weboberfläche: Fragen zum Mietrecht im Browser stellen.
 
 Start mit:  streamlit run src/rag_projekt/web.py
-Danach öffnet sich der Browser unter http://localhost:8501
+Danach ist die App unter http://localhost:8510 erreichbar (Port in .streamlit/config.toml)
 
 Streamlit führt dieses Skript bei jeder Eingabe von oben bis unten neu aus. Was dabei
 erhalten bleiben soll, liegt entweder im Cache (Modelle, einmal für alle Besucher) oder in

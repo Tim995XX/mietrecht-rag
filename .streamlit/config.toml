@@ -3,6 +3,8 @@
 [server]
 # Nur auf diesem Rechner erreichbar, nicht für andere Geräte im Netzwerk
 address = "localhost"
+# Fester Port, weil 8501 (Standard) schon von einer anderen Streamlit-App belegt ist
+port = 8510
 
 [browser]
 # Keine Nutzungsstatistik an Streamlit senden

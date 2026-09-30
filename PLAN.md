@@ -223,7 +223,7 @@ Fehleranalyse aus Etappe 3 (Ursache → Lösung):
   - Stichprobe Suche (ohne Groq): „Muss ich den Hausmeister bezahlen?“ → BetrKV § 2 Nr. 11–14 auf Platz 1 (vorher nichts Passendes); Kaution unverändert
   - **Bekannte Schwäche:** Holdout-Frage 103 (Grundsteuer, lange Formulierung): „BetrKV § 2 Nr. 1–3“ über die Beispielfrage Platz 1 (0,971), über den Text nur Platz 28 (Text handelt größtenteils von Wasser) → RRF gesamt Platz 8. Kurz gefragt („Muss ich Grundsteuer zahlen?“) Platz 1. Nicht nachgestellt, weil 103 zum Holdout gehört
   - [ ] Eigene Testfragen zu Nebenkosten (von einem frischen Subagenten, ohne Blick auf die Beispielfragen) und Messung BGB gegen BGB + BetrKV; dabei Holdout-Fragen 103/104 neu bewerten, denn 103 ist mit BetrKV nicht mehr „außerhalb der Daten“
-- [x] Weboberfläche mit **Streamlit** (2026-09-30): `src/rag_projekt/web.py`, Start mit `streamlit run src/rag_projekt/web.py` → http://localhost:8501
+- [x] Weboberfläche mit **Streamlit** (2026-09-30): `src/rag_projekt/web.py`, Start mit `streamlit run src/rag_projekt/web.py` → http://localhost:8510 (fester Port, 8501 ist von einer anderen App belegt)
   - Chat-Ansicht, jede Frage einzeln beantwortet (wie Kommandozeile), gleiche Suche (D, BGB + BetrKV); unter jeder Antwort aufklappbar die gefundenen Abschnitte mit Volltext, zitierte markiert; Seitenleiste: was durchsucht wird, was fehlt, 4 Beispielfragen
   - Modelle werden mit `st.cache_resource` nur einmal geladen (Streamlit führt das Skript bei jeder Eingabe neu aus)
   - `.streamlit/config.toml`: nur `localhost`, keine Nutzungsstatistik an Streamlit
