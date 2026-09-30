@@ -1,0 +1,174 @@
+[
+  {
+    "id": 301,
+    "typ": "alltag",
+    "frage": "Ich wohne im Erdgeschoss und fahre nie mit dem Aufzug. Trotzdem stehen die Aufzugskosten in meiner Nebenkostenabrechnung. Muss ich die echt mitbezahlen?",
+    "paragraphen": [
+      "§ 2",
+      "§ 556a"
+    ],
+    "nummern": [
+      7
+    ],
+    "kernaussage": "Aufzugskosten (Betriebsstrom, Überwachung, Pflege, Prüfung, Reinigung) sind Betriebskosten nach BetrKV § 2 Nr. 7; eine Ausnahme für Erdgeschossmieter enthält der Text nicht, ohne andere Vereinbarung wird nach Wohnfläche umgelegt (§ 556a Abs. 1 BGB)."
+  },
+  {
+    "id": 302,
+    "typ": "alltag",
+    "frage": "Im Keller waren Ratten, der Vermieter hat einen Kammerjäger geholt und jetzt steht \"Ungezieferbekämpfung 180 €\" in der Abrechnung. Darf der das auf uns abwälzen?",
+    "paragraphen": [
+      "§ 2"
+    ],
+    "nummern": [
+      9
+    ],
+    "kernaussage": "Ungezieferbekämpfung gehört nach BetrKV § 2 Nr. 9 zu den umlagefähigen Betriebskosten (vorausgesetzt, die Umlage ist vereinbart, § 556 Abs. 1 BGB)."
+  },
+  {
+    "id": 303,
+    "typ": "alltag",
+    "frage": "Grundsteuer auf Mieter umlegen – geht das?",
+    "paragraphen": [
+      "§ 2"
+    ],
+    "nummern": [
+      1
+    ],
+    "kernaussage": "Ja, die laufenden öffentlichen Lasten des Grundstücks, namentlich die Grundsteuer, sind Betriebskosten nach BetrKV § 2 Nr. 1 und können bei entsprechender Vereinbarung umgelegt werden."
+  },
+  {
+    "id": 304,
+    "typ": "alltag",
+    "frage": "Unser Hausmeister wird über die Nebenkosten bezahlt, aber der tauscht auch kaputte Wasserhähne und repariert die Haustür. Darf der Vermieter die Stunden dafür einfach mit in die Hausmeisterkosten packen?",
+    "paragraphen": [
+      "§ 2"
+    ],
+    "nummern": [
+      14
+    ],
+    "kernaussage": "Nein, Hauswartkosten sind nach BetrKV § 2 Nr. 14 nur umlagefähig, soweit sie nicht Instandhaltung, Instandsetzung, Erneuerung, Schönheitsreparaturen oder Hausverwaltung betreffen; der Reparaturanteil muss herausgerechnet werden."
+  },
+  {
+    "id": 305,
+    "typ": "alltag",
+    "frage": "Wasser wird bei uns nach Quadratmetern abgerechnet, obwohl jede Wohnung eine eigene Wasseruhr hat. Ich lebe allein, nebenan wohnt eine fünfköpfige Familie. Ist das erlaubt?",
+    "paragraphen": [
+      "§ 556a"
+    ],
+    "nummern": [],
+    "kernaussage": "Nein, Betriebskosten, die von einem erfassten Verbrauch abhängen, sind nach einem Maßstab umzulegen, der dem unterschiedlichen Verbrauch Rechnung trägt (§ 556a Abs. 1 Satz 2 BGB); bei vorhandenen Wasserzählern also nach Verbrauch."
+  },
+  {
+    "id": 306,
+    "typ": "alltag",
+    "frage": "Wartung der Gastherme in der Nebenkostenabrechnung ok?",
+    "paragraphen": [
+      "§ 2"
+    ],
+    "nummern": [
+      4,
+      5,
+      6
+    ],
+    "kernaussage": "Ja, die Kosten der Reinigung und Wartung von Etagenheizungen und Gaseinzelfeuerstätten (inkl. Prüfung und Einstellung durch eine Fachkraft) sind Betriebskosten nach BetrKV § 2 Nr. 4 Buchstabe d. Macht die Therme auch Warmwasser, passen ebenso Nr. 5 Buchstabe c bzw. Nr. 6 Buchstabe c."
+  },
+  {
+    "id": 307,
+    "typ": "alltag",
+    "frage": "Früher haben wir das Treppenhaus selbst geputzt, jetzt hat der Vermieter eine Reinigungsfirma beauftragt und das kostet uns plötzlich 35 € im Monat mehr. Muss ich das hinnehmen?",
+    "paragraphen": [
+      "§ 2"
+    ],
+    "nummern": [
+      9
+    ],
+    "kernaussage": "Die Säuberung gemeinsam genutzter Gebäudeteile wie Treppen, Flure und Keller ist Gebäudereinigung und damit Betriebskosten nach BetrKV § 2 Nr. 9; dabei ist der Grundsatz der Wirtschaftlichkeit zu beachten (§ 556 Abs. 3 BGB)."
+  },
+  {
+    "id": 308,
+    "typ": "alltag",
+    "frage": "Im Hof gibt es einen kleinen Spielplatz. Letztes Jahr wurde der Sand im Sandkasten ausgetauscht und das taucht jetzt in der Abrechnung unter Gartenpflege auf. Ich hab keine Kinder – darf das trotzdem umgelegt werden?",
+    "paragraphen": [
+      "§ 2"
+    ],
+    "nummern": [
+      10
+    ],
+    "kernaussage": "Ja, zur Gartenpflege nach BetrKV § 2 Nr. 10 gehört ausdrücklich die Pflege von Spielplätzen einschließlich der Erneuerung von Sand; auf eigene Kinder kommt es nach dem Text nicht an."
+  },
+  {
+    "id": 309,
+    "typ": "alltag",
+    "frage": "Welche Versicherungen darf der Vermieter mir eigentlich berechnen? Bei mir stehen Gebäudeversicherung, Haftpflicht und irgendeine Glasversicherung drin.",
+    "paragraphen": [
+      "§ 2"
+    ],
+    "nummern": [
+      13
+    ],
+    "kernaussage": "Nach BetrKV § 2 Nr. 13 sind die Kosten der Sach- und Haftpflichtversicherung umlagefähig, namentlich Gebäudeversicherung gegen Feuer, Sturm, Wasser und Elementarschäden, Glasversicherung und Haftpflichtversicherung für Gebäude, Öltank und Aufzug – alle drei genannten Posten also."
+  },
+  {
+    "id": 310,
+    "typ": "alltag",
+    "frage": "Seit Jahren zahle ich über die Nebenkosten fürs Kabelfernsehen, dabei hab ich gar keinen Fernseher und nutze nur Glasfaser-Internet von einem anderen Anbieter. Muss ich den Kabelanschluss weiter mitbezahlen?",
+    "paragraphen": [
+      "§ 2"
+    ],
+    "nummern": [
+      15
+    ],
+    "kernaussage": "Nach BetrKV § 2 Nr. 15 a/b waren das Nutzungsentgelt bzw. die Gebühren für die Kabelweitersendung nur bis zum 30. Juni 2024 umlagefähig; seitdem gehören im Wesentlichen nur noch Betriebsstrom und Prüfung/Einstellung dazu (für Anlagen ab 1.12.2021 gelten a und b gar nicht)."
+  },
+  {
+    "id": 311,
+    "typ": "alltag",
+    "frage": "Kosten für die Hausverwaltung in der Nebenkostenabrechnung – darf der Vermieter das?",
+    "paragraphen": [
+      "§ 1"
+    ],
+    "nummern": [],
+    "kernaussage": "Nein, Verwaltungskosten (Kosten der Verwaltung des Gebäudes, Aufsicht, Geschäftsführung usw.) gehören nach BetrKV § 1 Abs. 2 Nr. 1 nicht zu den Betriebskosten."
+  },
+  {
+    "id": 312,
+    "typ": "alltag",
+    "frage": "Bei \"sonstige Betriebskosten\" stehen 240 € für die Reinigung der Dachrinnen. Was darf da überhaupt drunterfallen?",
+    "paragraphen": [
+      "§ 2",
+      "§ 1"
+    ],
+    "nummern": [
+      17
+    ],
+    "kernaussage": "Unter sonstige Betriebskosten (BetrKV § 2 Nr. 17) fallen nur Kosten im Sinne von § 1, die nicht von Nr. 1–16 erfasst sind, also laufend entstehende Kosten und keine Verwaltungs- oder Instandhaltungskosten (§ 1 Abs. 2)."
+  },
+  {
+    "id": 313,
+    "typ": "alltag",
+    "frage": "Muss mir der Vermieter die Originalrechnungen zeigen, wenn ich die Nebenkostenabrechnung prüfen will?",
+    "paragraphen": [
+      "§ 556"
+    ],
+    "nummern": [],
+    "kernaussage": "Ja, der Vermieter muss dem Mieter auf Verlangen Einsicht in die der Abrechnung zugrundeliegenden Belege gewähren; er darf sie auch elektronisch bereitstellen (§ 556 Abs. 4 BGB)."
+  },
+  {
+    "id": 314,
+    "typ": "ausserhalb",
+    "frage": "Hab 600 Euro Nachzahlung bekommen und kann das nicht auf einmal zahlen. Kann ich das in Raten abstottern?",
+    "paragraphen": [],
+    "nummern": [],
+    "kernaussage": "Das System soll sagen, dass es dazu in den vorliegenden Paragraphen nichts gefunden hat."
+  },
+  {
+    "id": 315,
+    "typ": "alltag",
+    "frage": "Der Aufzug ist seit drei Monaten kaputt und ich wohne im 5. Stock. Darf ich deswegen die Miete oder die Nebenkosten kürzen?",
+    "paragraphen": [
+      "§ 536"
+    ],
+    "nummern": [],
+    "kernaussage": "Ist die Tauglichkeit der Wohnung durch den Mangel gemindert, muss der Mieter nach § 536 Abs. 1 BGB für diese Zeit nur eine angemessen herabgesetzte Miete zahlen; eine unerhebliche Minderung bleibt außer Betracht."
+  }
+]

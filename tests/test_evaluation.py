@@ -88,7 +88,7 @@ def test_messe_suche_ueberspringt_fragen_ausserhalb_des_gesetzes():
     assert ergebnis["kennzahlen"]["alle"]["treffer@1"] == 1.0
 
 
-@pytest.mark.parametrize("datei", ["fragen.json", "holdout.json", "nebenkosten.json"])
+@pytest.mark.parametrize("datei", ["fragen.json", "holdout.json", "nebenkosten.json", "nebenkosten_2.json"])
 def test_fragenkatalog_ist_gueltig(datei):
     fragen = lade_fragen(EVALUATION_ORDNER / datei)
     assert len({f.id for f in fragen}) == len(fragen)
