@@ -1,0 +1,394 @@
+{
+  "zeitpunkt": "2026-09-30T15:37:29",
+  "einstellungen": {
+    "modell": "intfloat/multilingual-e5-base",
+    "max_woerter": 200,
+    "synonyme": null,
+    "umformulieren": false,
+    "beispielfragen": false,
+    "reranker": false,
+    "quellen": "alle",
+    "fragen": "nebenkosten.json",
+    "wiederholungen": 1
+  },
+  "kennzahlen": {
+    "alle": {
+      "treffer@1": 0.6,
+      "treffer@3": 0.7,
+      "treffer@5": 0.75,
+      "mrr": 0.6888690476190475
+    },
+    "alltag": {
+      "treffer@1": 0.6,
+      "treffer@3": 0.7,
+      "treffer@5": 0.75,
+      "mrr": 0.6888690476190475
+    }
+  },
+  "fragen": [
+    {
+      "id": 201,
+      "typ": "alltag",
+      "frage": "Mein Vermieter hat mir die Grundsteuer in die Nebenkostenabrechnung reingeschrieben – darf der das einfach so auf mich abwälzen?",
+      "erwartet": [
+        "§ 2"
+      ],
+      "rang": null,
+      "gefunden": [
+        "BGB § 556 Abs. 3–3a",
+        "BGB § 566d",
+        "BGB § 556a",
+        "BGB § 556g Abs. 1a",
+        "BGB § 556 Abs. 4–5"
+      ],
+      "anfrage": "Mein Vermieter hat mir die Grundsteuer in die Nebenkostenabrechnung reingeschrieben – darf der das einfach so auf mich abwälzen?",
+      "sekunden": 0.18
+    },
+    {
+      "id": 202,
+      "typ": "alltag",
+      "frage": "Wir haben einen Hausmeister, der auch mal kleinere Reparaturen macht. Muss ich den über die Nebenkosten mitbezahlen?",
+      "erwartet": [
+        "§ 2"
+      ],
+      "rang": 2,
+      "gefunden": [
+        "BGB § 556 Abs. 3–3a",
+        "BetrKV § 2 Nr. 11–14",
+        "BetrKV § 1",
+        "BetrKV § 2 Nr. 5–6",
+        "BGB § 556 Abs. 4–5"
+      ],
+      "anfrage": "Wir haben einen Hausmeister, der auch mal kleinere Reparaturen macht. Muss ich den über die Nebenkosten mitbezahlen?",
+      "sekunden": 0.161
+    },
+    {
+      "id": 203,
+      "typ": "alltag",
+      "frage": "Die Abrechnung für 2024 kam erst im Februar 2026. Muss ich die Nachzahlung von 380 Euro trotzdem noch zahlen?",
+      "erwartet": [
+        "§ 556"
+      ],
+      "rang": 1,
+      "gefunden": [
+        "BGB § 556 Abs. 3–3a",
+        "BGB § 560",
+        "BGB § 556b",
+        "BGB § 556e",
+        "BGB § 570"
+      ],
+      "anfrage": "Die Abrechnung für 2024 kam erst im Februar 2026. Muss ich die Nachzahlung von 380 Euro trotzdem noch zahlen?",
+      "sekunden": 0.162
+    },
+    {
+      "id": 204,
+      "typ": "alltag",
+      "frage": "Ich wohne im Erdgeschoss und nutze den Aufzug nie. Warum soll ich trotzdem für den Aufzug zahlen?",
+      "erwartet": [
+        "§ 2",
+        "§ 556a"
+      ],
+      "rang": 5,
+      "gefunden": [
+        "BGB § 556 Abs. 3–3a",
+        "BGB § 559 Abs. 3a",
+        "BGB § 559c Abs. 1–3",
+        "BGB § 569 Abs. 2a",
+        "BetrKV § 2 Nr. 7–10"
+      ],
+      "anfrage": "Ich wohne im Erdgeschoss und nutze den Aufzug nie. Warum soll ich trotzdem für den Aufzug zahlen?",
+      "sekunden": 0.156
+    },
+    {
+      "id": 205,
+      "typ": "alltag",
+      "frage": "Darf der Vermieter Verwaltungskosten auf die Mieter umlegen? Bei mir steht \"Verwaltungspauschale 15 €\" in der Abrechnung.",
+      "erwartet": [
+        "§ 1"
+      ],
+      "rang": 7,
+      "gefunden": [
+        "BGB § 560",
+        "BGB § 559c Abs. 1–3",
+        "BGB § 556a",
+        "BGB § 556 Abs. 4–5",
+        "BGB § 556c"
+      ],
+      "anfrage": "Darf der Vermieter Verwaltungskosten auf die Mieter umlegen? Bei mir steht \"Verwaltungspauschale 15 €\" in der Abrechnung.",
+      "sekunden": 0.175
+    },
+    {
+      "id": 206,
+      "typ": "alltag",
+      "frage": "Wie lange hab ich Zeit, um gegen meine Nebenkostenabrechnung Einspruch einzulegen?",
+      "erwartet": [
+        "§ 556"
+      ],
+      "rang": 1,
+      "gefunden": [
+        "BGB § 556 Abs. 3–3a",
+        "BGB § 556b",
+        "BGB § 569 Abs. 2a",
+        "BGB § 580a Abs. 1–3",
+        "BGB § 580"
+      ],
+      "anfrage": "Wie lange hab ich Zeit, um gegen meine Nebenkostenabrechnung Einspruch einzulegen?",
+      "sekunden": 0.145
+    },
+    {
+      "id": 207,
+      "typ": "alltag",
+      "frage": "Kann ich verlangen, die Rechnungen und Belege zur Nebenkostenabrechnung zu sehen, bevor ich zahle?",
+      "erwartet": [
+        "§ 556"
+      ],
+      "rang": 1,
+      "gefunden": [
+        "BGB § 556 Abs. 4–5",
+        "BGB § 556 Abs. 3–3a",
+        "BetrKV § 2 Nr. 15–16",
+        "BetrKV § 2 Nr. 5–6",
+        "BetrKV § 2 Nr. 7–10"
+      ],
+      "anfrage": "Kann ich verlangen, die Rechnungen und Belege zur Nebenkostenabrechnung zu sehen, bevor ich zahle?",
+      "sekunden": 0.155
+    },
+    {
+      "id": 208,
+      "typ": "alltag",
+      "frage": "Nach der letzten Abrechnung will mein Vermieter jetzt 60 Euro mehr Vorauszahlung im Monat. Darf der das einfach?",
+      "erwartet": [
+        "§ 560"
+      ],
+      "rang": 2,
+      "gefunden": [
+        "BGB § 556 Abs. 3–3a",
+        "BGB § 560",
+        "BGB § 559c Abs. 1–3",
+        "BGB § 556e",
+        "BGB § 555c"
+      ],
+      "anfrage": "Nach der letzten Abrechnung will mein Vermieter jetzt 60 Euro mehr Vorauszahlung im Monat. Darf der das einfach?",
+      "sekunden": 0.161
+    },
+    {
+      "id": 209,
+      "typ": "alltag",
+      "frage": "Unser Garten wird von einer Firma gepflegt, nutzen dürfen wir Mieter ihn aber gar nicht. Muss ich die Gartenpflege trotzdem zahlen?",
+      "erwartet": [
+        "§ 2"
+      ],
+      "rang": 1,
+      "gefunden": [
+        "BetrKV § 2 Nr. 7–10",
+        "BGB § 556 Abs. 3–3a",
+        "BGB § 578 Abs. 3",
+        "BetrKV § 1",
+        "BetrKV § 2 Nr. 11–14"
+      ],
+      "anfrage": "Unser Garten wird von einer Firma gepflegt, nutzen dürfen wir Mieter ihn aber gar nicht. Muss ich die Gartenpflege trotzdem zahlen?",
+      "sekunden": 0.164
+    },
+    {
+      "id": 210,
+      "typ": "alltag",
+      "frage": "Welche Versicherungen darf der Vermieter in die Nebenkosten packen? Auch seine Haftpflicht?",
+      "erwartet": [
+        "§ 2"
+      ],
+      "rang": 1,
+      "gefunden": [
+        "BetrKV § 2 Nr. 11–14",
+        "BGB § 563b",
+        "BGB § 551",
+        "BGB § 562c",
+        "BGB § 556 Abs. 3–3a"
+      ],
+      "anfrage": "Welche Versicherungen darf der Vermieter in die Nebenkosten packen? Auch seine Haftpflicht?",
+      "sekunden": 0.15
+    },
+    {
+      "id": 211,
+      "typ": "alltag",
+      "frage": "Wir zahlen über die Nebenkosten noch für Kabelfernsehen, obwohl ich nur Internet-Streaming nutze. Geht das überhaupt noch?",
+      "erwartet": [
+        "§ 2"
+      ],
+      "rang": 1,
+      "gefunden": [
+        "BetrKV § 2 Nr. 15–16",
+        "BGB § 556 Abs. 3–3a",
+        "BGB § 570",
+        "BGB § 559 Abs. 1–3",
+        "BGB § 541"
+      ],
+      "anfrage": "Wir zahlen über die Nebenkosten noch für Kabelfernsehen, obwohl ich nur Internet-Streaming nutze. Geht das überhaupt noch?",
+      "sekunden": 0.17
+    },
+    {
+      "id": 212,
+      "typ": "alltag",
+      "frage": "Ist der Schornsteinfeger Teil der Nebenkosten?",
+      "erwartet": [
+        "§ 2"
+      ],
+      "rang": 1,
+      "gefunden": [
+        "BetrKV § 2 Nr. 11–14",
+        "BGB § 556 Abs. 3–3a",
+        "BetrKV § 2 Nr. 7–10",
+        "BetrKV § 1",
+        "BetrKV § 2 Nr. 4"
+      ],
+      "anfrage": "Ist der Schornsteinfeger Teil der Nebenkosten?",
+      "sekunden": 0.131
+    },
+    {
+      "id": 213,
+      "typ": "alltag",
+      "frage": "Im Keller war ein Wasserrohrbruch, die Reparatur hat der Vermieter auf alle Mieter in der Nebenkostenabrechnung verteilt. Ist das erlaubt?",
+      "erwartet": [
+        "§ 1"
+      ],
+      "rang": 8,
+      "gefunden": [
+        "BGB § 556 Abs. 3–3a",
+        "BetrKV § 2 Nr. 11–14",
+        "BGB § 556a",
+        "BGB § 556c",
+        "BetrKV § 2 Nr. 15–16"
+      ],
+      "anfrage": "Im Keller war ein Wasserrohrbruch, die Reparatur hat der Vermieter auf alle Mieter in der Nebenkostenabrechnung verteilt. Ist das erlaubt?",
+      "sekunden": 0.166
+    },
+    {
+      "id": 214,
+      "typ": "alltag",
+      "frage": "Nach welchem Schlüssel werden die Nebenkosten verteilt, wenn im Mietvertrag nichts dazu steht? Nach Quadratmetern oder nach Personen?",
+      "erwartet": [
+        "§ 556a"
+      ],
+      "rang": 1,
+      "gefunden": [
+        "BGB § 556a",
+        "BGB § 563 Abs. 1–4",
+        "BGB § 563b",
+        "BGB § 551",
+        "BGB § 556 Abs. 3–3a"
+      ],
+      "anfrage": "Nach welchem Schlüssel werden die Nebenkosten verteilt, wenn im Mietvertrag nichts dazu steht? Nach Quadratmetern oder nach Personen?",
+      "sekunden": 0.17
+    },
+    {
+      "id": 215,
+      "typ": "alltag",
+      "frage": "Ich hab im Mietvertrag eine Nebenkostenpauschale von 150 Euro. Kann der Vermieter trotzdem eine Nachzahlung verlangen?",
+      "erwartet": [
+        "§ 556",
+        "§ 560"
+      ],
+      "rang": 1,
+      "gefunden": [
+        "BGB § 560",
+        "BGB § 556 Abs. 3–3a",
+        "BGB § 546a",
+        "BGB § 574c",
+        "BGB § 546"
+      ],
+      "anfrage": "Ich hab im Mietvertrag eine Nebenkostenpauschale von 150 Euro. Kann der Vermieter trotzdem eine Nachzahlung verlangen?",
+      "sekunden": 0.158
+    },
+    {
+      "id": 216,
+      "typ": "alltag",
+      "frage": "Als Vermieter: Ich habe Wasserzähler in allen Wohnungen einbauen lassen. Darf ich das Wasser jetzt nach Verbrauch abrechnen, obwohl im Vertrag Fläche steht?",
+      "erwartet": [
+        "§ 556a"
+      ],
+      "rang": 1,
+      "gefunden": [
+        "BGB § 556a",
+        "BGB § 558a",
+        "BetrKV § 2 Nr. 5–6",
+        "BetrKV § 2 Nr. 1–3",
+        "BGB § 556c"
+      ],
+      "anfrage": "Als Vermieter: Ich habe Wasserzähler in allen Wohnungen einbauen lassen. Darf ich das Wasser jetzt nach Verbrauch abrechnen, obwohl im Vertrag Fläche steht?",
+      "sekunden": 0.179
+    },
+    {
+      "id": 217,
+      "typ": "alltag",
+      "frage": "Der Vermieter hat die Hausreinigung jetzt an eine teure externe Firma vergeben statt an den Hausmeister. Muss ich die höheren Kosten einfach hinnehmen?",
+      "erwartet": [
+        "§ 556",
+        "§ 2"
+      ],
+      "rang": 6,
+      "gefunden": [
+        "BGB § 556c",
+        "BetrKV § 2 Nr. 11–14",
+        "BGB § 556a",
+        "BetrKV § 2 Nr. 5–6",
+        "BGB § 539"
+      ],
+      "anfrage": "Der Vermieter hat die Hausreinigung jetzt an eine teure externe Firma vergeben statt an den Hausmeister. Muss ich die höheren Kosten einfach hinnehmen?",
+      "sekunden": 0.167
+    },
+    {
+      "id": 218,
+      "typ": "alltag",
+      "frage": "Sind die Kosten für die Müllabfuhr umlagefähig, und was ist mit Sperrmüll?",
+      "erwartet": [
+        "§ 2"
+      ],
+      "rang": 1,
+      "gefunden": [
+        "BetrKV § 2 Nr. 7–10",
+        "BGB § 559a",
+        "BGB § 559 Abs. 1–3",
+        "BGB § 556 Abs. 3–3a",
+        "BGB § 560"
+      ],
+      "anfrage": "Sind die Kosten für die Müllabfuhr umlagefähig, und was ist mit Sperrmüll?",
+      "sekunden": 0.146
+    },
+    {
+      "id": 219,
+      "typ": "alltag",
+      "frage": "Der Vermieter hat die Heizung auf Wärmelieferung durch einen Contractor umgestellt, und jetzt zahlen wir deutlich mehr. Darf er das?",
+      "erwartet": [
+        "§ 556c"
+      ],
+      "rang": 1,
+      "gefunden": [
+        "BGB § 556c",
+        "BGB § 559f Abs. 2",
+        "BGB § 559c Abs. 1–3",
+        "BGB § 559 Abs. 4–6",
+        "BGB § 559f Abs. 1"
+      ],
+      "anfrage": "Der Vermieter hat die Heizung auf Wärmelieferung durch einen Contractor umgestellt, und jetzt zahlen wir deutlich mehr. Darf er das?",
+      "sekunden": 0.163
+    },
+    {
+      "id": 220,
+      "typ": "alltag",
+      "frage": "Kann mein Vermieter eine Klausel in den Mietvertrag schreiben, dass ich die Abrechnung schon nach zwei Monaten nicht mehr anfechten darf?",
+      "erwartet": [
+        "§ 556"
+      ],
+      "rang": 7,
+      "gefunden": [
+        "BGB § 556b",
+        "BGB § 543 Abs. 2",
+        "BGB § 556g Abs. 2–4",
+        "BGB § 556g Abs. 1a",
+        "BGB § 557a"
+      ],
+      "anfrage": "Kann mein Vermieter eine Klausel in den Mietvertrag schreiben, dass ich die Abrechnung schon nach zwei Monaten nicht mehr anfechten darf?",
+      "sekunden": 0.169
+    }
+  ],
+  "sekunden_median": 0.163
+}

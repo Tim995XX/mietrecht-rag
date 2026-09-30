@@ -12,7 +12,7 @@ import argparse
 import json
 import re
 import time
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from datetime import datetime
 from pathlib import Path
 
@@ -33,6 +33,9 @@ FRAGEN_DATEI = EVALUATION_ORDNER / "fragen.json"
 ERGEBNIS_ORDNER = EVALUATION_ORDNER / "ergebnisse"
 UMFORMULIER_ORDNER = ERGEBNIS_ORDNER / "umformulierungen"  # je Lauf dieselben für alle Varianten
 
+# "BetrKV § 2 Nr. 11–14" → {11, 12, 13, 14}; "BetrKV § 2 Nr. 17" → {17}
+NUMMERN = re.compile(r"Nr\.\s*(\d+)(?:–(\d+))?")
+QUELLEN = ("bgb", "alle")  # nur BGB-Mietrecht (wie alle Messungen bis 2026-09-30) oder BGB + BetrKV
 TYPEN = ("alltag", "fachlich")  # Fragen vom Typ "ausserhalb" haben keinen richtigen Paragraphen
 SUCHTIEFE = 10
 
@@ -59,17 +62,36 @@ class Frage:
     frage: str
     paragraphen: list[str]
     kernaussage: str
+    # Nur für BetrKV § 2: die Nummer(n) der Aufzählung, in der die Antwort steht. § 2 ist in
+    # 7 Abschnitte geteilt, der Paragraph allein sagt also nicht, ob der richtige gefunden wurde.
+    nummern: list[int] = field(default_factory=list)
 
 
 def lade_fragen(datei: Path = FRAGEN_DATEI) -> list[Frage]:
     return [Frage(**eintrag) for eintrag in json.loads(datei.read_text(encoding="utf-8"))]
 
 
+def nummern_in(quelle: str) -> set[int] | None:
+    """Die Nummern, die ein Abschnitt umfasst, oder None, wenn er nicht nach Nummern geteilt ist."""
+    treffer = NUMMERN.search(quelle)
+    if treffer is None:
+        return None
+    erste = int(treffer.group(1))
+    return set(range(erste, int(treffer.group(2) or erste) + 1))
+
+
 def rang(frage: Frage, quellen: list[str]) -> int | None:
-    """Auf welchem Platz (ab 1) steht der erste Abschnitt aus einem richtigen Paragraphen?"""
+    """Auf welchem Platz (ab 1) steht der erste Abschnitt aus einem richtigen Paragraphen?
+
+    Nennt die Frage Nummern, muss ein nach Nummern geteilter Abschnitt eine davon enthalten.
+    """
     for platz, quelle in enumerate(quellen, start=1):
-        if set(paragraphen_in(quelle)) & set(frage.paragraphen):
-            return platz
+        if not set(paragraphen_in(quelle)) & set(frage.paragraphen):
+            continue
+        bereich = nummern_in(quelle)
+        if frage.nummern and bereich is not None and not bereich & set(frage.nummern):
+            continue
+        return platz
     return None
 
 
@@ -198,14 +220,15 @@ def _lade_suche(varianten: dict) -> Suche:
     """Baut die Suche mit den gewählten Bausteinen (Synonyme, Umformulieren, Beispielfragen)."""
     from rag_projekt.anreicherung import Umformulierer, lade_beispielfragen
     from rag_projekt.llm import lade_sprachmodell
-    from rag_projekt.loader.gesetz import lade_mietrecht
+    from rag_projekt.loader.gesetz import lade_alle_quellen, lade_mietrecht
     from rag_projekt.zerlegen import zerlege
 
     umformulierer = None
     if varianten["umformulieren"]:
         umformulierer = Umformulierer(lade_sprachmodell(), UMFORMULIER_ORDNER)
     beispielfragen = lade_beispielfragen() if varianten["beispielfragen"] else None
-    return Suche(zerlege(lade_mietrecht()), synonyme=varianten["synonyme"],
+    dokumente = lade_alle_quellen() if varianten["quellen"] == "alle" else lade_mietrecht()
+    return Suche(zerlege(dokumente), synonyme=varianten["synonyme"],
                  umformulierer=umformulierer, beispielfragen=beispielfragen,
                  reranker=RERANKER if varianten["reranker"] else None)
 
@@ -304,11 +327,14 @@ if __name__ == "__main__":
     parser.add_argument("--umformulieren", action="store_true", help="Frage vom Sprachmodell umformulieren lassen")
     parser.add_argument("--beispielfragen", action="store_true", help="Beispielfragen je Abschnitt mit durchsuchen")
     parser.add_argument("--reranker", action="store_true", help=f"Top {KANDIDATEN} mit {RERANKER} neu sortieren")
+    parser.add_argument("--quellen", choices=QUELLEN, default="bgb",
+                        help="bgb: nur BGB-Mietrecht (Standard, wie alle bisherigen Messungen); alle: BGB + BetrKV")
     parser.add_argument("--wiederholungen", type=int, default=1, help="nur suche: N Läufe, Mittelwert und Spannweite")
     argumente = parser.parse_args()
     fragen_datei = argumente.fragen.resolve()
     varianten = {"synonyme": argumente.synonyme, "umformulieren": argumente.umformulieren,
-                 "beispielfragen": argumente.beispielfragen, "reranker": argumente.reranker}
+                 "beispielfragen": argumente.beispielfragen, "reranker": argumente.reranker,
+                 "quellen": argumente.quellen}
     if argumente.art == "suche":
         main_suche(varianten, fragen_datei, argumente.wiederholungen)
     else:

@@ -6,6 +6,7 @@ import requests
 from rag_projekt.antwort import Antwort
 from rag_projekt.dokument import Dokument
 from rag_projekt.evaluation import (
+    EVALUATION_ORDNER,
     Frage,
     bewerte_antwort,
     kennzahlen,
@@ -14,6 +15,7 @@ from rag_projekt.evaluation import (
     lies_json,
     messe_antworten,
     messe_suche,
+    nummern_in,
     paragraphen_in,
     pruefe,
     rang,
@@ -49,6 +51,21 @@ def test_rang_akzeptiert_jeden_erwarteten_paragraphen():
     assert rang(_frage(["§ 540", "§ 553"]), ["BGB § 1", "BGB § 553"]) == 2
 
 
+def test_nummern_in():
+    assert nummern_in("BetrKV § 2 Nr. 11–14") == {11, 12, 13, 14}
+    assert nummern_in("BetrKV § 2 Nr. 17") == {17}
+    assert nummern_in("BGB § 556 Abs. 3–3a") is None
+
+
+def test_rang_prueft_nummern_der_betrkv():
+    hauswart = Frage(id=1, typ="alltag", frage="?", paragraphen=["§ 2"], kernaussage="", nummern=[14])
+    quellen = ["BetrKV § 2 Nr. 4", "BetrKV § 1", "BetrKV § 2 Nr. 11–14"]
+    assert rang(hauswart, quellen) == 3
+    # Ohne Nummern zählt wie bisher jeder Abschnitt des Paragraphen
+    ohne = Frage(id=2, typ="alltag", frage="?", paragraphen=["§ 2"], kernaussage="")
+    assert rang(ohne, quellen) == 1
+
+
 def test_kennzahlen():
     werte = kennzahlen([1, 2, 4, None])
     assert werte["treffer@1"] == 0.25
@@ -71,13 +88,16 @@ def test_messe_suche_ueberspringt_fragen_ausserhalb_des_gesetzes():
     assert ergebnis["kennzahlen"]["alle"]["treffer@1"] == 1.0
 
 
-def test_fragenkatalog_ist_gueltig():
-    fragen = lade_fragen()
+@pytest.mark.parametrize("datei", ["fragen.json", "holdout.json", "nebenkosten.json"])
+def test_fragenkatalog_ist_gueltig(datei):
+    fragen = lade_fragen(EVALUATION_ORDNER / datei)
     assert len({f.id for f in fragen}) == len(fragen)
     for f in fragen:
         assert f.typ in ("alltag", "fachlich", "ausserhalb")
         assert (f.paragraphen == []) == (f.typ == "ausserhalb")
         assert all(paragraphen_in(p) == [p] for p in f.paragraphen)
+        # Nummern gibt es nur bei BetrKV § 2 (im BGB-Mietrecht kommt kein § 2 vor)
+        assert not f.nummern or "§ 2" in f.paragraphen
 
 
 # --- Antworten ---------------------------------------------------------------

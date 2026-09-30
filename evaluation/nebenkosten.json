@@ -1,0 +1,255 @@
+[
+ {
+  "id": 201,
+  "typ": "alltag",
+  "frage": "Mein Vermieter hat mir die Grundsteuer in die Nebenkostenabrechnung reingeschrieben – darf der das einfach so auf mich abwälzen?",
+  "paragraphen": [
+   "§ 2"
+  ],
+  "nummern": [
+   1
+  ],
+  "kernaussage": "Ja, sofern Betriebskosten vereinbart sind: Nach BetrKV § 2 Nr. 1 gehören die laufenden öffentlichen Lasten des Grundstücks, namentlich die Grundsteuer, zu den Betriebskosten."
+ },
+ {
+  "id": 202,
+  "typ": "alltag",
+  "frage": "Wir haben einen Hausmeister, der auch mal kleinere Reparaturen macht. Muss ich den über die Nebenkosten mitbezahlen?",
+  "paragraphen": [
+   "§ 2"
+  ],
+  "nummern": [
+   14
+  ],
+  "kernaussage": "Nach BetrKV § 2 Nr. 14 sind die Hauswartkosten umlagefähig, aber nicht, soweit sie Instandhaltung, Instandsetzung, Erneuerung, Schönheitsreparaturen oder Hausverwaltung betreffen; der Anteil für Reparaturen muss herausgerechnet werden."
+ },
+ {
+  "id": 203,
+  "typ": "alltag",
+  "frage": "Die Abrechnung für 2024 kam erst im Februar 2026. Muss ich die Nachzahlung von 380 Euro trotzdem noch zahlen?",
+  "paragraphen": [
+   "§ 556"
+  ],
+  "nummern": [],
+  "kernaussage": "Nach § 556 Abs. 3 BGB muss die Abrechnung spätestens bis zum Ablauf des zwölften Monats nach Ende des Abrechnungszeitraums (hier Ende 2025) beim Mieter sein; danach ist eine Nachforderung ausgeschlossen, es sei denn, der Vermieter hat die Verspätung nicht zu vertreten."
+ },
+ {
+  "id": 204,
+  "typ": "alltag",
+  "frage": "Ich wohne im Erdgeschoss und nutze den Aufzug nie. Warum soll ich trotzdem für den Aufzug zahlen?",
+  "paragraphen": [
+   "§ 2",
+   "§ 556a"
+  ],
+  "nummern": [
+   7
+  ],
+  "kernaussage": "Die Kosten des Aufzugsbetriebs sind nach BetrKV § 2 Nr. 7 Betriebskosten; sie werden, wenn nichts anderes vereinbart ist, nach § 556a Abs. 1 BGB nach dem Anteil der Wohnfläche umgelegt, eine Ausnahme für das Erdgeschoss sieht der Text nicht vor."
+ },
+ {
+  "id": 205,
+  "typ": "alltag",
+  "frage": "Darf der Vermieter Verwaltungskosten auf die Mieter umlegen? Bei mir steht \"Verwaltungspauschale 15 €\" in der Abrechnung.",
+  "paragraphen": [
+   "§ 1"
+  ],
+  "nummern": [],
+  "kernaussage": "Nein: Nach BetrKV § 1 Abs. 2 Nr. 1 gehören Verwaltungskosten (u. a. Kosten der Verwaltungsarbeitskräfte und -einrichtungen, der Aufsicht, der Geschäftsführung) nicht zu den Betriebskosten."
+ },
+ {
+  "id": 206,
+  "typ": "alltag",
+  "frage": "Wie lange hab ich Zeit, um gegen meine Nebenkostenabrechnung Einspruch einzulegen?",
+  "paragraphen": [
+   "§ 556"
+  ],
+  "nummern": [],
+  "kernaussage": "Nach § 556 Abs. 3 BGB muss der Mieter Einwendungen spätestens bis zum Ablauf des zwölften Monats nach Zugang der Abrechnung mitteilen; danach sind sie ausgeschlossen, es sei denn, er hat die Verspätung nicht zu vertreten."
+ },
+ {
+  "id": 207,
+  "typ": "alltag",
+  "frage": "Kann ich verlangen, die Rechnungen und Belege zur Nebenkostenabrechnung zu sehen, bevor ich zahle?",
+  "paragraphen": [
+   "§ 556"
+  ],
+  "nummern": [],
+  "kernaussage": "Ja: Nach § 556 Abs. 4 BGB hat der Vermieter dem Mieter auf Verlangen Einsicht in die der Abrechnung zugrunde liegenden Belege zu gewähren; er darf sie elektronisch bereitstellen."
+ },
+ {
+  "id": 208,
+  "typ": "alltag",
+  "frage": "Nach der letzten Abrechnung will mein Vermieter jetzt 60 Euro mehr Vorauszahlung im Monat. Darf der das einfach?",
+  "paragraphen": [
+   "§ 560"
+  ],
+  "nummern": [],
+  "kernaussage": "Nach § 560 Abs. 4 BGB kann bei vereinbarten Vorauszahlungen jede Vertragspartei nach einer Abrechnung durch Erklärung in Textform eine Anpassung auf eine angemessene Höhe vornehmen; die Erhöhung muss also angemessen sein."
+ },
+ {
+  "id": 209,
+  "typ": "alltag",
+  "frage": "Unser Garten wird von einer Firma gepflegt, nutzen dürfen wir Mieter ihn aber gar nicht. Muss ich die Gartenpflege trotzdem zahlen?",
+  "paragraphen": [
+   "§ 2"
+  ],
+  "nummern": [
+   10
+  ],
+  "kernaussage": "Nach BetrKV § 2 Nr. 10 gehören die Kosten der Gartenpflege (Pflege gärtnerisch angelegter Flächen, Spielplätze, Zugänge und Zufahrten) zu den Betriebskosten; eine Einschränkung nach Nutzbarkeit für die Mieter enthält der Text nicht."
+ },
+ {
+  "id": 210,
+  "typ": "alltag",
+  "frage": "Welche Versicherungen darf der Vermieter in die Nebenkosten packen? Auch seine Haftpflicht?",
+  "paragraphen": [
+   "§ 2"
+  ],
+  "nummern": [
+   13
+  ],
+  "kernaussage": "Nach BetrKV § 2 Nr. 13 sind die Kosten der Sach- und Haftpflichtversicherung umlagefähig, namentlich Gebäudeversicherung gegen Feuer, Sturm, Wasser und Elementarschäden, Glasversicherung sowie die Haftpflichtversicherung für Gebäude, Öltank und Aufzug."
+ },
+ {
+  "id": 211,
+  "typ": "alltag",
+  "frage": "Wir zahlen über die Nebenkosten noch für Kabelfernsehen, obwohl ich nur Internet-Streaming nutze. Geht das überhaupt noch?",
+  "paragraphen": [
+   "§ 2"
+  ],
+  "nummern": [
+   15
+  ],
+  "kernaussage": "Nach BetrKV § 2 Nr. 15 a und b konnten Nutzungsentgelte bzw. Kabelweitersendungsgebühren nur bis zum 30. Juni 2024 umgelegt werden; danach bleiben im Wesentlichen nur Betriebsstrom und Prüfkosten der Anlage umlagefähig."
+ },
+ {
+  "id": 212,
+  "typ": "alltag",
+  "frage": "Ist der Schornsteinfeger Teil der Nebenkosten?",
+  "paragraphen": [
+   "§ 2"
+  ],
+  "nummern": [
+   12
+  ],
+  "kernaussage": "Ja: Nach BetrKV § 2 Nr. 12 gehören die Kosten der Schornsteinreinigung (Kehrgebühren nach der Gebührenordnung) zu den Betriebskosten, soweit nicht schon bei der Heizung (Nr. 4 a) berücksichtigt."
+ },
+ {
+  "id": 213,
+  "typ": "alltag",
+  "frage": "Im Keller war ein Wasserrohrbruch, die Reparatur hat der Vermieter auf alle Mieter in der Nebenkostenabrechnung verteilt. Ist das erlaubt?",
+  "paragraphen": [
+   "§ 1"
+  ],
+  "nummern": [],
+  "kernaussage": "Nein: Nach BetrKV § 1 Abs. 2 Nr. 2 gehören Instandhaltungs- und Instandsetzungskosten zur Beseitigung von Mängeln nicht zu den Betriebskosten."
+ },
+ {
+  "id": 214,
+  "typ": "alltag",
+  "frage": "Nach welchem Schlüssel werden die Nebenkosten verteilt, wenn im Mietvertrag nichts dazu steht? Nach Quadratmetern oder nach Personen?",
+  "paragraphen": [
+   "§ 556a"
+  ],
+  "nummern": [],
+  "kernaussage": "Nach § 556a Abs. 1 BGB werden die Betriebskosten, wenn nichts anderes vereinbart ist, nach dem Anteil der Wohnfläche umgelegt; verbrauchs- oder verursachungsabhängig erfasste Kosten nach einem Maßstab, der dem Verbrauch bzw. der Verursachung Rechnung trägt."
+ },
+ {
+  "id": 215,
+  "typ": "alltag",
+  "frage": "Ich hab im Mietvertrag eine Nebenkostenpauschale von 150 Euro. Kann der Vermieter trotzdem eine Nachzahlung verlangen?",
+  "paragraphen": [
+   "§ 556",
+   "§ 560"
+  ],
+  "nummern": [],
+  "kernaussage": "Abzurechnen ist nach § 556 Abs. 3 BGB nur über Vorauszahlungen, bei einer Pauschale gibt es also keine Nachzahlung; nach § 560 Abs. 1 BGB kann der Vermieter Erhöhungen der Betriebskosten nur umlegen, wenn dies im Mietvertrag vereinbart ist, durch Erklärung in Textform mit Angabe und Erläuterung des Grundes."
+ },
+ {
+  "id": 216,
+  "typ": "alltag",
+  "frage": "Als Vermieter: Ich habe Wasserzähler in allen Wohnungen einbauen lassen. Darf ich das Wasser jetzt nach Verbrauch abrechnen, obwohl im Vertrag Fläche steht?",
+  "paragraphen": [
+   "§ 556a"
+  ],
+  "nummern": [],
+  "kernaussage": "Ja: Nach § 556a Abs. 2 BGB kann der Vermieter durch Erklärung in Textform bestimmen, dass künftig nach erfasstem Verbrauch umgelegt wird; die Erklärung ist nur vor Beginn eines Abrechnungszeitraums zulässig."
+ },
+ {
+  "id": 217,
+  "typ": "alltag",
+  "frage": "Der Vermieter hat die Hausreinigung jetzt an eine teure externe Firma vergeben statt an den Hausmeister. Muss ich die höheren Kosten einfach hinnehmen?",
+  "paragraphen": [
+   "§ 556",
+   "§ 2"
+  ],
+  "nummern": [
+   9
+  ],
+  "kernaussage": "Gebäudereinigung ist nach BetrKV § 2 Nr. 9 umlagefähig, aber nach § 556 Abs. 3 Satz 1 BGB ist bei der Abrechnung der Grundsatz der Wirtschaftlichkeit zu beachten; unwirtschaftlich hohe Kosten muss der Mieter nicht ohne Weiteres tragen."
+ },
+ {
+  "id": 218,
+  "typ": "alltag",
+  "frage": "Sind die Kosten für die Müllabfuhr umlagefähig, und was ist mit Sperrmüll?",
+  "paragraphen": [
+   "§ 2"
+  ],
+  "nummern": [
+   8
+  ],
+  "kernaussage": "Nach BetrKV § 2 Nr. 8 gehören die Kosten der Müllbeseitigung (Müllabfuhrgebühren, entsprechende nicht öffentliche Maßnahmen, Müllschlucker, Müllmengenerfassung) zu den Betriebskosten; Sperrmüll wird dort nicht ausdrücklich genannt."
+ },
+ {
+  "id": 219,
+  "typ": "alltag",
+  "frage": "Der Vermieter hat die Heizung auf Wärmelieferung durch einen Contractor umgestellt, und jetzt zahlen wir deutlich mehr. Darf er das?",
+  "paragraphen": [
+   "§ 556c"
+  ],
+  "nummern": [],
+  "kernaussage": "Nach § 556c BGB muss der Mieter die Wärmelieferkosten nur tragen, wenn die Wärme mit verbesserter Effizienz geliefert wird und die Kosten die bisherigen Kosten der Eigenversorgung nicht übersteigen; die Umstellung ist spätestens drei Monate vorher in Textform anzukündigen."
+ },
+ {
+  "id": 220,
+  "typ": "alltag",
+  "frage": "Kann mein Vermieter eine Klausel in den Mietvertrag schreiben, dass ich die Abrechnung schon nach zwei Monaten nicht mehr anfechten darf?",
+  "paragraphen": [
+   "§ 556"
+  ],
+  "nummern": [],
+  "kernaussage": "Nein: Nach § 556 Abs. 5 BGB ist eine zum Nachteil des Mieters von Abs. 3 abweichende Vereinbarung unwirksam; es bleibt bei der Einwendungsfrist von zwölf Monaten nach Zugang der Abrechnung."
+ },
+ {
+  "id": 221,
+  "typ": "ausserhalb",
+  "frage": "Wie viel Prozent der Heizkosten müssen nach Verbrauch abgerechnet werden und wie viel nach Fläche?",
+  "paragraphen": [],
+  "nummern": [],
+  "kernaussage": "Das System soll sagen, dass es dazu in den vorliegenden Paragraphen nichts gefunden hat."
+ },
+ {
+  "id": 222,
+  "typ": "ausserhalb",
+  "frage": "Muss ich als Mieter die CO2-Kosten für die Heizung komplett alleine bezahlen?",
+  "paragraphen": [],
+  "nummern": [],
+  "kernaussage": "Das System soll sagen, dass es dazu in den vorliegenden Paragraphen nichts gefunden hat."
+ },
+ {
+  "id": 223,
+  "typ": "ausserhalb",
+  "frage": "Mein Vermieter hat Rauchmelder gemietet und legt die Miete dafür auf uns um. Ist das okay?",
+  "paragraphen": [],
+  "nummern": [],
+  "kernaussage": "Das System soll sagen, dass es dazu in den vorliegenden Paragraphen nichts gefunden hat."
+ },
+ {
+  "id": 224,
+  "typ": "ausserhalb",
+  "frage": "Übernimmt das Jobcenter oder das Wohngeld meine Nebenkostennachzahlung?",
+  "paragraphen": [],
+  "nummern": [],
+  "kernaussage": "Das System soll sagen, dass es dazu in den vorliegenden Paragraphen nichts gefunden hat."
+ }
+]

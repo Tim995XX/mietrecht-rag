@@ -222,7 +222,21 @@ Fehleranalyse aus Etappe 3 (Ursache → Lösung):
   - Beispielfragen für die 8 neuen Abschnitte erzeugt (gpt-oss-120b, Prompt um „oder Betriebskostenverordnung“ ergänzt). **Von Hand bereinigt:** Bei Nr. 17 („sonstige Betriebskosten“) nannten 5 von 8 Fragen Kosten, die ausdrücklich in anderen Nummern stehen (Treppenhaus, Garten, Flurlicht, Versicherung, Heizungsprüfung), 2 lasen den Stichtag 1.12.2021 falsch (gilt nur für Nr. 15). Nur die Sondermüll-Frage behalten, sonst würden diese Fragen auf Nr. 17 statt auf die richtige Nummer lenken
   - Stichprobe Suche (ohne Groq): „Muss ich den Hausmeister bezahlen?“ → BetrKV § 2 Nr. 11–14 auf Platz 1 (vorher nichts Passendes); Kaution unverändert
   - **Bekannte Schwäche:** Holdout-Frage 103 (Grundsteuer, lange Formulierung): „BetrKV § 2 Nr. 1–3“ über die Beispielfrage Platz 1 (0,971), über den Text nur Platz 28 (Text handelt größtenteils von Wasser) → RRF gesamt Platz 8. Kurz gefragt („Muss ich Grundsteuer zahlen?“) Platz 1. Nicht nachgestellt, weil 103 zum Holdout gehört
-  - [ ] Eigene Testfragen zu Nebenkosten (von einem frischen Subagenten, ohne Blick auf die Beispielfragen) und Messung BGB gegen BGB + BetrKV; dabei Holdout-Fragen 103/104 neu bewerten, denn 103 ist mit BetrKV nicht mehr „außerhalb der Daten“
+  - [x] **Eigene Testfragen zu Nebenkosten** (2026-09-30): `evaluation/nebenkosten.json`, 24 Fragen (20 Alltag, 4 außerhalb), geschrieben von einem **frischen Subagenten**, der nur den Gesetzestext (BGB §§ 556–556c, 560, BetrKV) sah, nicht Beispielfragen, Synonymliste, Plan oder Code. Erst Fragen formuliert (Entwurf mit 28, davon 4 vor dem Lesen gestrichen), dann zugeordnet, danach nichts geändert. Zuordnungen von Claude am Gesetzestext geprüft, alle übernommen
+    - Neues Feld `nummern` (nur BetrKV § 2): `rang()` zählt einen nach Nummern geteilten Abschnitt nur, wenn er eine der erwarteten Nummern enthält (§ 2 ist in 7 Abschnitte geteilt, der Paragraph allein wäre zu großzügig). BGB-Fragen werden wie bisher nur am Paragraphen geprüft
+    - Mess-Skript: `--quellen bgb|alle` (Standard `bgb` = bisheriges Verhalten, wird in den Einstellungen gespeichert). Gegenprobe Katalog mit D und `bgb`: unverändert 0,82 / 0,67
+  - **Ergebnis Suche, Nebenkosten (20 Fragen)**, Treffer@5 / MRR:
+
+    | Quellen | ohne Beispielfragen | mit Beispielfragen (D) |
+    |---|---|---|
+    | nur BGB | – | 0,45 / 0,46 |
+    | BGB + BetrKV | 0,75 / 0,69 | **0,85 / 0,78** |
+    - **Die BetrKV bringt +8 Fragen** (9 → 17 von 20), die Beispielfragen zusätzlich +2
+    - Weiter verfehlt: **201 Grundsteuer** (in keiner Variante unter 10), 205 Verwaltungskosten (Platz 7, § 1 Abs. 2), 217 teure Reinigungsfirma (nicht unter 10; erwartet § 556 Wirtschaftlichkeit oder § 2 Nr. 9)
+    - **Ursache 201, gleich wie Holdout 103:** „BetrKV § 2 Nr. 1–3“ über die Beispielfrage Platz 1, über den Text Platz 87 von 137 (der Abschnitt handelt fast nur von Wasser/Abwasser, Grundsteuer ist eine Zeile) → RRF Platz 20. Kandidat: § 2 **eine Nummer je Abschnitt** statt Gruppen bis 200 Wörter. Noch nicht umgesetzt: würde am selben Fragensatz eingestellt, an dem es gefunden wurde
+  - **Nebenwirkung auf BGB-Fragen** (Katalog und Holdout mit D, `--quellen alle`): Katalog Treffer@5 unverändert 0,82 (MRR 0,67 → 0,66), Holdout **0,96 → 0,92** (−1 Frage). Beide Verschlechterungen haben dasselbe Muster: „Handwerker selbst holen, Kosten zurück“ (§ 536a; Katalog 4: Platz 2 → 5, Holdout 111: Platz 4 → 6). BetrKV § 1 (Instandhaltungskosten) und § 2 Nr. 11–14 (Hauswart) schieben sich davor. Verbessert: Holdout 101 (Abrechnungsfrist) Platz 2 → 1
+  - Ergebnisdateien: `suche_nebenkosten_2026-09-30_153628` (BGB, D), `…153654` (alle, D), `…153729` (alle, ohne D), `suche_2026-09-30_153432` (Katalog, alle, D), `suche_holdout_2026-09-30_153452` (Holdout, alle, D)
+  - [ ] Holdout-Fragen 103/104 neu bewerten: 103 (Grundsteuer) ist mit BetrKV nicht mehr „außerhalb der Daten“
 - [x] Weboberfläche mit **Streamlit** (2026-09-30): `src/rag_projekt/web.py`, Start mit `streamlit run src/rag_projekt/web.py` → http://localhost:8510 (fester Port, 8501 ist von einer anderen App belegt)
   - Chat-Ansicht, jede Frage einzeln beantwortet (wie Kommandozeile), gleiche Suche (D, BGB + BetrKV); unter jeder Antwort aufklappbar die gefundenen Abschnitte mit Volltext, zitierte markiert; Seitenleiste: was durchsucht wird, was fehlt, 4 Beispielfragen
   - Modelle werden mit `st.cache_resource` nur einmal geladen (Streamlit führt das Skript bei jeder Eingabe neu aus)
