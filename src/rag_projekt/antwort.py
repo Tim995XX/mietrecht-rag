@@ -24,6 +24,24 @@ Regeln:
   Gesetzesabschnitten nichts dazu gefunden hast. Rate nicht.
 - Antworte auf Deutsch, in wenigen Sätzen und so, dass Laien es verstehen."""
 
+# Variante "streng" (PLAN.md, Etappe 4, "Nichts gefunden" Stufe 2): Statt der weichen Regel
+# "Wenn die Abschnitte die Frage nicht beantworten ..." muss das Modell zuerst prüfen, ob ein
+# Abschnitt genau diesen Fall regelt. Anlass sind Holdout 104 (leitet aus § 556a eine Regel zur
+# Heizkostenverteilung ab) und 130 (überträgt § 541 auf einen Nachbarn).
+NICHTS_GEFUNDEN = "In den gefundenen Gesetzesabschnitten habe ich dazu nichts gefunden."
+STRENGER_PROMPT = SYSTEM_PROMPT.replace(
+    """- Wenn die Abschnitte die Frage nicht beantworten, sage in einem Satz, dass du in den gefundenen
+  Gesetzesabschnitten nichts dazu gefunden hast. Rate nicht.""",
+    f"""- Prüfe vor dem Antworten, ob mindestens ein Abschnitt genau den Fall in der Frage regelt:
+  dieselben Beteiligten (z. B. Mieter und Vermieter, nicht Nachbarn oder Behörden) und denselben
+  Gegenstand. Dass ein Abschnitt nur dasselbe Oberthema hat (z. B. Betriebskosten, Kündigung),
+  reicht nicht.
+- Regelt keiner der Abschnitte den Fall, antworte nur mit diesem Satz: "{NICHTS_GEFUNDEN}"
+  Leite dann nichts aus verwandten Abschnitten ab und gib keine allgemeinen Ratschläge.""",
+)
+assert STRENGER_PROMPT != SYSTEM_PROMPT
+PROMPTS = {"standard": SYSTEM_PROMPT, "streng": STRENGER_PROMPT}
+
 
 # "§ 558", "§558", "§ 558 Abs. 1" (auch mit schmalen Leerzeichen wie U+202F) → "§ 558"
 PARAGRAPH = re.compile(r"§\s*(\d+[a-z]?)")
@@ -91,7 +109,9 @@ def baue_nachricht(frage: str, treffer: list[Treffer]) -> str:
     return f"Gesetzesabschnitte:\n\n{formatiere_abschnitte(treffer)}\n\nFrage: {frage}"
 
 
-def beantworte(frage: str, suche: Suche, sprachmodell: Sprachmodell, anzahl: int = 5) -> Antwort:
+def beantworte(
+    frage: str, suche: Suche, sprachmodell: Sprachmodell, anzahl: int = 5, system_prompt: str = SYSTEM_PROMPT
+) -> Antwort:
     treffer = suche.suche(frage, anzahl)
-    text = sprachmodell.antworte(SYSTEM_PROMPT, baue_nachricht(frage, treffer))
+    text = sprachmodell.antworte(system_prompt, baue_nachricht(frage, treffer))
     return Antwort(text=text.translate(UNSICHTBARE_ZEICHEN), treffer=treffer)

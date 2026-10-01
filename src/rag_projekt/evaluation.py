@@ -20,6 +20,8 @@ from pathlib import Path
 import requests
 
 from rag_projekt.antwort import (
+    PROMPTS,
+    SYSTEM_PROMPT,
     Antwort,
     beantworte,
     formatiere_abschnitte,
@@ -193,11 +195,12 @@ def kennzahlen_antworten(einzeln: list[dict]) -> dict[str, dict[str, float | Non
     return {name: {feld: anteil(e, feld) for feld in ANTWORT_KENNZAHLEN} for name, e in gruppen.items()}
 
 
-def messe_antworten(fragen: list[Frage], suche: Suche, sprachmodell: Sprachmodell, pruefer: Sprachmodell) -> dict:
+def messe_antworten(fragen: list[Frage], suche: Suche, sprachmodell: Sprachmodell, pruefer: Sprachmodell,
+                    system_prompt: str = SYSTEM_PROMPT) -> dict:
     einzeln = []
     for frage in fragen:
         try:
-            antwort = beantworte(frage.frage, suche, sprachmodell)
+            antwort = beantworte(frage.frage, suche, sprachmodell, system_prompt=system_prompt)
             eintrag = bewerte_antwort(frage, antwort, pruefe(pruefer, frage, antwort))
         except requests.RequestException as fehler:
             eintrag = {"id": frage.id, "typ": frage.typ, "frage": frage.frage, "fehler": str(fehler)}
@@ -317,13 +320,13 @@ def main_naehe(varianten: dict, fragen_datei: Path):
 
 
 def main_antworten(anzahl: int | None, varianten: dict, fragen_datei: Path):
-    from rag_projekt.antwort import SYSTEM_PROMPT
     from rag_projekt.llm import lade_sprachmodell
     from rag_projekt.zerlegen import MAX_WOERTER
 
     sprachmodell, pruefer = lade_sprachmodell(), lade_sprachmodell(pruefer=True)
     fragen = lade_fragen(fragen_datei)[:anzahl]
-    ergebnis = messe_antworten(fragen, _lade_suche(varianten), sprachmodell, pruefer)
+    system_prompt = PROMPTS[varianten["prompt"]]
+    ergebnis = messe_antworten(fragen, _lade_suche(varianten), sprachmodell, pruefer, system_prompt)
 
     print("\nNicht korrekt oder nicht belegt (Begründung des Prüfers):")
     for e in ergebnis["fragen"]:
@@ -335,7 +338,7 @@ def main_antworten(anzahl: int | None, varianten: dict, fragen_datei: Path):
 
     einstellungen = {"modell": MODELL, "max_woerter": MAX_WOERTER, **varianten, "fragen": fragen_datei.name,
                      "sprachmodell": sprachmodell.modell, "pruefer": pruefer.modell,
-                     "system_prompt": SYSTEM_PROMPT, "anzahl_fragen": len(fragen)}
+                     "system_prompt": system_prompt, "anzahl_fragen": len(fragen)}
     datei = speichere(ergebnis, _art("antworten", fragen_datei), einstellungen)
     print(f"\nGespeichert: {datei.relative_to(EVALUATION_ORDNER.parent)}")
 
@@ -351,6 +354,8 @@ if __name__ == "__main__":
     parser.add_argument("--stichwortsuche", action="store_true", help="BM25 als weitere Rangliste (RRF)")
     parser.add_argument("--gliederung", action="store_true", help="Gliederung des Gesetzes mit einbetten")
     parser.add_argument("--reranker", action="store_true", help=f"Top {KANDIDATEN} mit {RERANKER} neu sortieren")
+    parser.add_argument("--prompt", choices=list(PROMPTS), default="standard",
+                        help="nur antworten: streng = erst prüfen, ob ein Abschnitt genau den Fall regelt")
     parser.add_argument("--quellen", choices=QUELLEN, default="bgb",
                         help="bgb: nur BGB-Mietrecht (Standard, wie alle bisherigen Messungen); alle: BGB + BetrKV")
     parser.add_argument("--wiederholungen", type=int, default=1, help="nur suche: N Läufe, Mittelwert und Spannweite")
@@ -359,7 +364,7 @@ if __name__ == "__main__":
     varianten = {"synonyme": argumente.synonyme, "umformulieren": argumente.umformulieren,
                  "beispielfragen": argumente.beispielfragen, "reranker": argumente.reranker,
                  "quellen": argumente.quellen, "stichwortsuche": argumente.stichwortsuche,
-                 "gliederung": argumente.gliederung}
+                 "gliederung": argumente.gliederung, "prompt": argumente.prompt}
     if argumente.art == "suche":
         main_suche(varianten, fragen_datei, argumente.wiederholungen)
     elif argumente.art == "naehe":

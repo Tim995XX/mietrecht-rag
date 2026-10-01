@@ -4,6 +4,20 @@
 und dabei die passenden Paragraphen als Quelle nennt. Später erweiterbar auf beliebige
 Websites (Link einfügen → Fragen zur Seite stellen). Portfolio-Projekt für Bewerbungen.
 
+## Als Nächstes (Stand 2026-10-01, abends)
+
+Alles ist vorbereitet; es fehlen nur die Läufe mit Groq (höchstens ≈ 3 Antwort-Läufe pro Tag, Tageslimit Tokens).
+Läufe **abwechselnd** starten (standard, streng, standard …), damit Tagesschwankungen des Anbieters beide Varianten gleich treffen.
+Bricht ein Lauf ab (Netzwerk, Limit), Ergebnisdatei löschen und wiederholen. Laptop währenddessen nicht in den Ruhezustand.
+
+| Tag | Läufe | Befehl |
+|---|---|---|
+| 1 | frisch standard 1 · frisch streng 1 · frisch standard 2 | `.venv/bin/python -m rag_projekt.evaluation antworten --beispielfragen --fragen evaluation/mietrecht_frisch.json` bzw. mit `--prompt streng` |
+| 2 | frisch streng 2 · frisch standard 3 · frisch streng 3 | wie Tag 1 |
+| 3 | Holdout ohne D, Lauf 2 und 3 | `.venv/bin/python -m rag_projekt.evaluation antworten --fragen evaluation/holdout.json` |
+
+Danach: Auswertung nach der Regel in Etappe 4 („Nichts gefunden“ Stufe 2).
+
 ## Rahmenbedingungen
 
 - **Keine Kosten:** Embeddings laufen lokal. Als Sprachmodell kommt ein lokales Modell
@@ -270,6 +284,10 @@ Fehleranalyse aus Etappe 3 (Ursache → Lösung):
     - **Entscheidung nach der Regel: verworfen** (1 − 0 = 1 < 2). Die Schwelle schadet nicht, bringt aber fast nichts
     - **Ursache:** Die Fragen außerhalb sind keine fachfremden Fragen („Wie backe ich Brot?“), sondern Mietfragen, die zufällig nicht im Gesetz stehen (Katze, Nachtruhe, Nachbar, Heizkostenverordnung). Für das Embedding-Modell sind sie genauso „mietrechtlich“ wie beantwortbare. Ob eine Frage beantwortet wird, entscheidet sich erst beim Lesen der Abschnitte → **Stufe 2 nötig: Prüfung durch das Sprachmodell** (eigener Prüfschritt oder schärfere Prompt-Regel), mit Groq zu messen
     - Code bleibt (`letzte_naehe`, `naehe`), keine Schwelle eingebaut
+    - [ ] **Stufe 2: strengerer Prompt** (vorbereitet 2026-10-01, Messung offen). `--prompt streng` (`STRENGER_PROMPT` in `antwort.py`): Die weiche Regel „Wenn die Abschnitte die Frage nicht beantworten …“ ist ersetzt durch: erst prüfen, ob ein Abschnitt **genau den Fall** regelt (dieselben Beteiligten, derselbe Gegenstand; dasselbe Oberthema reicht nicht), sonst nur der feste Satz „In den gefundenen Gesetzesabschnitten habe ich dazu nichts gefunden.“ Alles andere am Prompt ist gleich (Test prüft das); `standard` ist Zeichen für Zeichen der bisherige Prompt
+      - Formuliert anhand von Holdout 104 und 130 → der Holdout ist für diese Entscheidung **nicht** unabhängig. Geprüft wird deshalb an `mietrecht_frisch.json` (26 beantwortbar, 4 außerhalb; noch nie für Antworten benutzt), D, `--quellen bgb` (Standard), gleiches Sprachmodell und gleicher Prüfer
+      - **Vorab festgelegte Regel:** je 3 Läufe standard und streng, abwechselnd. Übernommen, wenn streng im Mittel **mindestens 1 Frage außerhalb mehr** korrekt beantwortet (von 4) **und** bei den 26 beantwortbaren im Mittel **höchstens 1 Frage weniger** korrekt ist. Erst danach: eigener Prüfschritt (zusätzliche Anfrage) erwägen
+      - Risiko, auf das bei der Auswertung zu achten ist: zu häufiges „nichts gefunden“ bei beantwortbaren Fragen, deren Abschnitt zwar gefunden, aber nur teilweise passend ist (z. B. 419 Wohnfläche, 427 Betreten / § 555a)
   - [ ] `BAAI/bge-m3` mit seiner gelernten Stichwortsuche („sparse“) als Ersatz für das verworfene BM25
   - [ ] Querverweisen folgen: zu den Top-5-Abschnitten die genannten Paragraphen („nach § 573 Abs. 2“) dazuholen
   - [ ] Zitate nach der Antwort prüfen (passt zu Schritt 4), Anlass 119 und 126

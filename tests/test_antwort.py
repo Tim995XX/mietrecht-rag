@@ -1,6 +1,6 @@
 """Tests für den RAG-Schritt mit falscher Suche und falschem Sprachmodell."""
 
-from rag_projekt.antwort import SYSTEM_PROMPT, baue_nachricht, beantworte, ist_zitiert
+from rag_projekt.antwort import NICHTS_GEFUNDEN, STRENGER_PROMPT, SYSTEM_PROMPT, baue_nachricht, beantworte, ist_zitiert
 from rag_projekt.dokument import Dokument
 from rag_projekt.suche import Treffer
 
@@ -78,3 +78,17 @@ def test_zitat_mit_absatz_in_klammern_und_nummer():
 def test_verweis_im_fliesstext_ist_kein_zitat():
     abschnitt = Dokument(text="a.", quelle="BGB § 546a")
     assert not ist_zitiert(abschnitt, "Entschädigung nach § 546a.")
+
+
+def test_strenger_prompt_ersetzt_nur_die_regel_fuer_nichts_gefunden():
+    assert "Rate nicht." in SYSTEM_PROMPT and "Rate nicht." not in STRENGER_PROMPT
+    assert NICHTS_GEFUNDEN in STRENGER_PROMPT
+    # alles vor und nach der ersetzten Regel bleibt gleich
+    anfang, ende = SYSTEM_PROMPT.split("- Wenn die Abschnitte")[0], SYSTEM_PROMPT.split("Rate nicht.")[1]
+    assert STRENGER_PROMPT.startswith(anfang) and STRENGER_PROMPT.endswith(ende)
+
+
+def test_beantworte_mit_anderem_prompt():
+    sprachmodell = _FalschesSprachmodell()
+    beantworte("Kaution?", _FalscheSuche(), sprachmodell, system_prompt=STRENGER_PROMPT)
+    assert sprachmodell.system == STRENGER_PROMPT
