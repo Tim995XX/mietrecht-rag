@@ -230,7 +230,17 @@ Fehleranalyse aus Etappe 3 (Ursache → Lösung):
   - Ergebnisdateien mit BM25: `suche_2026-09-30_171618`, `suche_holdout_2026-09-30_171713`, `suche_nebenkosten_2026-09-30_171806`, `suche_nebenkosten_2_2026-09-30_171856`
 - [ ] Frage vor der Suche vom Sprachmodell in Gesetzessprache umformulieren lassen
 - [ ] Stärkere Embedding-Modelle vergleichen (z. B. `BAAI/bge-m3`)
-- [ ] Gliederung als Zusatzinfo nutzen (z. B. "Mietverhältnisse über Wohnraum")
+- [ ] **Gliederung voranstellen** („Contextual Retrieval“, Anthropic 2024; hier ohne Sprachmodell, weil das XML die Gliederung mitliefert), begonnen 2026-10-01
+  - Anlass: Recherche zu ähnlichen Systemen (2026-10-01). Ziel sind Abschnitte, deren Text das Thema schlecht trifft (Fachfragen 29, 30; 118 Parkett/§ 538; Grundsteuer)
+  - **Vorab festgelegt, nichts wird eingestellt:** Der Loader liest die Gliederungseinheiten (`gliederungskennzahl`, 3 Ziffern je Ebene) und gibt jedem Paragraphen die Titel seiner Ebenen mit, verbunden mit „ › “, ohne Bezeichnungen wie „Kapitel 5“ (Nummern tragen keine Bedeutung). Ebenen, die **alle** geladenen Paragraphen eines Gesetzes gemeinsam haben (Buch 2 › Abschnitt 8 › Titel 5 „Mietvertrag, Pachtvertrag“), werden weggelassen, weil sie nichts unterscheiden. Die Gliederung kommt als eigene Zeile in den eingebetteten Text, nur in die Text-Rangliste; Beispielfragen, Prompt und Prüfer bleiben unverändert. BetrKV hat keine Gliederung
+  - **Vorab festgelegte Regel** (wie bei BM25, weil nichts eingestellt wird): alle vier Fragensätze mit D und `--quellen alle` (93 Fragen). Übernommen, wenn insgesamt **mindestens 2 Fragen mehr** unter die Top 5 und **kein Fragensatz mehr als 1 Frage verliert**
+  - Hinweis: Der Holdout wurde schon für fünf Entscheidungen benutzt und ist nicht mehr ganz unabhängig. Fällt das Ergebnis knapp aus, vor der Übernahme an einem frischen Fragensatz prüfen
+- **Weitere Vorschläge aus der Recherche (2026-10-01), noch nicht gemessen:**
+  - [ ] „Nichts gefunden“ zuverlässiger erkennen: Schwellenwert für die Ähnlichkeit (am Katalog festlegen) oder eigener Prüfschritt vor der Antwort. Anlass: Holdout „außerhalb“ mit D nur 0,40–0,80
+  - [ ] `BAAI/bge-m3` mit seiner gelernten Stichwortsuche („sparse“) als Ersatz für das verworfene BM25
+  - [ ] Querverweisen folgen: zu den Top-5-Abschnitten die genannten Paragraphen („nach § 573 Abs. 2“) dazuholen
+  - [ ] Zitate nach der Antwort prüfen (passt zu Schritt 4), Anlass 119 und 126
+  - [ ] Heizkostenverordnung als weitere Quelle (Holdout 104)
 - [ ] Sprachmodelle vergleichen (lokal vs. API) und das Ergebnis dokumentieren
 - [ ] Jede Änderung mit Zahlen aus Etappe 3 belegen, **mit mehreren Läufen je Variante** (Streuung!)
 - [x] Mess-Skript erweitern: `--wiederholungen N`, Ausgabe Mittelwert und Spannweite (in Schritt 2b gebaut)
