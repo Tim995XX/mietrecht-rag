@@ -96,6 +96,15 @@ def rang(frage: Frage, quellen: list[str]) -> int | None:
     return None
 
 
+def messe_naehe(suche: Suche, fragen: list[Frage]) -> list[dict]:
+    """Je Frage (auch "außerhalb") die besten Kosinus-Werte, Grundlage für einen Schwellenwert."""
+    werte = []
+    for frage in fragen:
+        suche.suche(frage.frage)
+        werte.append({"id": frage.id, "typ": frage.typ, "frage": frage.frage, **suche.letzte_naehe})
+    return werte
+
+
 def kennzahlen(raenge: list[int | None]) -> dict[str, float]:
     """Treffer@1/3/5 (Anteil der Fragen) und MRR (mittlerer Kehrwert des Rangs)."""
     anzahl = len(raenge)
@@ -296,6 +305,17 @@ def main_suche(varianten: dict, fragen_datei: Path, wiederholungen: int):
     print(f"\nGespeichert: {datei.relative_to(EVALUATION_ORDNER.parent)}")
 
 
+def main_naehe(varianten: dict, fragen_datei: Path):
+    """Speichert je Frage die besten Kosinus-Werte, getrennt nach beantwortbar und außerhalb."""
+    werte = messe_naehe(_lade_suche(varianten), lade_fragen(fragen_datei))
+    for e in sorted(werte, key=lambda e: e["text"]):
+        bf = f"{e['beispielfrage']:.3f}" if "beispielfrage" in e else "–"
+        print(f"  [{e['id']:3}] {e['typ']:10} Text {e['text']:.3f}  Beispielfrage {bf}  {e['frage'][:60]}")
+    einstellungen = {"modell": MODELL, **varianten, "fragen": fragen_datei.name}
+    datei = speichere({"fragen": werte}, _art("naehe", fragen_datei), einstellungen)
+    print(f"\nGespeichert: {datei.relative_to(EVALUATION_ORDNER.parent)}")
+
+
 def main_antworten(anzahl: int | None, varianten: dict, fragen_datei: Path):
     from rag_projekt.antwort import SYSTEM_PROMPT
     from rag_projekt.llm import lade_sprachmodell
@@ -322,7 +342,7 @@ def main_antworten(anzahl: int | None, varianten: dict, fragen_datei: Path):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="Misst Suche oder Antworten am Fragenkatalog.")
-    parser.add_argument("art", choices=["suche", "antworten"])
+    parser.add_argument("art", choices=["suche", "antworten", "naehe"])
     parser.add_argument("--anzahl", type=int, help="nur die ersten N Fragen (für einen kurzen Probelauf)")
     parser.add_argument("--fragen", type=Path, default=FRAGEN_DATEI, help="anderer Fragenkatalog (JSON)")
     parser.add_argument("--synonyme", choices=SYNONYM_MODI, help="Synonymliste einschalten")
@@ -342,5 +362,7 @@ if __name__ == "__main__":
                  "gliederung": argumente.gliederung}
     if argumente.art == "suche":
         main_suche(varianten, fragen_datei, argumente.wiederholungen)
+    elif argumente.art == "naehe":
+        main_naehe(varianten, fragen_datei)
     else:
         main_antworten(argumente.anzahl, varianten, fragen_datei)

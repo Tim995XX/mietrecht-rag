@@ -99,6 +99,7 @@ class Suche:
         self._frage_register = register if synonyme in ("frage", "beide") else None
         self.umformulierer = umformulierer
         self.letzte_anfrage = ""  # der zuletzt tatsächlich gesuchte Text, für die Auswertung
+        self.letzte_naehe: dict[str, float] = {}  # bester Kosinus je Rangliste, für "nichts gefunden"
         self.reranker = CrossEncoder(reranker, device="cpu") if reranker else None
         abschnitt_register = register if synonyme in ("abschnitte", "beide") else None
         self._cache_ordner = cache_ordner
@@ -157,8 +158,10 @@ class Suche:
         frage_vektor = self.modell.encode(f"query: {frage}", normalize_embeddings=True)
         aehnlichkeiten = self.vektoren @ frage_vektor
         ranglisten = [aehnlichkeiten]
+        self.letzte_naehe = {"text": float(aehnlichkeiten.max())}
         if self.frage_vektoren is not None:
             ranglisten.append(self._beste_beispielfrage(self.frage_vektoren @ frage_vektor))
+            self.letzte_naehe["beispielfrage"] = float(ranglisten[-1].max())
         if self.bm25 is not None:
             ranglisten.append(self.bm25.werte(frage))
         if len(ranglisten) > 1:

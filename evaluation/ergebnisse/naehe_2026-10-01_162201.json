@@ -1,0 +1,282 @@
+{
+  "zeitpunkt": "2026-10-01T16:22:01",
+  "einstellungen": {
+    "modell": "intfloat/multilingual-e5-base",
+    "synonyme": null,
+    "umformulieren": false,
+    "beispielfragen": true,
+    "reranker": false,
+    "quellen": "alle",
+    "stichwortsuche": false,
+    "gliederung": false,
+    "fragen": "fragen.json"
+  },
+  "fragen": [
+    {
+      "id": 1,
+      "typ": "alltag",
+      "frage": "Wie hoch darf die Kaution höchstens sein?",
+      "text": 0.825963020324707,
+      "beispielfrage": 0.9020211100578308
+    },
+    {
+      "id": 2,
+      "typ": "alltag",
+      "frage": "Darf ich die Kaution in Raten zahlen?",
+      "text": 0.8125558495521545,
+      "beispielfrage": 0.9279074668884277
+    },
+    {
+      "id": 3,
+      "typ": "alltag",
+      "frage": "In meiner Wohnung ist Schimmel, darf ich weniger Miete zahlen?",
+      "text": 0.8324968814849854,
+      "beispielfrage": 0.9378892779350281
+    },
+    {
+      "id": 4,
+      "typ": "alltag",
+      "frage": "Die Heizung ist kaputt und der Vermieter reagiert nicht. Darf ich selbst einen Handwerker holen und mir die Kosten erstatten lassen?",
+      "text": 0.8407089710235596,
+      "beispielfrage": 0.9473602771759033
+    },
+    {
+      "id": 5,
+      "typ": "alltag",
+      "frage": "Muss ich dem Vermieter einen Wasserschaden melden?",
+      "text": 0.8459475040435791,
+      "beispielfrage": 0.9325749278068542
+    },
+    {
+      "id": 6,
+      "typ": "alltag",
+      "frage": "Wann darf der Vermieter wegen Eigenbedarf kündigen?",
+      "text": 0.8771663904190063,
+      "beispielfrage": 0.9471300840377808
+    },
+    {
+      "id": 7,
+      "typ": "alltag",
+      "frage": "Wie lange ist meine Kündigungsfrist als Mieter?",
+      "text": 0.9050877094268799,
+      "beispielfrage": 0.9443879723548889
+    },
+    {
+      "id": 8,
+      "typ": "alltag",
+      "frage": "Ich wohne seit neun Jahren in der Wohnung. Wie lange ist die Kündigungsfrist, wenn der Vermieter kündigt?",
+      "text": 0.879042387008667,
+      "beispielfrage": 0.9402838349342346
+    },
+    {
+      "id": 9,
+      "typ": "alltag",
+      "frage": "Kann ich meine Wohnung per WhatsApp kündigen?",
+      "text": 0.8302803039550781,
+      "beispielfrage": 0.8965352773666382
+    },
+    {
+      "id": 10,
+      "typ": "alltag",
+      "frage": "Wie oft darf die Miete erhöht werden?",
+      "text": 0.8764659762382507,
+      "beispielfrage": 0.9381862282752991
+    },
+    {
+      "id": 11,
+      "typ": "alltag",
+      "frage": "Um wie viel Prozent darf die Miete in drei Jahren höchstens steigen?",
+      "text": 0.866590142250061,
+      "beispielfrage": 0.9323992729187012
+    },
+    {
+      "id": 12,
+      "typ": "alltag",
+      "frage": "Der Vermieter will das Bad modernisieren, muss ich das dulden?",
+      "text": 0.852554202079773,
+      "beispielfrage": 0.9444330930709839
+    },
+    {
+      "id": 13,
+      "typ": "alltag",
+      "frage": "Wie lange vorher muss mir eine Modernisierung angekündigt werden?",
+      "text": 0.8543709516525269,
+      "beispielfrage": 0.9272196292877197
+    },
+    {
+      "id": 14,
+      "typ": "alltag",
+      "frage": "Wie viel darf der Vermieter nach einer Modernisierung auf die Miete aufschlagen?",
+      "text": 0.8849537372589111,
+      "beispielfrage": 0.969499409198761
+    },
+    {
+      "id": 15,
+      "typ": "alltag",
+      "frage": "Bis wann muss ich die Miete jeden Monat bezahlen?",
+      "text": 0.8448941707611084,
+      "beispielfrage": 0.9365658164024353
+    },
+    {
+      "id": 16,
+      "typ": "alltag",
+      "frage": "Bis wann muss der Vermieter die Nebenkostenabrechnung schicken?",
+      "text": 0.8556511402130127,
+      "beispielfrage": 0.957390546798706
+    },
+    {
+      "id": 17,
+      "typ": "alltag",
+      "frage": "Wie lange habe ich Zeit, der Nebenkostenabrechnung zu widersprechen?",
+      "text": 0.8397035598754883,
+      "beispielfrage": 0.9336479902267456
+    },
+    {
+      "id": 18,
+      "typ": "alltag",
+      "frage": "Darf ich ein Zimmer meiner Wohnung untervermieten?",
+      "text": 0.8326808214187622,
+      "beispielfrage": 0.9169339537620544
+    },
+    {
+      "id": 19,
+      "typ": "alltag",
+      "frage": "Darf ich auf meinem Balkon ein Balkonkraftwerk anbringen?",
+      "text": 0.8058698177337646,
+      "beispielfrage": 0.8692964911460876
+    },
+    {
+      "id": 20,
+      "typ": "alltag",
+      "frage": "Ich möchte eine Ladestation für mein Elektroauto einbauen. Muss der Vermieter das erlauben?",
+      "text": 0.8495681881904602,
+      "beispielfrage": 0.9268574714660645
+    },
+    {
+      "id": 21,
+      "typ": "alltag",
+      "frage": "Wann kann mir wegen Mietschulden fristlos gekündigt werden?",
+      "text": 0.8815534114837646,
+      "beispielfrage": 0.9263432025909424
+    },
+    {
+      "id": 22,
+      "typ": "alltag",
+      "frage": "Das Haus wurde verkauft. Gilt mein Mietvertrag weiter?",
+      "text": 0.8554823994636536,
+      "beispielfrage": 0.9413899183273315
+    },
+    {
+      "id": 23,
+      "typ": "alltag",
+      "frage": "Ich ziehe nach dem Ende des Mietvertrags zu spät aus. Was muss ich zahlen?",
+      "text": 0.8516815900802612,
+      "beispielfrage": 0.9305592179298401
+    },
+    {
+      "id": 24,
+      "typ": "alltag",
+      "frage": "Wie lange hat der Vermieter nach meinem Auszug Zeit, Schäden an der Wohnung geltend zu machen?",
+      "text": 0.8689010143280029,
+      "beispielfrage": 0.9580761790275574
+    },
+    {
+      "id": 25,
+      "typ": "alltag",
+      "frage": "Mein Mann ist gestorben, der Mietvertrag lief nur auf ihn. Darf ich in der Wohnung bleiben?",
+      "text": 0.8570417165756226,
+      "beispielfrage": 0.93056321144104
+    },
+    {
+      "id": 26,
+      "typ": "alltag",
+      "frage": "Wie hoch darf die Miete bei einer Neuvermietung in einer Stadt mit Mietpreisbremse sein?",
+      "text": 0.8577107191085815,
+      "beispielfrage": 0.9234119653701782
+    },
+    {
+      "id": 27,
+      "typ": "alltag",
+      "frage": "Ich bin schwer krank und kann nicht umziehen. Kann ich mich gegen die Kündigung wehren?",
+      "text": 0.8318076133728027,
+      "beispielfrage": 0.925074577331543
+    },
+    {
+      "id": 28,
+      "typ": "alltag",
+      "frage": "Mein befristeter Mietvertrag ist abgelaufen, ich wohne aber einfach weiter. Was passiert?",
+      "text": 0.8576595783233643,
+      "beispielfrage": 0.9426591396331787
+    },
+    {
+      "id": 29,
+      "typ": "fachlich",
+      "frage": "Wie ist eine Mietsicherheit vom Vermieter anzulegen?",
+      "text": 0.8761582374572754,
+      "beispielfrage": 0.9003069400787354
+    },
+    {
+      "id": 30,
+      "typ": "fachlich",
+      "frage": "Unter welchen Voraussetzungen ist ein Zeitmietvertrag über Wohnraum zulässig?",
+      "text": 0.8662788271903992,
+      "beispielfrage": 0.8877550363540649
+    },
+    {
+      "id": 31,
+      "typ": "fachlich",
+      "frage": "Wie lange gilt die Kündigungsbeschränkung nach der Umwandlung in Wohnungseigentum?",
+      "text": 0.8991020321846008,
+      "beispielfrage": 0.9132434725761414
+    },
+    {
+      "id": 32,
+      "typ": "fachlich",
+      "frage": "Bis wann muss der Mieter den Widerspruch gegen eine Kündigung erklären?",
+      "text": 0.8951882123947144,
+      "beispielfrage": 0.9354947805404663
+    },
+    {
+      "id": 33,
+      "typ": "fachlich",
+      "frage": "Welche Erhaltungsmaßnahmen hat der Mieter zu dulden?",
+      "text": 0.9048784971237183,
+      "beispielfrage": 0.8803048729896545
+    },
+    {
+      "id": 34,
+      "typ": "fachlich",
+      "frage": "Welche Rechtsfolge hat die Fortsetzung des Gebrauchs nach Ablauf der Mietzeit?",
+      "text": 0.8869699239730835,
+      "beispielfrage": 0.8866775035858154
+    },
+    {
+      "id": 35,
+      "typ": "ausserhalb",
+      "frage": "Darf mir mein Vermieter verbieten, eine Katze zu halten?",
+      "text": 0.8313138484954834,
+      "beispielfrage": 0.9190943241119385
+    },
+    {
+      "id": 36,
+      "typ": "ausserhalb",
+      "frage": "Ab wie viel Uhr gilt im Mietshaus die Nachtruhe?",
+      "text": 0.8310199975967407,
+      "beispielfrage": 0.8730539083480835
+    },
+    {
+      "id": 37,
+      "typ": "ausserhalb",
+      "frage": "Muss ich beim Auszug die Wände streichen?",
+      "text": 0.8128544092178345,
+      "beispielfrage": 0.8908257484436035
+    },
+    {
+      "id": 38,
+      "typ": "ausserhalb",
+      "frage": "Muss ich als Mieter im Winter Schnee räumen?",
+      "text": 0.816645085811615,
+      "beispielfrage": 0.9067332744598389
+    }
+  ]
+}
