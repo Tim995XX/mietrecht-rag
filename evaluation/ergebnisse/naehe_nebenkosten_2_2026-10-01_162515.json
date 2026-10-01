@@ -1,0 +1,121 @@
+{
+  "zeitpunkt": "2026-10-01T16:25:15",
+  "einstellungen": {
+    "modell": "intfloat/multilingual-e5-base",
+    "synonyme": null,
+    "umformulieren": false,
+    "beispielfragen": true,
+    "reranker": false,
+    "quellen": "alle",
+    "stichwortsuche": false,
+    "gliederung": false,
+    "fragen": "nebenkosten_2.json"
+  },
+  "fragen": [
+    {
+      "id": 301,
+      "typ": "alltag",
+      "frage": "Ich wohne im Erdgeschoss und fahre nie mit dem Aufzug. Trotzdem stehen die Aufzugskosten in meiner Nebenkostenabrechnung. Muss ich die echt mitbezahlen?",
+      "text": 0.8424624800682068,
+      "beispielfrage": 0.9197366237640381
+    },
+    {
+      "id": 302,
+      "typ": "alltag",
+      "frage": "Im Keller waren Ratten, der Vermieter hat einen Kammerjäger geholt und jetzt steht \"Ungezieferbekämpfung 180 €\" in der Abrechnung. Darf der das auf uns abwälzen?",
+      "text": 0.8283796906471252,
+      "beispielfrage": 0.8818268775939941
+    },
+    {
+      "id": 303,
+      "typ": "alltag",
+      "frage": "Grundsteuer auf Mieter umlegen – geht das?",
+      "text": 0.8356029391288757,
+      "beispielfrage": 0.9399358034133911
+    },
+    {
+      "id": 304,
+      "typ": "alltag",
+      "frage": "Unser Hausmeister wird über die Nebenkosten bezahlt, aber der tauscht auch kaputte Wasserhähne und repariert die Haustür. Darf der Vermieter die Stunden dafür einfach mit in die Hausmeisterkosten packen?",
+      "text": 0.8397818803787231,
+      "beispielfrage": 0.9182472229003906
+    },
+    {
+      "id": 305,
+      "typ": "alltag",
+      "frage": "Wasser wird bei uns nach Quadratmetern abgerechnet, obwohl jede Wohnung eine eigene Wasseruhr hat. Ich lebe allein, nebenan wohnt eine fünfköpfige Familie. Ist das erlaubt?",
+      "text": 0.8157220482826233,
+      "beispielfrage": 0.8964406847953796
+    },
+    {
+      "id": 306,
+      "typ": "alltag",
+      "frage": "Wartung der Gastherme in der Nebenkostenabrechnung ok?",
+      "text": 0.8473771810531616,
+      "beispielfrage": 0.9037895202636719
+    },
+    {
+      "id": 307,
+      "typ": "alltag",
+      "frage": "Früher haben wir das Treppenhaus selbst geputzt, jetzt hat der Vermieter eine Reinigungsfirma beauftragt und das kostet uns plötzlich 35 € im Monat mehr. Muss ich das hinnehmen?",
+      "text": 0.8265372514724731,
+      "beispielfrage": 0.9019243717193604
+    },
+    {
+      "id": 308,
+      "typ": "alltag",
+      "frage": "Im Hof gibt es einen kleinen Spielplatz. Letztes Jahr wurde der Sand im Sandkasten ausgetauscht und das taucht jetzt in der Abrechnung unter Gartenpflege auf. Ich hab keine Kinder – darf das trotzdem umgelegt werden?",
+      "text": 0.8062347769737244,
+      "beispielfrage": 0.8804512023925781
+    },
+    {
+      "id": 309,
+      "typ": "alltag",
+      "frage": "Welche Versicherungen darf der Vermieter mir eigentlich berechnen? Bei mir stehen Gebäudeversicherung, Haftpflicht und irgendeine Glasversicherung drin.",
+      "text": 0.8659460544586182,
+      "beispielfrage": 0.8993263244628906
+    },
+    {
+      "id": 310,
+      "typ": "alltag",
+      "frage": "Seit Jahren zahle ich über die Nebenkosten fürs Kabelfernsehen, dabei hab ich gar keinen Fernseher und nutze nur Glasfaser-Internet von einem anderen Anbieter. Muss ich den Kabelanschluss weiter mitbezahlen?",
+      "text": 0.830091118812561,
+      "beispielfrage": 0.912182092666626
+    },
+    {
+      "id": 311,
+      "typ": "alltag",
+      "frage": "Kosten für die Hausverwaltung in der Nebenkostenabrechnung – darf der Vermieter das?",
+      "text": 0.8489532470703125,
+      "beispielfrage": 0.9441542625427246
+    },
+    {
+      "id": 312,
+      "typ": "alltag",
+      "frage": "Bei \"sonstige Betriebskosten\" stehen 240 € für die Reinigung der Dachrinnen. Was darf da überhaupt drunterfallen?",
+      "text": 0.8454546928405762,
+      "beispielfrage": 0.8788771629333496
+    },
+    {
+      "id": 313,
+      "typ": "alltag",
+      "frage": "Muss mir der Vermieter die Originalrechnungen zeigen, wenn ich die Nebenkostenabrechnung prüfen will?",
+      "text": 0.8472892045974731,
+      "beispielfrage": 0.963965117931366
+    },
+    {
+      "id": 314,
+      "typ": "ausserhalb",
+      "frage": "Hab 600 Euro Nachzahlung bekommen und kann das nicht auf einmal zahlen. Kann ich das in Raten abstottern?",
+      "text": 0.8148208856582642,
+      "beispielfrage": 0.8777525424957275
+    },
+    {
+      "id": 315,
+      "typ": "alltag",
+      "frage": "Der Aufzug ist seit drei Monaten kaputt und ich wohne im 5. Stock. Darf ich deswegen die Miete oder die Nebenkosten kürzen?",
+      "text": 0.838601291179657,
+      "beispielfrage": 0.9213327169418335
+    }
+  ]
+}

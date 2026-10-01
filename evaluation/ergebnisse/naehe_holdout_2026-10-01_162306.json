@@ -1,0 +1,226 @@
+{
+  "zeitpunkt": "2026-10-01T16:23:06",
+  "einstellungen": {
+    "modell": "intfloat/multilingual-e5-base",
+    "synonyme": null,
+    "umformulieren": false,
+    "beispielfragen": true,
+    "reranker": false,
+    "quellen": "alle",
+    "stichwortsuche": false,
+    "gliederung": false,
+    "fragen": "holdout.json"
+  },
+  "fragen": [
+    {
+      "id": 101,
+      "typ": "alltag",
+      "frage": "Meine Nebenkostenabrechnung für 2023 kam erst im Februar 2025 bei mir an. Muss ich die 400 Euro Nachzahlung trotzdem noch überweisen?",
+      "text": 0.8226840496063232,
+      "beispielfrage": 0.9044741988182068
+    },
+    {
+      "id": 102,
+      "typ": "ausserhalb",
+      "frage": "Darf mein Vermieter die Kosten für den Hausmeister auf mich umlegen?",
+      "text": 0.8561300039291382,
+      "beispielfrage": 0.9504277110099792
+    },
+    {
+      "id": 103,
+      "typ": "ausserhalb",
+      "frage": "Kann der Vermieter eigentlich die Grundsteuer über die Nebenkosten abrechnen?",
+      "text": 0.8494938611984253,
+      "beispielfrage": 0.9495301246643066
+    },
+    {
+      "id": 104,
+      "typ": "ausserhalb",
+      "frage": "Wie viel von den Heizkosten muss nach meinem echten Verbrauch abgerechnet werden und wie viel darf nach Quadratmetern gehen?",
+      "text": 0.8434224128723145,
+      "beispielfrage": 0.9275984764099121
+    },
+    {
+      "id": 105,
+      "typ": "alltag",
+      "frage": "Ich hab in meiner Abrechnung Fehler gefunden, hab aber bisher nichts gemacht. Bis wann kann ich mich da noch beschweren?",
+      "text": 0.8258914947509766,
+      "beispielfrage": 0.8965504169464111
+    },
+    {
+      "id": 106,
+      "typ": "alltag",
+      "frage": "Nach der letzten Abrechnung will mein Vermieter die monatlichen Abschläge um 50 Euro hochsetzen. Darf der das einfach so?",
+      "text": 0.8482669591903687,
+      "beispielfrage": 0.9166834950447083
+    },
+    {
+      "id": 107,
+      "typ": "alltag",
+      "frage": "Wir sind zu viert in unserer Wohnung, der Nachbar wohnt allein auf gleich vielen Quadratmetern. Wie werden die Nebenkosten eigentlich verteilt, wenn im Vertrag nichts dazu steht?",
+      "text": 0.8458813428878784,
+      "beispielfrage": 0.9178074598312378
+    },
+    {
+      "id": 108,
+      "typ": "alltag",
+      "frage": "Im Mietvertrag steht eine Nebenkostenpauschale von 150 Euro. Jetzt will der Vermieter mehr, weil alles teurer geworden ist. Geht das?",
+      "text": 0.8482519388198853,
+      "beispielfrage": 0.9159654378890991
+    },
+    {
+      "id": 109,
+      "typ": "alltag",
+      "frage": "Seit drei Wochen geht bei uns die Heizung nicht. Darf ich weniger Miete zahlen?",
+      "text": 0.8378903865814209,
+      "beispielfrage": 0.9476038217544556
+    },
+    {
+      "id": 110,
+      "typ": "alltag",
+      "frage": "Im Schlafzimmer hinterm Schrank ist Schimmel. Muss ich das dem Vermieter sagen oder ist das sein Problem?",
+      "text": 0.8302981853485107,
+      "beispielfrage": 0.9203356504440308
+    },
+    {
+      "id": 111,
+      "typ": "alltag",
+      "frage": "Der Vermieter reagiert seit Wochen nicht auf die kaputte Therme. Kann ich selber einen Handwerker holen und ihm die Rechnung schicken?",
+      "text": 0.8308607339859009,
+      "beispielfrage": 0.9355726838111877
+    },
+    {
+      "id": 112,
+      "typ": "alltag",
+      "frage": "Ich wusste schon beim Einzug, dass das Fenster im Bad undicht ist. Kann ich jetzt trotzdem die Miete kürzen?",
+      "text": 0.8325432538986206,
+      "beispielfrage": 0.9720703959465027
+    },
+    {
+      "id": 113,
+      "typ": "alltag",
+      "frage": "Durch einen Wasserschaden aus der Wohnung drüber ist mein Sofa hinüber. Muss mein Vermieter mir das ersetzen?",
+      "text": 0.8333476781845093,
+      "beispielfrage": 0.9167703986167908
+    },
+    {
+      "id": 114,
+      "typ": "alltag",
+      "frage": "Die Wohnung ist wegen Schimmel so schlimm, dass meine Kinder dauernd krank sind. Kann ich sofort ausziehen, ohne Kündigungsfrist?",
+      "text": 0.8382716178894043,
+      "beispielfrage": 0.9574551582336426
+    },
+    {
+      "id": 115,
+      "typ": "alltag",
+      "frage": "Ich möchte ein Zimmer an einen Freund untervermieten, weil ich mir die Miete allein nicht mehr leisten kann. Muss der Vermieter das erlauben?",
+      "text": 0.8416971564292908,
+      "beispielfrage": 0.9301494359970093
+    },
+    {
+      "id": 116,
+      "typ": "alltag",
+      "frage": "Meine Mutter ist gestorben und hatte eine Mietwohnung. Ich wohne woanders. Muss ich als Erbe den Vertrag weiterlaufen lassen?",
+      "text": 0.8779475688934326,
+      "beispielfrage": 0.9315205812454224
+    },
+    {
+      "id": 117,
+      "typ": "alltag",
+      "frage": "Mein Freund wohnt seit Jahren bei mir, steht aber nicht im Mietvertrag. Was passiert mit ihm, wenn mir was zustößt und ich sterbe?",
+      "text": 0.8460880517959595,
+      "beispielfrage": 0.9180668592453003
+    },
+    {
+      "id": 118,
+      "typ": "alltag",
+      "frage": "Beim Auszug will der Vermieter Geld für abgelaufenes Parkett. Ich hab da zehn Jahre ganz normal gewohnt. Muss ich das zahlen?",
+      "text": 0.8247939348220825,
+      "beispielfrage": 0.9066557288169861
+    },
+    {
+      "id": 119,
+      "typ": "alltag",
+      "frage": "Mein Vermieter will die Miete auf einen Schlag um 20 Prozent erhöhen. Ist das erlaubt?",
+      "text": 0.849410891532898,
+      "beispielfrage": 0.9480436444282532
+    },
+    {
+      "id": 120,
+      "typ": "alltag",
+      "frage": "Ich hab ein Schreiben bekommen, dass ich einer Mieterhöhung zustimmen soll. Wie lange hab ich Zeit dafür?",
+      "text": 0.875880241394043,
+      "beispielfrage": 0.9609953761100769
+    },
+    {
+      "id": 121,
+      "typ": "alltag",
+      "frage": "Wir haben eine Staffelmiete. Kann der Vermieter zusätzlich noch nach Mietspiegel erhöhen?",
+      "text": 0.8721165657043457,
+      "beispielfrage": 0.9332302808761597
+    },
+    {
+      "id": 122,
+      "typ": "alltag",
+      "frage": "Wie viel Kaution darf ein Vermieter maximal verlangen und muss ich alles auf einmal zahlen?",
+      "text": 0.8340195417404175,
+      "beispielfrage": 0.9327595233917236
+    },
+    {
+      "id": 123,
+      "typ": "alltag",
+      "frage": "Mein Vermieter hat meine Kaution einfach auf sein normales Girokonto gepackt. Darf der das?",
+      "text": 0.8291450142860413,
+      "beispielfrage": 0.9162095785140991
+    },
+    {
+      "id": 124,
+      "typ": "alltag",
+      "frage": "Der Vermieter will mir kündigen, weil seine Tochter in die Wohnung ziehen soll. Darf der das?",
+      "text": 0.8527276515960693,
+      "beispielfrage": 0.9815036654472351
+    },
+    {
+      "id": 125,
+      "typ": "alltag",
+      "frage": "Ich bin zwei Monate mit der Miete im Rückstand. Kann mich der Vermieter jetzt rauswerfen?",
+      "text": 0.853900671005249,
+      "beispielfrage": 0.9414032101631165
+    },
+    {
+      "id": 126,
+      "typ": "alltag",
+      "frage": "Ich hab einen neuen Job in einer anderen Stadt. Wie schnell komme ich aus meinem Mietvertrag raus?",
+      "text": 0.847737193107605,
+      "beispielfrage": 0.9203931093215942
+    },
+    {
+      "id": 127,
+      "typ": "ausserhalb",
+      "frage": "Laut Vertrag muss ich beim Auszug alles weiß streichen. Muss ich das wirklich?",
+      "text": 0.8193966746330261,
+      "beispielfrage": 0.89542555809021
+    },
+    {
+      "id": 128,
+      "typ": "alltag",
+      "frage": "Unser Haus bekommt neue Fenster und eine Dämmung. Wie viel darf der Vermieter danach auf die Miete draufschlagen?",
+      "text": 0.8458046913146973,
+      "beispielfrage": 0.9442715644836426
+    },
+    {
+      "id": 129,
+      "typ": "alltag",
+      "frage": "Unser Haus wurde verkauft. Gilt mein alter Mietvertrag noch oder kann der Neue alles ändern?",
+      "text": 0.8430783152580261,
+      "beispielfrage": 0.9209827780723572
+    },
+    {
+      "id": 130,
+      "typ": "ausserhalb",
+      "frage": "Mein Nachbar parkt dauernd vor meiner Garageneinfahrt. Was kann ich dagegen machen?",
+      "text": 0.7949402332305908,
+      "beispielfrage": 0.9150791168212891
+    }
+  ]
+}

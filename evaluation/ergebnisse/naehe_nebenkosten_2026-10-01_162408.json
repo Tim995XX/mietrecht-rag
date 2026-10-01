@@ -1,0 +1,184 @@
+{
+  "zeitpunkt": "2026-10-01T16:24:08",
+  "einstellungen": {
+    "modell": "intfloat/multilingual-e5-base",
+    "synonyme": null,
+    "umformulieren": false,
+    "beispielfragen": true,
+    "reranker": false,
+    "quellen": "alle",
+    "stichwortsuche": false,
+    "gliederung": false,
+    "fragen": "nebenkosten.json"
+  },
+  "fragen": [
+    {
+      "id": 201,
+      "typ": "alltag",
+      "frage": "Mein Vermieter hat mir die Grundsteuer in die Nebenkostenabrechnung reingeschrieben – darf der das einfach so auf mich abwälzen?",
+      "text": 0.8448939919471741,
+      "beispielfrage": 0.936570405960083
+    },
+    {
+      "id": 202,
+      "typ": "alltag",
+      "frage": "Wir haben einen Hausmeister, der auch mal kleinere Reparaturen macht. Muss ich den über die Nebenkosten mitbezahlen?",
+      "text": 0.8331488966941833,
+      "beispielfrage": 0.9250296950340271
+    },
+    {
+      "id": 203,
+      "typ": "alltag",
+      "frage": "Die Abrechnung für 2024 kam erst im Februar 2026. Muss ich die Nachzahlung von 380 Euro trotzdem noch zahlen?",
+      "text": 0.8243276476860046,
+      "beispielfrage": 0.8862020373344421
+    },
+    {
+      "id": 204,
+      "typ": "alltag",
+      "frage": "Ich wohne im Erdgeschoss und nutze den Aufzug nie. Warum soll ich trotzdem für den Aufzug zahlen?",
+      "text": 0.8267530202865601,
+      "beispielfrage": 0.9111884236335754
+    },
+    {
+      "id": 205,
+      "typ": "alltag",
+      "frage": "Darf der Vermieter Verwaltungskosten auf die Mieter umlegen? Bei mir steht \"Verwaltungspauschale 15 €\" in der Abrechnung.",
+      "text": 0.8500984907150269,
+      "beispielfrage": 0.9086145162582397
+    },
+    {
+      "id": 206,
+      "typ": "alltag",
+      "frage": "Wie lange hab ich Zeit, um gegen meine Nebenkostenabrechnung Einspruch einzulegen?",
+      "text": 0.8429592251777649,
+      "beispielfrage": 0.9374151825904846
+    },
+    {
+      "id": 207,
+      "typ": "alltag",
+      "frage": "Kann ich verlangen, die Rechnungen und Belege zur Nebenkostenabrechnung zu sehen, bevor ich zahle?",
+      "text": 0.8422167301177979,
+      "beispielfrage": 0.9273186922073364
+    },
+    {
+      "id": 208,
+      "typ": "alltag",
+      "frage": "Nach der letzten Abrechnung will mein Vermieter jetzt 60 Euro mehr Vorauszahlung im Monat. Darf der das einfach?",
+      "text": 0.8468102812767029,
+      "beispielfrage": 0.9103578925132751
+    },
+    {
+      "id": 209,
+      "typ": "alltag",
+      "frage": "Unser Garten wird von einer Firma gepflegt, nutzen dürfen wir Mieter ihn aber gar nicht. Muss ich die Gartenpflege trotzdem zahlen?",
+      "text": 0.8381494283676147,
+      "beispielfrage": 0.919241726398468
+    },
+    {
+      "id": 210,
+      "typ": "alltag",
+      "frage": "Welche Versicherungen darf der Vermieter in die Nebenkosten packen? Auch seine Haftpflicht?",
+      "text": 0.8517667055130005,
+      "beispielfrage": 0.9199768304824829
+    },
+    {
+      "id": 211,
+      "typ": "alltag",
+      "frage": "Wir zahlen über die Nebenkosten noch für Kabelfernsehen, obwohl ich nur Internet-Streaming nutze. Geht das überhaupt noch?",
+      "text": 0.8096257448196411,
+      "beispielfrage": 0.8925107717514038
+    },
+    {
+      "id": 212,
+      "typ": "alltag",
+      "frage": "Ist der Schornsteinfeger Teil der Nebenkosten?",
+      "text": 0.8361207246780396,
+      "beispielfrage": 0.921488881111145
+    },
+    {
+      "id": 213,
+      "typ": "alltag",
+      "frage": "Im Keller war ein Wasserrohrbruch, die Reparatur hat der Vermieter auf alle Mieter in der Nebenkostenabrechnung verteilt. Ist das erlaubt?",
+      "text": 0.8437674045562744,
+      "beispielfrage": 0.9126601815223694
+    },
+    {
+      "id": 214,
+      "typ": "alltag",
+      "frage": "Nach welchem Schlüssel werden die Nebenkosten verteilt, wenn im Mietvertrag nichts dazu steht? Nach Quadratmetern oder nach Personen?",
+      "text": 0.8434386253356934,
+      "beispielfrage": 0.905945897102356
+    },
+    {
+      "id": 215,
+      "typ": "alltag",
+      "frage": "Ich hab im Mietvertrag eine Nebenkostenpauschale von 150 Euro. Kann der Vermieter trotzdem eine Nachzahlung verlangen?",
+      "text": 0.849989652633667,
+      "beispielfrage": 0.9199508428573608
+    },
+    {
+      "id": 216,
+      "typ": "alltag",
+      "frage": "Als Vermieter: Ich habe Wasserzähler in allen Wohnungen einbauen lassen. Darf ich das Wasser jetzt nach Verbrauch abrechnen, obwohl im Vertrag Fläche steht?",
+      "text": 0.8389203548431396,
+      "beispielfrage": 0.9294000864028931
+    },
+    {
+      "id": 217,
+      "typ": "alltag",
+      "frage": "Der Vermieter hat die Hausreinigung jetzt an eine teure externe Firma vergeben statt an den Hausmeister. Muss ich die höheren Kosten einfach hinnehmen?",
+      "text": 0.8396446704864502,
+      "beispielfrage": 0.929449200630188
+    },
+    {
+      "id": 218,
+      "typ": "alltag",
+      "frage": "Sind die Kosten für die Müllabfuhr umlagefähig, und was ist mit Sperrmüll?",
+      "text": 0.8424566984176636,
+      "beispielfrage": 0.8898138999938965
+    },
+    {
+      "id": 219,
+      "typ": "alltag",
+      "frage": "Der Vermieter hat die Heizung auf Wärmelieferung durch einen Contractor umgestellt, und jetzt zahlen wir deutlich mehr. Darf er das?",
+      "text": 0.8637731671333313,
+      "beispielfrage": 0.9283392429351807
+    },
+    {
+      "id": 220,
+      "typ": "alltag",
+      "frage": "Kann mein Vermieter eine Klausel in den Mietvertrag schreiben, dass ich die Abrechnung schon nach zwei Monaten nicht mehr anfechten darf?",
+      "text": 0.8634185194969177,
+      "beispielfrage": 0.930140495300293
+    },
+    {
+      "id": 221,
+      "typ": "ausserhalb",
+      "frage": "Wie viel Prozent der Heizkosten müssen nach Verbrauch abgerechnet werden und wie viel nach Fläche?",
+      "text": 0.8452361822128296,
+      "beispielfrage": 0.8965229988098145
+    },
+    {
+      "id": 222,
+      "typ": "ausserhalb",
+      "frage": "Muss ich als Mieter die CO2-Kosten für die Heizung komplett alleine bezahlen?",
+      "text": 0.849662184715271,
+      "beispielfrage": 0.9286189675331116
+    },
+    {
+      "id": 223,
+      "typ": "ausserhalb",
+      "frage": "Mein Vermieter hat Rauchmelder gemietet und legt die Miete dafür auf uns um. Ist das okay?",
+      "text": 0.8403136730194092,
+      "beispielfrage": 0.9106482267379761
+    },
+    {
+      "id": 224,
+      "typ": "ausserhalb",
+      "frage": "Übernimmt das Jobcenter oder das Wohngeld meine Nebenkostennachzahlung?",
+      "text": 0.8163423538208008,
+      "beispielfrage": 0.8943530321121216
+    }
+  ]
+}
