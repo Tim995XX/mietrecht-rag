@@ -10,7 +10,7 @@ import pytest
 
 from rag_projekt import suche as suche_modul
 from rag_projekt.dokument import Dokument
-from rag_projekt.suche import Suche
+from rag_projekt.suche import Suche, _passage_text
 
 STICHWOERTER = ["miete", "kaution", "kündigung"]
 
@@ -158,3 +158,9 @@ def test_stichwortsuche_findet_seltenes_wort(tmp_path):
     mit = Suche(abschnitte, cache_ordner=tmp_path, stichwortsuche=True).suche(frage, anzahl=1)
     assert ohne[0].abschnitt.quelle == "BGB § 1"
     assert mit[0].abschnitt.quelle == "BetrKV § 2 Nr. 1"
+
+
+def test_gliederung_nur_mit_schalter_im_eingebetteten_text():
+    abschnitt = Dokument(text="Text.", quelle="BGB § 573c", titel="Fristen", gliederung="Wohnraum › Beendigung")
+    assert _passage_text(abschnitt) == "passage: BGB § 573c Fristen\nText."
+    assert _passage_text(abschnitt, gliederung=True) == "passage: BGB § 573c Fristen\nWohnraum › Beendigung\nText."

@@ -58,18 +58,46 @@ def _bereinige(text: str) -> str:
     return "\n".join(zeile for zeile in zeilen if zeile)
 
 
+def _ohne_gemeinsame_ebenen(gliederungen: list[list[str]]) -> list[list[str]]:
+    """Entfernt die vorderen Ebenen, die alle Paragraphen gemeinsam haben.
+
+    Im Mietrecht stehen alle Paragraphen unter "Recht der Schuldverhältnisse › Einzelne
+    Schuldverhältnisse › Mietvertrag, Pachtvertrag". Das unterscheidet sie nicht voneinander
+    und würde nur jeden eingebetteten Text um dieselben Wörter verlängern.
+    """
+    gemeinsam = 0
+    while gliederungen and all(
+        len(g) > gemeinsam and g[gemeinsam] == gliederungen[0][gemeinsam] for g in gliederungen
+    ):
+        gemeinsam += 1
+    return [g[gemeinsam:] for g in gliederungen]
+
+
 def parse_gesetz(xml_daten: bytes, von: str, bis: str) -> list[Dokument]:
     """Liest alle Paragraphen von `von` bis `bis` (jeweils einschließlich) aus.
 
     `von` und `bis` werden so angegeben, wie sie im Gesetz stehen, z. B. "§ 535".
     Die Paragraphen stehen in der XML-Datei in Gesetzesreihenfolge, deshalb
     sammeln wir einfach ab `von` und hören nach `bis` auf.
+
+    Die Gliederung (Buch, Abschnitt, Titel, Kapitel ...) steht in eigenen <norm>-Einträgen
+    vor den Paragraphen. Ihre Kennzahl hat 3 Ziffern je Ebene ("020080050020" = 4. Ebene).
+    Wir merken uns beim Durchlaufen die Titel der aktuellen Ebenen; jeder Paragraph
+    bekommt die Ebenen, unter denen er steht.
     """
     wurzel = ET.fromstring(xml_daten)
     dokumente = []
+    gliederungen = []
+    ebenen: list[str] = []  # Titel der aktuellen Gliederungsebenen, oberste zuerst
     im_bereich = False
 
     for norm in wurzel.iter("norm"):
+        einheit = norm.find("metadaten/gliederungseinheit")
+        if einheit is not None:
+            tiefe = len(einheit.findtext("gliederungskennzahl", "")) // 3
+            titel = _bereinige(einheit.findtext("gliederungstitel", "")).replace("\n", " ")
+            ebenen = ebenen[: tiefe - 1] + [titel]
+
         bezeichnung = norm.findtext("metadaten/enbez")
         if bezeichnung == von:
             im_bereich = True
@@ -89,10 +117,13 @@ def parse_gesetz(xml_daten: bytes, von: str, bis: str) -> list[Dokument]:
                         titel=norm.findtext("metadaten/titel") or "",
                     )
                 )
+                gliederungen.append(list(ebenen))
 
         if bezeichnung == bis:
             break
 
+    for dokument, gliederung in zip(dokumente, _ohne_gemeinsame_ebenen(gliederungen)):
+        dokument.gliederung = " › ".join(gliederung)
     return dokumente
 
 

@@ -235,6 +235,19 @@ Fehleranalyse aus Etappe 3 (Ursache → Lösung):
   - **Vorab festgelegt, nichts wird eingestellt:** Der Loader liest die Gliederungseinheiten (`gliederungskennzahl`, 3 Ziffern je Ebene) und gibt jedem Paragraphen die Titel seiner Ebenen mit, verbunden mit „ › “, ohne Bezeichnungen wie „Kapitel 5“ (Nummern tragen keine Bedeutung). Ebenen, die **alle** geladenen Paragraphen eines Gesetzes gemeinsam haben (Buch 2 › Abschnitt 8 › Titel 5 „Mietvertrag, Pachtvertrag“), werden weggelassen, weil sie nichts unterscheiden. Die Gliederung kommt als eigene Zeile in den eingebetteten Text, nur in die Text-Rangliste; Beispielfragen, Prompt und Prüfer bleiben unverändert. BetrKV hat keine Gliederung
   - **Vorab festgelegte Regel** (wie bei BM25, weil nichts eingestellt wird): alle vier Fragensätze mit D und `--quellen alle` (93 Fragen). Übernommen, wenn insgesamt **mindestens 2 Fragen mehr** unter die Top 5 und **kein Fragensatz mehr als 1 Frage verliert**
   - Hinweis: Der Holdout wurde schon für fünf Entscheidungen benutzt und ist nicht mehr ganz unabhängig. Fällt das Ergebnis knapp aus, vor der Übernahme an einem frischen Fragensatz prüfen
+  - Gebaut: `Dokument.gliederung`, Loader liest `gliederungseinheit` (gemeinsame Ebenen weg, z. B. § 573c → „Mietverhältnisse über Wohnraum › Beendigung des Mietverhältnisses › Mietverhältnisse auf unbestimmte Zeit“), Zerleger gibt sie weiter, `Suche(gliederung=True)`, Mess-Skript `--gliederung`. 5 neue Tests (92 gesamt). **Gegenprobe:** ohne Schalter auf allen vier Fragensätzen Frage für Frage dieselben Plätze und Top 5 wie am 2026-09-30
+  - **Ergebnis** (D, `--quellen alle`), Treffer@5 als Anzahl / Treffer@1 / MRR:
+
+    | Fragensatz | ohne Gliederung | mit Gliederung |
+    |---|---|---|
+    | Katalog (34) | 28 / 0,53 / 0,67 | **31** / 0,50 / 0,65 |
+    | Holdout (25) | 24 / 0,68 / 0,77 | 23 / 0,64 / 0,75 |
+    | Nebenkosten (20) | 18 / 0,75 / 0,79 | 18 / 0,75 / 0,80 |
+    | Nebenkosten 2 (14) | 11 / 0,50 / 0,65 | 11 / 0,50 / 0,64 |
+    | **gesamt (93)** | **81** | **83** |
+  - Gewonnen (Top 5): Katalog 9 WhatsApp-Kündigung (6 → 5), 13 Modernisierung ankündigen (8 → 4), 22 Haus verkauft (6 → 3). Verloren: Holdout 112 Fenster schon beim Einzug undicht (5 → 9). Weitere Verschiebungen innerhalb der Top 5 in beide Richtungen (z. B. 114 Schimmel 5 → 2, Katalog 4 Handwerker 2 → 4, 28 befristeter Vertrag 1 → 3); außerhalb der Top 5: 18 Untervermietung 10 → nicht unter 10
+  - **Nach der Regel formal erfüllt** (+2 genau an der Grenze, kein Satz verliert mehr als 1). **Aber knapp:** Der Gewinn kommt nur aus dem Katalog (am längsten benutzt), der Holdout verliert 1, Treffer@1 und MRR sinken auf 3 von 4 Sätzen. Nach dem Hinweis oben → **noch nicht übernommen**, Schalter bleibt aus; erst an einem frischen Fragensatz prüfen
+  - Ergebnisdateien: ohne `suche_2026-10-01_140731`, `suche_holdout_2026-10-01_140904`, `suche_nebenkosten_2026-10-01_140939`, `suche_nebenkosten_2_2026-10-01_141014`; mit `suche_2026-10-01_140846`, `suche_holdout_2026-10-01_140922`, `suche_nebenkosten_2026-10-01_140956`, `suche_nebenkosten_2_2026-10-01_141031`
 - **Weitere Vorschläge aus der Recherche (2026-10-01), noch nicht gemessen:**
   - [ ] „Nichts gefunden“ zuverlässiger erkennen: Schwellenwert für die Ähnlichkeit (am Katalog festlegen) oder eigener Prüfschritt vor der Antwort. Anlass: Holdout „außerhalb“ mit D nur 0,40–0,80
   - [ ] `BAAI/bge-m3` mit seiner gelernten Stichwortsuche („sparse“) als Ersatz für das verworfene BM25

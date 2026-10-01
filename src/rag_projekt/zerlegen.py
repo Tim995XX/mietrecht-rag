@@ -10,6 +10,7 @@ aufeinander auf, die Nummern einer Aufzählung sind eigenständige Posten. In Gr
 """
 
 import re
+from dataclasses import replace
 
 from rag_projekt.dokument import Dokument
 
@@ -90,10 +91,10 @@ def zerlege_dokument(dokument: Dokument, max_woerter: int = MAX_WOERTER) -> list
         gruppen = _gruppiere(teile, max_woerter) if gruppieren else _einzeln(teile, nummer)
         if len(gruppen) > 1:
             return [
-                Dokument(
+                replace(
+                    dokument,
                     text="\n".join(gruppe),
                     quelle=f"{dokument.quelle} {_bezeichnung(gruppe, nummer, kuerzel)}".strip(),
-                    titel=dokument.titel,
                 )
                 for gruppe in gruppen
             ]

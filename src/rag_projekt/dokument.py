@@ -10,3 +10,4 @@ class Dokument:
     text: str
     quelle: str  # z. B. "BGB § 536" oder eine URL
     titel: str = ""
+    gliederung: str = ""  # Lage im Gesetz, z. B. "Mietverhältnisse über Wohnraum › Die Miete"

@@ -4,7 +4,7 @@ Start mit:  python -m rag_projekt.evaluation suche
             python -m rag_projekt.evaluation antworten [--anzahl N]
 Mit --synonyme frage|abschnitte|beide wird die Synonymliste eingeschaltet (siehe register.py).
 Mit --fragen evaluation/holdout.json wird ein anderer Fragenkatalog gemessen.
-Weitere Bausteine: --umformulieren, --beispielfragen (siehe anreicherung.py), --stichwortsuche
+Weitere Bausteine: --umformulieren, --beispielfragen (siehe anreicherung.py), --stichwortsuche, --gliederung
 (BM25, siehe bm25.py), --reranker;
 --wiederholungen N misst die Suche N-mal (nötig, sobald das Sprachmodell mitspielt).
 """
@@ -232,7 +232,7 @@ def _lade_suche(varianten: dict) -> Suche:
     return Suche(zerlege(dokumente), synonyme=varianten["synonyme"],
                  umformulierer=umformulierer, beispielfragen=beispielfragen,
                  reranker=RERANKER if varianten["reranker"] else None,
-                 stichwortsuche=varianten["stichwortsuche"])
+                 stichwortsuche=varianten["stichwortsuche"], gliederung=varianten["gliederung"])
 
 
 def _art(art: str, fragen_datei: Path) -> str:
@@ -329,6 +329,7 @@ if __name__ == "__main__":
     parser.add_argument("--umformulieren", action="store_true", help="Frage vom Sprachmodell umformulieren lassen")
     parser.add_argument("--beispielfragen", action="store_true", help="Beispielfragen je Abschnitt mit durchsuchen")
     parser.add_argument("--stichwortsuche", action="store_true", help="BM25 als weitere Rangliste (RRF)")
+    parser.add_argument("--gliederung", action="store_true", help="Gliederung des Gesetzes mit einbetten")
     parser.add_argument("--reranker", action="store_true", help=f"Top {KANDIDATEN} mit {RERANKER} neu sortieren")
     parser.add_argument("--quellen", choices=QUELLEN, default="bgb",
                         help="bgb: nur BGB-Mietrecht (Standard, wie alle bisherigen Messungen); alle: BGB + BetrKV")
@@ -337,7 +338,8 @@ if __name__ == "__main__":
     fragen_datei = argumente.fragen.resolve()
     varianten = {"synonyme": argumente.synonyme, "umformulieren": argumente.umformulieren,
                  "beispielfragen": argumente.beispielfragen, "reranker": argumente.reranker,
-                 "quellen": argumente.quellen, "stichwortsuche": argumente.stichwortsuche}
+                 "quellen": argumente.quellen, "stichwortsuche": argumente.stichwortsuche,
+                 "gliederung": argumente.gliederung}
     if argumente.art == "suche":
         main_suche(varianten, fragen_datei, argumente.wiederholungen)
     else:

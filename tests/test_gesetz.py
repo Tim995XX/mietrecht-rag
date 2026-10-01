@@ -90,6 +90,48 @@ def test_unbekannter_startparagraph_liefert_nichts():
     assert parse_gesetz(MINI_GESETZ, von="§ 99", bis="§ 100") == []
 
 
+def test_ohne_gliederung_im_xml_bleibt_sie_leer(dokumente):
+    assert [d.gliederung for d in dokumente] == ["", "", ""]
+
+
+def _einheit(kennzahl: str, titel: str) -> str:
+    """Eine Gliederungseinheit, wie sie im XML vor den Paragraphen steht."""
+    return (f"<norm><metadaten><jurabk>BGB</jurabk><gliederungseinheit><gliederungskennzahl>{kennzahl}"
+            f"</gliederungskennzahl><gliederungstitel>{titel}</gliederungstitel></gliederungseinheit>"
+            "</metadaten></norm>")
+
+
+def _paragraph(nummer: str) -> str:
+    return (f"<norm><metadaten><jurabk>BGB</jurabk><enbez>§ {nummer}</enbez></metadaten>"
+            f"<textdaten><text><Content><P>Text {nummer}.</P></Content></text></textdaten></norm>")
+
+
+GEGLIEDERTES_GESETZ = ("<dokumente>" + "".join([
+    _einheit("010", "Buch eins"),
+    _paragraph("1"),
+    _einheit("020", "Schuldrecht"),
+    _einheit("020010", "Miete"),
+    _einheit("020010010", "Allgemeines"),
+    _paragraph("2"),
+    _einheit("020010020", "Wohnraum"),
+    _einheit("020010020010", "Die\n   Miete"),
+    _paragraph("3"),
+    _einheit("020010030", "Andere Sachen"),
+    _paragraph("4"),
+]) + "</dokumente>").encode("utf-8")
+
+
+def test_gliederung_ohne_gemeinsame_ebenen():
+    # "Schuldrecht › Miete" haben alle drei gemeinsam → weggelassen; "Buch eins" ist vorbei
+    dokumente = parse_gesetz(GEGLIEDERTES_GESETZ, von="§ 2", bis="§ 4")
+    assert [d.gliederung for d in dokumente] == ["Allgemeines", "Wohnraum › Die Miete", "Andere Sachen"]
+
+
+def test_gliederung_eines_einzelnen_paragraphen_ist_leer():
+    # Bei nur einem Paragraphen ist alles gemeinsam
+    assert parse_gesetz(GEGLIEDERTES_GESETZ, von="§ 3", bis="§ 3")[0].gliederung == ""
+
+
 # --- lade_gesetz_xml ---------------------------------------------------------
 
 

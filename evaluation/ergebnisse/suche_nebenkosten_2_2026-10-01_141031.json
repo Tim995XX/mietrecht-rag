@@ -1,0 +1,287 @@
+{
+  "zeitpunkt": "2026-10-01T14:10:31",
+  "einstellungen": {
+    "modell": "intfloat/multilingual-e5-base",
+    "max_woerter": 200,
+    "synonyme": null,
+    "umformulieren": false,
+    "beispielfragen": true,
+    "reranker": false,
+    "quellen": "alle",
+    "stichwortsuche": false,
+    "gliederung": true,
+    "fragen": "nebenkosten_2.json",
+    "wiederholungen": 1
+  },
+  "kennzahlen": {
+    "alle": {
+      "treffer@1": 0.5,
+      "treffer@3": 0.7857142857142857,
+      "treffer@5": 0.7857142857142857,
+      "mrr": 0.6398809523809524
+    },
+    "alltag": {
+      "treffer@1": 0.5,
+      "treffer@3": 0.7857142857142857,
+      "treffer@5": 0.7857142857142857,
+      "mrr": 0.6398809523809524
+    }
+  },
+  "fragen": [
+    {
+      "id": 301,
+      "typ": "alltag",
+      "frage": "Ich wohne im Erdgeschoss und fahre nie mit dem Aufzug. Trotzdem stehen die Aufzugskosten in meiner Nebenkostenabrechnung. Muss ich die echt mitbezahlen?",
+      "erwartet": [
+        "§ 2",
+        "§ 556a"
+      ],
+      "rang": 1,
+      "gefunden": [
+        "BGB § 556a",
+        "BGB § 569 Abs. 2a",
+        "BGB § 556 Abs. 4–5",
+        "BGB § 556 Abs. 1–2",
+        "BetrKV § 2 Nr. 14"
+      ],
+      "anfrage": "Ich wohne im Erdgeschoss und fahre nie mit dem Aufzug. Trotzdem stehen die Aufzugskosten in meiner Nebenkostenabrechnung. Muss ich die echt mitbezahlen?",
+      "sekunden": 0.126
+    },
+    {
+      "id": 302,
+      "typ": "alltag",
+      "frage": "Im Keller waren Ratten, der Vermieter hat einen Kammerjäger geholt und jetzt steht \"Ungezieferbekämpfung 180 €\" in der Abrechnung. Darf der das auf uns abwälzen?",
+      "erwartet": [
+        "§ 2"
+      ],
+      "rang": 1,
+      "gefunden": [
+        "BetrKV § 2 Nr. 9",
+        "BGB § 552",
+        "BGB § 556g Abs. 1a",
+        "BGB § 556a",
+        "BGB § 536d"
+      ],
+      "anfrage": "Im Keller waren Ratten, der Vermieter hat einen Kammerjäger geholt und jetzt steht \"Ungezieferbekämpfung 180 €\" in der Abrechnung. Darf der das auf uns abwälzen?",
+      "sekunden": 0.211
+    },
+    {
+      "id": 303,
+      "typ": "alltag",
+      "frage": "Grundsteuer auf Mieter umlegen – geht das?",
+      "erwartet": [
+        "§ 2"
+      ],
+      "rang": null,
+      "gefunden": [
+        "BGB § 566b",
+        "BGB § 566d",
+        "BGB § 558 Abs. 1–2",
+        "BGB § 566",
+        "BGB § 566c"
+      ],
+      "anfrage": "Grundsteuer auf Mieter umlegen – geht das?",
+      "sekunden": 0.149
+    },
+    {
+      "id": 304,
+      "typ": "alltag",
+      "frage": "Unser Hausmeister wird über die Nebenkosten bezahlt, aber der tauscht auch kaputte Wasserhähne und repariert die Haustür. Darf der Vermieter die Stunden dafür einfach mit in die Hausmeisterkosten packen?",
+      "erwartet": [
+        "§ 2"
+      ],
+      "rang": 1,
+      "gefunden": [
+        "BetrKV § 2 Nr. 14",
+        "BetrKV § 1",
+        "BGB § 556a",
+        "BGB § 539",
+        "BetrKV § 2 Nr. 9"
+      ],
+      "anfrage": "Unser Hausmeister wird über die Nebenkosten bezahlt, aber der tauscht auch kaputte Wasserhähne und repariert die Haustür. Darf der Vermieter die Stunden dafür einfach mit in die Hausmeisterkosten packen?",
+      "sekunden": 0.216
+    },
+    {
+      "id": 305,
+      "typ": "alltag",
+      "frage": "Wasser wird bei uns nach Quadratmetern abgerechnet, obwohl jede Wohnung eine eigene Wasseruhr hat. Ich lebe allein, nebenan wohnt eine fünfköpfige Familie. Ist das erlaubt?",
+      "erwartet": [
+        "§ 556a"
+      ],
+      "rang": 3,
+      "gefunden": [
+        "BGB § 559f Abs. 1",
+        "BGB § 559 Abs. 3a",
+        "BGB § 556a",
+        "BetrKV § 2 Nr. 5",
+        "BGB § 558a"
+      ],
+      "anfrage": "Wasser wird bei uns nach Quadratmetern abgerechnet, obwohl jede Wohnung eine eigene Wasseruhr hat. Ich lebe allein, nebenan wohnt eine fünfköpfige Familie. Ist das erlaubt?",
+      "sekunden": 0.206
+    },
+    {
+      "id": 306,
+      "typ": "alltag",
+      "frage": "Wartung der Gastherme in der Nebenkostenabrechnung ok?",
+      "erwartet": [
+        "§ 2"
+      ],
+      "rang": 2,
+      "gefunden": [
+        "BGB § 556 Abs. 3–3a",
+        "BetrKV § 2 Nr. 5",
+        "BetrKV § 2 Nr. 14",
+        "BGB § 556 Abs. 4–5",
+        "BetrKV § 2 Nr. 4"
+      ],
+      "anfrage": "Wartung der Gastherme in der Nebenkostenabrechnung ok?",
+      "sekunden": 0.175
+    },
+    {
+      "id": 307,
+      "typ": "alltag",
+      "frage": "Früher haben wir das Treppenhaus selbst geputzt, jetzt hat der Vermieter eine Reinigungsfirma beauftragt und das kostet uns plötzlich 35 € im Monat mehr. Muss ich das hinnehmen?",
+      "erwartet": [
+        "§ 2"
+      ],
+      "rang": 1,
+      "gefunden": [
+        "BetrKV § 2 Nr. 9",
+        "BGB § 559c Abs. 1–3",
+        "BGB § 556c",
+        "BGB § 556 Abs. 1–2",
+        "BetrKV § 2 Nr. 8"
+      ],
+      "anfrage": "Früher haben wir das Treppenhaus selbst geputzt, jetzt hat der Vermieter eine Reinigungsfirma beauftragt und das kostet uns plötzlich 35 € im Monat mehr. Muss ich das hinnehmen?",
+      "sekunden": 0.219
+    },
+    {
+      "id": 308,
+      "typ": "alltag",
+      "frage": "Im Hof gibt es einen kleinen Spielplatz. Letztes Jahr wurde der Sand im Sandkasten ausgetauscht und das taucht jetzt in der Abrechnung unter Gartenpflege auf. Ich hab keine Kinder – darf das trotzdem umgelegt werden?",
+      "erwartet": [
+        "§ 2"
+      ],
+      "rang": 1,
+      "gefunden": [
+        "BetrKV § 2 Nr. 10",
+        "BGB § 556a",
+        "BGB § 555d Abs. 1–3",
+        "BGB § 562b",
+        "BGB § 536"
+      ],
+      "anfrage": "Im Hof gibt es einen kleinen Spielplatz. Letztes Jahr wurde der Sand im Sandkasten ausgetauscht und das taucht jetzt in der Abrechnung unter Gartenpflege auf. Ich hab keine Kinder – darf das trotzdem umgelegt werden?",
+      "sekunden": 0.219
+    },
+    {
+      "id": 309,
+      "typ": "alltag",
+      "frage": "Welche Versicherungen darf der Vermieter mir eigentlich berechnen? Bei mir stehen Gebäudeversicherung, Haftpflicht und irgendeine Glasversicherung drin.",
+      "erwartet": [
+        "§ 2"
+      ],
+      "rang": 1,
+      "gefunden": [
+        "BetrKV § 2 Nr. 13",
+        "BGB § 556 Abs. 3–3a",
+        "BGB § 562",
+        "BGB § 556g Abs. 2–4",
+        "BGB § 556a"
+      ],
+      "anfrage": "Welche Versicherungen darf der Vermieter mir eigentlich berechnen? Bei mir stehen Gebäudeversicherung, Haftpflicht und irgendeine Glasversicherung drin.",
+      "sekunden": 0.207
+    },
+    {
+      "id": 310,
+      "typ": "alltag",
+      "frage": "Seit Jahren zahle ich über die Nebenkosten fürs Kabelfernsehen, dabei hab ich gar keinen Fernseher und nutze nur Glasfaser-Internet von einem anderen Anbieter. Muss ich den Kabelanschluss weiter mitbezahlen?",
+      "erwartet": [
+        "§ 2"
+      ],
+      "rang": 2,
+      "gefunden": [
+        "BGB § 556 Abs. 3–3a",
+        "BetrKV § 2 Nr. 15",
+        "BGB § 559 Abs. 1–3",
+        "BGB § 563b",
+        "BGB § 556a"
+      ],
+      "anfrage": "Seit Jahren zahle ich über die Nebenkosten fürs Kabelfernsehen, dabei hab ich gar keinen Fernseher und nutze nur Glasfaser-Internet von einem anderen Anbieter. Muss ich den Kabelanschluss weiter mitbezahlen?",
+      "sekunden": 0.255
+    },
+    {
+      "id": 311,
+      "typ": "alltag",
+      "frage": "Kosten für die Hausverwaltung in der Nebenkostenabrechnung – darf der Vermieter das?",
+      "erwartet": [
+        "§ 1"
+      ],
+      "rang": 2,
+      "gefunden": [
+        "BetrKV § 2 Nr. 14",
+        "BetrKV § 1",
+        "BGB § 556a",
+        "BGB § 556 Abs. 4–5",
+        "BGB § 556 Abs. 3–3a"
+      ],
+      "anfrage": "Kosten für die Hausverwaltung in der Nebenkostenabrechnung – darf der Vermieter das?",
+      "sekunden": 0.175
+    },
+    {
+      "id": 312,
+      "typ": "alltag",
+      "frage": "Bei \"sonstige Betriebskosten\" stehen 240 € für die Reinigung der Dachrinnen. Was darf da überhaupt drunterfallen?",
+      "erwartet": [
+        "§ 2",
+        "§ 1"
+      ],
+      "rang": 8,
+      "gefunden": [
+        "BetrKV § 2 Nr. 12",
+        "BetrKV § 2 Nr. 9",
+        "BetrKV § 2 Nr. 14",
+        "BetrKV § 2 Nr. 8",
+        "BetrKV § 2 Nr. 4"
+      ],
+      "anfrage": "Bei \"sonstige Betriebskosten\" stehen 240 € für die Reinigung der Dachrinnen. Was darf da überhaupt drunterfallen?",
+      "sekunden": 0.181
+    },
+    {
+      "id": 313,
+      "typ": "alltag",
+      "frage": "Muss mir der Vermieter die Originalrechnungen zeigen, wenn ich die Nebenkostenabrechnung prüfen will?",
+      "erwartet": [
+        "§ 556"
+      ],
+      "rang": 1,
+      "gefunden": [
+        "BGB § 556 Abs. 4–5",
+        "BGB § 566d",
+        "BGB § 556 Abs. 3–3a",
+        "BGB § 556g Abs. 2–4",
+        "BGB § 556a"
+      ],
+      "anfrage": "Muss mir der Vermieter die Originalrechnungen zeigen, wenn ich die Nebenkostenabrechnung prüfen will?",
+      "sekunden": 0.176
+    },
+    {
+      "id": 315,
+      "typ": "alltag",
+      "frage": "Der Aufzug ist seit drei Monaten kaputt und ich wohne im 5. Stock. Darf ich deswegen die Miete oder die Nebenkosten kürzen?",
+      "erwartet": [
+        "§ 536"
+      ],
+      "rang": null,
+      "gefunden": [
+        "BGB § 559c Abs. 1–3",
+        "BGB § 556e",
+        "BGB § 559 Abs. 4–6",
+        "BGB § 556a",
+        "BGB § 559e Abs. 3–5"
+      ],
+      "anfrage": "Der Aufzug ist seit drei Monaten kaputt und ich wohne im 5. Stock. Darf ich deswegen die Miete oder die Nebenkosten kürzen?",
+      "sekunden": 0.197
+    }
+  ],
+  "sekunden_median": 0.206
+}

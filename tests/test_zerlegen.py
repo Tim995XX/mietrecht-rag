@@ -74,3 +74,10 @@ def test_zerlege_behaelt_reihenfolge():
         "BGB § 2 Abs. 1",
         "BGB § 2 Abs. 2",
     ]
+
+
+def test_abschnitte_behalten_gliederung():
+    lang = Dokument(text="(1) " + "a " * 150 + "\n(2) " + "b " * 150, quelle="BGB § 2", gliederung="Wohnraum")
+    abschnitte = zerlege_dokument(lang)
+    assert len(abschnitte) == 2
+    assert [a.gliederung for a in abschnitte] == ["Wohnraum", "Wohnraum"]

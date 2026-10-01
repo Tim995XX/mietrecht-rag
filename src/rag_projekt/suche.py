@@ -52,9 +52,12 @@ def _rrf(werte_je_liste: list[np.ndarray]) -> np.ndarray:
     return sum(1 / (RRF_K + _plaetze(werte)) for werte in werte_je_liste)
 
 
-def _passage_text(abschnitt: Dokument, register: list[Eintrag] | None = None) -> str:
+def _passage_text(abschnitt: Dokument, register: list[Eintrag] | None = None, gliederung: bool = False) -> str:
     """Der Text, der eingebettet wird. e5-Modelle erwarten die Vorsilbe "passage: "."""
-    text = f"passage: {abschnitt.quelle} {abschnitt.titel}\n{abschnitt.text}"
+    kopf = f"passage: {abschnitt.quelle} {abschnitt.titel}"
+    if gliederung and abschnitt.gliederung:
+        kopf = f"{kopf}\n{abschnitt.gliederung}"
+    text = f"{kopf}\n{abschnitt.text}"
     woerter = stichwoerter(abschnitt, register) if register else []
     return f"{text}\nStichwörter: {', '.join(woerter)}" if woerter else text
 
@@ -71,6 +74,7 @@ class Suche:
         beispielfragen: dict[str, list[str]] | None = None,
         reranker: str | None = None,
         stichwortsuche: bool = False,
+        gliederung: bool = False,
     ):
         """
         umformulierer: übersetzt die Frage vor der Suche in Gesetzessprache (siehe anreicherung.py);
@@ -80,6 +84,9 @@ class Suche:
             die mit der Text-Rangliste verschmolzen wird (siehe _rrf).
         stichwortsuche: BM25 über Quelle, Titel und Text als weitere Rangliste in der RRF
             (siehe bm25.py); hilft bei seltenen, exakten Fachwörtern.
+        gliederung: Lage des Abschnitts im Gesetz (z. B. "Mietverhältnisse über Wohnraum ›
+            Beendigung des Mietverhältnisses") als eigene Zeile in den eingebetteten Text
+            ("Contextual Retrieval"). Wirkt nur auf die Text-Rangliste, nicht auf Beispielfragen.
         reranker: Name eines Cross-Encoder-Modells. Es liest Frage und Abschnitt gemeinsam und
             sortiert die besten KANDIDATEN Treffer der Vektorsuche neu (genauer, aber langsamer).
         """
@@ -96,7 +103,7 @@ class Suche:
         abschnitt_register = register if synonyme in ("abschnitte", "beide") else None
         self._cache_ordner = cache_ordner
         self._cache_name = modell_name.replace("/", "_")
-        texte = [_passage_text(a, abschnitt_register) for a in abschnitte]
+        texte = [_passage_text(a, abschnitt_register, gliederung) for a in abschnitte]
         self.vektoren = self._lade_oder_berechne(texte)
         self.bm25 = BM25([f"{a.quelle} {a.titel}\n{a.text}" for a in abschnitte]) if stichwortsuche else None
 

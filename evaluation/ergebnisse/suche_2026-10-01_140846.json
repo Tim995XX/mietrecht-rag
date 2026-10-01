@@ -1,0 +1,653 @@
+{
+  "zeitpunkt": "2026-10-01T14:08:46",
+  "einstellungen": {
+    "modell": "intfloat/multilingual-e5-base",
+    "max_woerter": 200,
+    "synonyme": null,
+    "umformulieren": false,
+    "beispielfragen": true,
+    "reranker": false,
+    "quellen": "alle",
+    "stichwortsuche": false,
+    "gliederung": true,
+    "fragen": "fragen.json",
+    "wiederholungen": 1
+  },
+  "kennzahlen": {
+    "alle": {
+      "treffer@1": 0.5,
+      "treffer@3": 0.7941176470588235,
+      "treffer@5": 0.9117647058823529,
+      "mrr": 0.6534313725490195
+    },
+    "alltag": {
+      "treffer@1": 0.5,
+      "treffer@3": 0.8214285714285714,
+      "treffer@5": 0.9642857142857143,
+      "mrr": 0.6648809523809524
+    },
+    "fachlich": {
+      "treffer@1": 0.5,
+      "treffer@3": 0.6666666666666666,
+      "treffer@5": 0.6666666666666666,
+      "mrr": 0.6
+    }
+  },
+  "fragen": [
+    {
+      "id": 1,
+      "typ": "alltag",
+      "frage": "Wie hoch darf die Kaution höchstens sein?",
+      "erwartet": [
+        "§ 551"
+      ],
+      "rang": 3,
+      "gefunden": [
+        "BGB § 559 Abs. 3a",
+        "BGB § 569 Abs. 2a",
+        "BGB § 551",
+        "BGB § 558 Abs. 3–4",
+        "BGB § 556d Abs. 1"
+      ],
+      "anfrage": "Wie hoch darf die Kaution höchstens sein?",
+      "sekunden": 0.068
+    },
+    {
+      "id": 2,
+      "typ": "alltag",
+      "frage": "Darf ich die Kaution in Raten zahlen?",
+      "erwartet": [
+        "§ 551"
+      ],
+      "rang": 1,
+      "gefunden": [
+        "BGB § 551",
+        "BGB § 569 Abs. 2a",
+        "BGB § 558 Abs. 3–4",
+        "BGB § 563b",
+        "BGB § 556 Abs. 1–2"
+      ],
+      "anfrage": "Darf ich die Kaution in Raten zahlen?",
+      "sekunden": 0.148
+    },
+    {
+      "id": 3,
+      "typ": "alltag",
+      "frage": "In meiner Wohnung ist Schimmel, darf ich weniger Miete zahlen?",
+      "erwartet": [
+        "§ 536"
+      ],
+      "rang": 3,
+      "gefunden": [
+        "BGB § 536d",
+        "BGB § 573b",
+        "BGB § 536",
+        "BGB § 556b",
+        "BGB § 569 Abs. 1–2"
+      ],
+      "anfrage": "In meiner Wohnung ist Schimmel, darf ich weniger Miete zahlen?",
+      "sekunden": 0.151
+    },
+    {
+      "id": 4,
+      "typ": "alltag",
+      "frage": "Die Heizung ist kaputt und der Vermieter reagiert nicht. Darf ich selbst einen Handwerker holen und mir die Kosten erstatten lassen?",
+      "erwartet": [
+        "§ 536a"
+      ],
+      "rang": 4,
+      "gefunden": [
+        "BGB § 556c",
+        "BetrKV § 2 Nr. 4",
+        "BetrKV § 1",
+        "BGB § 536a",
+        "BGB § 539"
+      ],
+      "anfrage": "Die Heizung ist kaputt und der Vermieter reagiert nicht. Darf ich selbst einen Handwerker holen und mir die Kosten erstatten lassen?",
+      "sekunden": 0.176
+    },
+    {
+      "id": 5,
+      "typ": "alltag",
+      "frage": "Muss ich dem Vermieter einen Wasserschaden melden?",
+      "erwartet": [
+        "§ 536c"
+      ],
+      "rang": 2,
+      "gefunden": [
+        "BGB § 536a",
+        "BGB § 536c",
+        "BGB § 571",
+        "BGB § 566e",
+        "BGB § 556g Abs. 2–4"
+      ],
+      "anfrage": "Muss ich dem Vermieter einen Wasserschaden melden?",
+      "sekunden": 0.148
+    },
+    {
+      "id": 6,
+      "typ": "alltag",
+      "frage": "Wann darf der Vermieter wegen Eigenbedarf kündigen?",
+      "erwartet": [
+        "§ 573"
+      ],
+      "rang": 3,
+      "gefunden": [
+        "BGB § 573a",
+        "BGB § 561",
+        "BGB § 573",
+        "BGB § 555e",
+        "BGB § 573d"
+      ],
+      "anfrage": "Wann darf der Vermieter wegen Eigenbedarf kündigen?",
+      "sekunden": 0.15
+    },
+    {
+      "id": 7,
+      "typ": "alltag",
+      "frage": "Wie lange ist meine Kündigungsfrist als Mieter?",
+      "erwartet": [
+        "§ 573c"
+      ],
+      "rang": 4,
+      "gefunden": [
+        "BGB § 575a",
+        "BGB § 580",
+        "BGB § 580a Abs. 4",
+        "BGB § 573c",
+        "BGB § 542"
+      ],
+      "anfrage": "Wie lange ist meine Kündigungsfrist als Mieter?",
+      "sekunden": 0.154
+    },
+    {
+      "id": 8,
+      "typ": "alltag",
+      "frage": "Ich wohne seit neun Jahren in der Wohnung. Wie lange ist die Kündigungsfrist, wenn der Vermieter kündigt?",
+      "erwartet": [
+        "§ 573c"
+      ],
+      "rang": 1,
+      "gefunden": [
+        "BGB § 573c",
+        "BGB § 576",
+        "BGB § 550",
+        "BGB § 575a",
+        "BGB § 573a"
+      ],
+      "anfrage": "Ich wohne seit neun Jahren in der Wohnung. Wie lange ist die Kündigungsfrist, wenn der Vermieter kündigt?",
+      "sekunden": 0.179
+    },
+    {
+      "id": 9,
+      "typ": "alltag",
+      "frage": "Kann ich meine Wohnung per WhatsApp kündigen?",
+      "erwartet": [
+        "§ 568"
+      ],
+      "rang": 5,
+      "gefunden": [
+        "BGB § 573a",
+        "BGB § 573",
+        "BGB § 577a Abs. 2a–3",
+        "BGB § 576",
+        "BGB § 568"
+      ],
+      "anfrage": "Kann ich meine Wohnung per WhatsApp kündigen?",
+      "sekunden": 0.143
+    },
+    {
+      "id": 10,
+      "typ": "alltag",
+      "frage": "Wie oft darf die Miete erhöht werden?",
+      "erwartet": [
+        "§ 558"
+      ],
+      "rang": 1,
+      "gefunden": [
+        "BGB § 558 Abs. 1–2",
+        "BGB § 558 Abs. 3–4",
+        "BGB § 557a",
+        "BGB § 559 Abs. 3a",
+        "BGB § 559e Abs. 3–5"
+      ],
+      "anfrage": "Wie oft darf die Miete erhöht werden?",
+      "sekunden": 0.139
+    },
+    {
+      "id": 11,
+      "typ": "alltag",
+      "frage": "Um wie viel Prozent darf die Miete in drei Jahren höchstens steigen?",
+      "erwartet": [
+        "§ 558"
+      ],
+      "rang": 1,
+      "gefunden": [
+        "BGB § 558 Abs. 3–4",
+        "BGB § 559e Abs. 3–5",
+        "BGB § 559 Abs. 3a",
+        "BGB § 558 Abs. 5–6",
+        "BGB § 557a"
+      ],
+      "anfrage": "Um wie viel Prozent darf die Miete in drei Jahren höchstens steigen?",
+      "sekunden": 0.166
+    },
+    {
+      "id": 12,
+      "typ": "alltag",
+      "frage": "Der Vermieter will das Bad modernisieren, muss ich das dulden?",
+      "erwartet": [
+        "§ 555d"
+      ],
+      "rang": 2,
+      "gefunden": [
+        "BGB § 555b",
+        "BGB § 555d Abs. 1–3",
+        "BGB § 555d Abs. 4–7",
+        "BGB § 559c Abs. 4–5",
+        "BGB § 555e"
+      ],
+      "anfrage": "Der Vermieter will das Bad modernisieren, muss ich das dulden?",
+      "sekunden": 0.173
+    },
+    {
+      "id": 13,
+      "typ": "alltag",
+      "frage": "Wie lange vorher muss mir eine Modernisierung angekündigt werden?",
+      "erwartet": [
+        "§ 555c"
+      ],
+      "rang": 4,
+      "gefunden": [
+        "BGB § 555e",
+        "BGB § 555d Abs. 1–3",
+        "BGB § 559c Abs. 4–5",
+        "BGB § 555c",
+        "BGB § 555d Abs. 4–7"
+      ],
+      "anfrage": "Wie lange vorher muss mir eine Modernisierung angekündigt werden?",
+      "sekunden": 0.134
+    },
+    {
+      "id": 14,
+      "typ": "alltag",
+      "frage": "Wie viel darf der Vermieter nach einer Modernisierung auf die Miete aufschlagen?",
+      "erwartet": [
+        "§ 559"
+      ],
+      "rang": 1,
+      "gefunden": [
+        "BGB § 559 Abs. 3a",
+        "BGB § 559c Abs. 1–3",
+        "BGB § 559 Abs. 1–3",
+        "BGB § 556e",
+        "BGB § 559e Abs. 1–2"
+      ],
+      "anfrage": "Wie viel darf der Vermieter nach einer Modernisierung auf die Miete aufschlagen?",
+      "sekunden": 0.149
+    },
+    {
+      "id": 15,
+      "typ": "alltag",
+      "frage": "Bis wann muss ich die Miete jeden Monat bezahlen?",
+      "erwartet": [
+        "§ 556b"
+      ],
+      "rang": 2,
+      "gefunden": [
+        "BGB § 579",
+        "BGB § 556b",
+        "BGB § 580a Abs. 1–3",
+        "BGB § 558b",
+        "BGB § 573c"
+      ],
+      "anfrage": "Bis wann muss ich die Miete jeden Monat bezahlen?",
+      "sekunden": 0.148
+    },
+    {
+      "id": 16,
+      "typ": "alltag",
+      "frage": "Bis wann muss der Vermieter die Nebenkostenabrechnung schicken?",
+      "erwartet": [
+        "§ 556"
+      ],
+      "rang": 1,
+      "gefunden": [
+        "BGB § 556 Abs. 3–3a",
+        "BGB § 556 Abs. 4–5",
+        "BGB § 566d",
+        "BGB § 570",
+        "BGB § 573b"
+      ],
+      "anfrage": "Bis wann muss der Vermieter die Nebenkostenabrechnung schicken?",
+      "sekunden": 0.165
+    },
+    {
+      "id": 17,
+      "typ": "alltag",
+      "frage": "Wie lange habe ich Zeit, der Nebenkostenabrechnung zu widersprechen?",
+      "erwartet": [
+        "§ 556"
+      ],
+      "rang": 1,
+      "gefunden": [
+        "BGB § 556 Abs. 3–3a",
+        "BGB § 560",
+        "BGB § 574b",
+        "BGB § 558b",
+        "BGB § 548"
+      ],
+      "anfrage": "Wie lange habe ich Zeit, der Nebenkostenabrechnung zu widersprechen?",
+      "sekunden": 0.144
+    },
+    {
+      "id": 18,
+      "typ": "alltag",
+      "frage": "Darf ich ein Zimmer meiner Wohnung untervermieten?",
+      "erwartet": [
+        "§ 540",
+        "§ 553"
+      ],
+      "rang": null,
+      "gefunden": [
+        "BGB § 549 Abs. 3",
+        "BGB § 541",
+        "BGB § 550",
+        "BGB § 565",
+        "BGB § 578 Abs. 1–2"
+      ],
+      "anfrage": "Darf ich ein Zimmer meiner Wohnung untervermieten?",
+      "sekunden": 0.171
+    },
+    {
+      "id": 19,
+      "typ": "alltag",
+      "frage": "Darf ich auf meinem Balkon ein Balkonkraftwerk anbringen?",
+      "erwartet": [
+        "§ 554"
+      ],
+      "rang": 1,
+      "gefunden": [
+        "BGB § 554",
+        "BetrKV § 2 Nr. 11",
+        "BGB § 559f Abs. 2",
+        "BGB § 559f Abs. 1",
+        "BGB § 555d Abs. 1–3"
+      ],
+      "anfrage": "Darf ich auf meinem Balkon ein Balkonkraftwerk anbringen?",
+      "sekunden": 0.16
+    },
+    {
+      "id": 20,
+      "typ": "alltag",
+      "frage": "Ich möchte eine Ladestation für mein Elektroauto einbauen. Muss der Vermieter das erlauben?",
+      "erwartet": [
+        "§ 554"
+      ],
+      "rang": 1,
+      "gefunden": [
+        "BGB § 554",
+        "BGB § 559f Abs. 2",
+        "BGB § 559e Abs. 1–2",
+        "BGB § 553",
+        "BGB § 559f Abs. 1"
+      ],
+      "anfrage": "Ich möchte eine Ladestation für mein Elektroauto einbauen. Muss der Vermieter das erlauben?",
+      "sekunden": 0.177
+    },
+    {
+      "id": 21,
+      "typ": "alltag",
+      "frage": "Wann kann mir wegen Mietschulden fristlos gekündigt werden?",
+      "erwartet": [
+        "§ 543",
+        "§ 569"
+      ],
+      "rang": 1,
+      "gefunden": [
+        "BGB § 543 Abs. 2",
+        "BGB § 550",
+        "BGB § 575a",
+        "BGB § 573d",
+        "BGB § 569 Abs. 3–4"
+      ],
+      "anfrage": "Wann kann mir wegen Mietschulden fristlos gekündigt werden?",
+      "sekunden": 0.161
+    },
+    {
+      "id": 22,
+      "typ": "alltag",
+      "frage": "Das Haus wurde verkauft. Gilt mein Mietvertrag weiter?",
+      "erwartet": [
+        "§ 566"
+      ],
+      "rang": 3,
+      "gefunden": [
+        "BGB § 545",
+        "BGB § 567b",
+        "BGB § 566",
+        "BGB § 574a",
+        "BGB § 565"
+      ],
+      "anfrage": "Das Haus wurde verkauft. Gilt mein Mietvertrag weiter?",
+      "sekunden": 0.151
+    },
+    {
+      "id": 23,
+      "typ": "alltag",
+      "frage": "Ich ziehe nach dem Ende des Mietvertrags zu spät aus. Was muss ich zahlen?",
+      "erwartet": [
+        "§ 546a"
+      ],
+      "rang": 1,
+      "gefunden": [
+        "BGB § 546a",
+        "BGB § 542",
+        "BGB § 547",
+        "BGB § 571",
+        "BGB § 556b"
+      ],
+      "anfrage": "Ich ziehe nach dem Ende des Mietvertrags zu spät aus. Was muss ich zahlen?",
+      "sekunden": 0.146
+    },
+    {
+      "id": 24,
+      "typ": "alltag",
+      "frage": "Wie lange hat der Vermieter nach meinem Auszug Zeit, Schäden an der Wohnung geltend zu machen?",
+      "erwartet": [
+        "§ 548"
+      ],
+      "rang": 2,
+      "gefunden": [
+        "BGB § 571",
+        "BGB § 548",
+        "BGB § 562b",
+        "BGB § 573c",
+        "BGB § 574b"
+      ],
+      "anfrage": "Wie lange hat der Vermieter nach meinem Auszug Zeit, Schäden an der Wohnung geltend zu machen?",
+      "sekunden": 0.166
+    },
+    {
+      "id": 25,
+      "typ": "alltag",
+      "frage": "Mein Mann ist gestorben, der Mietvertrag lief nur auf ihn. Darf ich in der Wohnung bleiben?",
+      "erwartet": [
+        "§ 563"
+      ],
+      "rang": 1,
+      "gefunden": [
+        "BGB § 563 Abs. 1–4",
+        "BGB § 563a",
+        "BGB § 580",
+        "BGB § 563 Abs. 5",
+        "BGB § 563b"
+      ],
+      "anfrage": "Mein Mann ist gestorben, der Mietvertrag lief nur auf ihn. Darf ich in der Wohnung bleiben?",
+      "sekunden": 0.172
+    },
+    {
+      "id": 26,
+      "typ": "alltag",
+      "frage": "Wie hoch darf die Miete bei einer Neuvermietung in einer Stadt mit Mietpreisbremse sein?",
+      "erwartet": [
+        "§ 556d"
+      ],
+      "rang": 1,
+      "gefunden": [
+        "BGB § 556d Abs. 1",
+        "BGB § 559 Abs. 3a",
+        "BGB § 559 Abs. 1–3",
+        "BGB § 559e Abs. 3–5",
+        "BGB § 556e"
+      ],
+      "anfrage": "Wie hoch darf die Miete bei einer Neuvermietung in einer Stadt mit Mietpreisbremse sein?",
+      "sekunden": 0.178
+    },
+    {
+      "id": 27,
+      "typ": "alltag",
+      "frage": "Ich bin schwer krank und kann nicht umziehen. Kann ich mich gegen die Kündigung wehren?",
+      "erwartet": [
+        "§ 574"
+      ],
+      "rang": 1,
+      "gefunden": [
+        "BGB § 574",
+        "BGB § 573d",
+        "BGB § 543 Abs. 2",
+        "BGB § 569 Abs. 1–2",
+        "BGB § 563 Abs. 5"
+      ],
+      "anfrage": "Ich bin schwer krank und kann nicht umziehen. Kann ich mich gegen die Kündigung wehren?",
+      "sekunden": 0.159
+    },
+    {
+      "id": 28,
+      "typ": "alltag",
+      "frage": "Mein befristeter Mietvertrag ist abgelaufen, ich wohne aber einfach weiter. Was passiert?",
+      "erwartet": [
+        "§ 545"
+      ],
+      "rang": 3,
+      "gefunden": [
+        "BGB § 574a",
+        "BGB § 542",
+        "BGB § 545",
+        "BGB § 573a",
+        "BGB § 575"
+      ],
+      "anfrage": "Mein befristeter Mietvertrag ist abgelaufen, ich wohne aber einfach weiter. Was passiert?",
+      "sekunden": 0.16
+    },
+    {
+      "id": 29,
+      "typ": "fachlich",
+      "frage": "Wie ist eine Mietsicherheit vom Vermieter anzulegen?",
+      "erwartet": [
+        "§ 551"
+      ],
+      "rang": null,
+      "gefunden": [
+        "BGB § 554",
+        "BGB § 556b",
+        "BGB § 556g Abs. 2–4",
+        "BGB § 557a",
+        "BGB § 561"
+      ],
+      "anfrage": "Wie ist eine Mietsicherheit vom Vermieter anzulegen?",
+      "sekunden": 0.138
+    },
+    {
+      "id": 30,
+      "typ": "fachlich",
+      "frage": "Unter welchen Voraussetzungen ist ein Zeitmietvertrag über Wohnraum zulässig?",
+      "erwartet": [
+        "§ 575"
+      ],
+      "rang": 10,
+      "gefunden": [
+        "BGB § 550",
+        "BGB § 578 Abs. 1–2",
+        "BGB § 576b",
+        "BGB § 549 Abs. 1–2",
+        "BGB § 577a Abs. 2a–3"
+      ],
+      "anfrage": "Unter welchen Voraussetzungen ist ein Zeitmietvertrag über Wohnraum zulässig?",
+      "sekunden": 0.157
+    },
+    {
+      "id": 31,
+      "typ": "fachlich",
+      "frage": "Wie lange gilt die Kündigungsbeschränkung nach der Umwandlung in Wohnungseigentum?",
+      "erwartet": [
+        "§ 577a"
+      ],
+      "rang": 1,
+      "gefunden": [
+        "BGB § 577a Abs. 2a–3",
+        "BGB § 577a Abs. 1–2",
+        "BGB § 573d",
+        "BGB § 575a",
+        "BGB § 557a"
+      ],
+      "anfrage": "Wie lange gilt die Kündigungsbeschränkung nach der Umwandlung in Wohnungseigentum?",
+      "sekunden": 0.155
+    },
+    {
+      "id": 32,
+      "typ": "fachlich",
+      "frage": "Bis wann muss der Mieter den Widerspruch gegen eine Kündigung erklären?",
+      "erwartet": [
+        "§ 574b"
+      ],
+      "rang": 1,
+      "gefunden": [
+        "BGB § 574b",
+        "BGB § 568",
+        "BGB § 574",
+        "BGB § 550",
+        "BGB § 564"
+      ],
+      "anfrage": "Bis wann muss der Mieter den Widerspruch gegen eine Kündigung erklären?",
+      "sekunden": 0.155
+    },
+    {
+      "id": 33,
+      "typ": "fachlich",
+      "frage": "Welche Erhaltungsmaßnahmen hat der Mieter zu dulden?",
+      "erwartet": [
+        "§ 555a"
+      ],
+      "rang": 2,
+      "gefunden": [
+        "BGB § 535",
+        "BGB § 555a",
+        "BGB § 570",
+        "BGB § 555f",
+        "BGB § 554"
+      ],
+      "anfrage": "Welche Erhaltungsmaßnahmen hat der Mieter zu dulden?",
+      "sekunden": 0.166
+    },
+    {
+      "id": 34,
+      "typ": "fachlich",
+      "frage": "Welche Rechtsfolge hat die Fortsetzung des Gebrauchs nach Ablauf der Mietzeit?",
+      "erwartet": [
+        "§ 545"
+      ],
+      "rang": 1,
+      "gefunden": [
+        "BGB § 545",
+        "BGB § 574c",
+        "BGB § 563a",
+        "BGB § 555f",
+        "BGB § 574a"
+      ],
+      "anfrage": "Welche Rechtsfolge hat die Fortsetzung des Gebrauchs nach Ablauf der Mietzeit?",
+      "sekunden": 0.154
+    }
+  ],
+  "sekunden_median": 0.155
+}
