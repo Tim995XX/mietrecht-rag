@@ -1,0 +1,511 @@
+{
+  "zeitpunkt": "2026-10-01T15:10:24",
+  "einstellungen": {
+    "modell": "intfloat/multilingual-e5-base",
+    "max_woerter": 200,
+    "synonyme": null,
+    "umformulieren": false,
+    "beispielfragen": true,
+    "reranker": false,
+    "quellen": "alle",
+    "stichwortsuche": false,
+    "gliederung": true,
+    "fragen": "mietrecht_frisch.json",
+    "wiederholungen": 1
+  },
+  "kennzahlen": {
+    "alle": {
+      "treffer@1": 0.5769230769230769,
+      "treffer@3": 0.7307692307692307,
+      "treffer@5": 0.8846153846153846,
+      "mrr": 0.7012820512820513
+    },
+    "alltag": {
+      "treffer@1": 0.6363636363636364,
+      "treffer@3": 0.8181818181818182,
+      "treffer@5": 0.9090909090909091,
+      "mrr": 0.7553030303030304
+    },
+    "fachlich": {
+      "treffer@1": 0.25,
+      "treffer@3": 0.25,
+      "treffer@5": 0.75,
+      "mrr": 0.4041666666666667
+    }
+  },
+  "fragen": [
+    {
+      "id": 401,
+      "typ": "alltag",
+      "frage": "Meine Heizung ist seit zwei Wochen kaputt und es ist November, darf ich die Miete kürzen?",
+      "erwartet": [
+        "§ 536"
+      ],
+      "rang": 1,
+      "gefunden": [
+        "BGB § 536",
+        "BGB § 559f Abs. 2",
+        "BGB § 556c",
+        "BGB § 559e Abs. 1–2",
+        "BGB § 559 Abs. 4–6"
+      ],
+      "anfrage": "Meine Heizung ist seit zwei Wochen kaputt und es ist November, darf ich die Miete kürzen?",
+      "sekunden": 0.105
+    },
+    {
+      "id": 402,
+      "typ": "alltag",
+      "frage": "vermieter macht nix gegen den schimmel im bad obwohl ich ihm 3 mal geschrieben hab, kann ich selber nen handwerker holen und mir das geld zurückholen?",
+      "erwartet": [
+        "§ 536a"
+      ],
+      "rang": 2,
+      "gefunden": [
+        "BGB § 546a",
+        "BGB § 536a",
+        "BGB § 556c",
+        "BGB § 570",
+        "BGB § 536d"
+      ],
+      "anfrage": "vermieter macht nix gegen den schimmel im bad obwohl ich ihm 3 mal geschrieben hab, kann ich selber nen handwerker holen und mir das geld zurückholen?",
+      "sekunden": 0.183
+    },
+    {
+      "id": 403,
+      "typ": "alltag",
+      "frage": "Mein Vermieter will 4 Kaltmieten Kaution, ist das überhaupt erlaubt?",
+      "erwartet": [
+        "§ 551"
+      ],
+      "rang": 1,
+      "gefunden": [
+        "BGB § 551",
+        "BGB § 573",
+        "BGB § 557a",
+        "BGB § 578 Abs. 3",
+        "BGB § 536"
+      ],
+      "anfrage": "Mein Vermieter will 4 Kaltmieten Kaution, ist das überhaupt erlaubt?",
+      "sekunden": 0.161
+    },
+    {
+      "id": 404,
+      "typ": "alltag",
+      "frage": "Darf ich die Miete um 25 % erhöhen, wenn die Wohnung deutlich unter dem Marktpreis vermietet ist? Bin Vermieter.",
+      "erwartet": [
+        "§ 558"
+      ],
+      "rang": 3,
+      "gefunden": [
+        "BGB § 556d Abs. 1",
+        "BGB § 559e Abs. 1–2",
+        "BGB § 558 Abs. 1–2",
+        "BGB § 559c Abs. 1–3",
+        "BGB § 558 Abs. 3–4"
+      ],
+      "anfrage": "Darf ich die Miete um 25 % erhöhen, wenn die Wohnung deutlich unter dem Marktpreis vermietet ist? Bin Vermieter.",
+      "sekunden": 0.199
+    },
+    {
+      "id": 405,
+      "typ": "alltag",
+      "frage": "Die letzte Mieterhöhung war erst vor 10 Monaten und jetzt kommt schon wieder ein Schreiben, darf der das?",
+      "erwartet": [
+        "§ 558"
+      ],
+      "rang": 6,
+      "gefunden": [
+        "BGB § 555c",
+        "BGB § 556g Abs. 1a",
+        "BGB § 559b",
+        "BGB § 559e Abs. 1–2",
+        "BGB § 558b"
+      ],
+      "anfrage": "Die letzte Mieterhöhung war erst vor 10 Monaten und jetzt kommt schon wieder ein Schreiben, darf der das?",
+      "sekunden": 0.17
+    },
+    {
+      "id": 406,
+      "typ": "alltag",
+      "frage": "ich will meine wohnung kündigen, wohne da jetzt seit 8 jahren, wie lang ist die kündigungsfrist für mich?",
+      "erwartet": [
+        "§ 573c"
+      ],
+      "rang": 1,
+      "gefunden": [
+        "BGB § 573c",
+        "BGB § 577a Abs. 1–2",
+        "BGB § 550",
+        "BGB § 580a Abs. 1–3",
+        "BGB § 573a"
+      ],
+      "anfrage": "ich will meine wohnung kündigen, wohne da jetzt seit 8 jahren, wie lang ist die kündigungsfrist für mich?",
+      "sekunden": 0.184
+    },
+    {
+      "id": 407,
+      "typ": "alltag",
+      "frage": "Reicht es, wenn ich meinem Vermieter per WhatsApp kündige, oder muss das ein Brief sein?",
+      "erwartet": [
+        "§ 568"
+      ],
+      "rang": 1,
+      "gefunden": [
+        "BGB § 568",
+        "BGB § 573",
+        "BGB § 550",
+        "BGB § 569 Abs. 5",
+        "BGB § 574"
+      ],
+      "anfrage": "Reicht es, wenn ich meinem Vermieter per WhatsApp kündige, oder muss das ein Brief sein?",
+      "sekunden": 0.153
+    },
+    {
+      "id": 408,
+      "typ": "alltag",
+      "frage": "Mein Vermieter hat mir wegen Eigenbedarf gekündigt, angeblich soll seine Tochter einziehen. Darf er das einfach?",
+      "erwartet": [
+        "§ 573"
+      ],
+      "rang": 1,
+      "gefunden": [
+        "BGB § 573",
+        "BGB § 573a",
+        "BGB § 580",
+        "BGB § 573b",
+        "BGB § 574"
+      ],
+      "anfrage": "Mein Vermieter hat mir wegen Eigenbedarf gekündigt, angeblich soll seine Tochter einziehen. Darf er das einfach?",
+      "sekunden": 0.158
+    },
+    {
+      "id": 409,
+      "typ": "alltag",
+      "frage": "Ich bin mit zwei Monatsmieten im Rückstand. Kann mich der Vermieter jetzt fristlos rausschmeißen?",
+      "erwartet": [
+        "§ 543",
+        "§ 569"
+      ],
+      "rang": 1,
+      "gefunden": [
+        "BGB § 569 Abs. 2a",
+        "BGB § 569 Abs. 3–4",
+        "BGB § 543 Abs. 2",
+        "BGB § 543 Abs. 3–4",
+        "BGB § 573a"
+      ],
+      "anfrage": "Ich bin mit zwei Monatsmieten im Rückstand. Kann mich der Vermieter jetzt fristlos rausschmeißen?",
+      "sekunden": 0.162
+    },
+    {
+      "id": 410,
+      "typ": "alltag",
+      "frage": "Darf ich ein Zimmer meiner Wohnung an einen Freund untervermieten ohne den Vermieter zu fragen?",
+      "erwartet": [
+        "§ 540",
+        "§ 553"
+      ],
+      "rang": 2,
+      "gefunden": [
+        "BGB § 565",
+        "BGB § 553",
+        "BGB § 540",
+        "BGB § 577",
+        "BGB § 573a"
+      ],
+      "anfrage": "Darf ich ein Zimmer meiner Wohnung an einen Freund untervermieten ohne den Vermieter zu fragen?",
+      "sekunden": 0.158
+    },
+    {
+      "id": 411,
+      "typ": "alltag",
+      "frage": "Unser Haus wurde verkauft. Gilt mein Mietvertrag jetzt überhaupt noch oder kann der neue Eigentümer mich rauswerfen?",
+      "erwartet": [
+        "§ 566"
+      ],
+      "rang": 5,
+      "gefunden": [
+        "BGB § 573",
+        "BGB § 566a",
+        "BGB § 566e",
+        "BGB § 556g Abs. 1a",
+        "BGB § 566"
+      ],
+      "anfrage": "Unser Haus wurde verkauft. Gilt mein Mietvertrag jetzt überhaupt noch oder kann der neue Eigentümer mich rauswerfen?",
+      "sekunden": 0.181
+    },
+    {
+      "id": 412,
+      "typ": "alltag",
+      "frage": "Vermieter will neue Fenster und Wärmedämmung einbauen und danach die Miete erhöhen – um wieviel darf er die Miete hinterher hochsetzen?",
+      "erwartet": [
+        "§ 559"
+      ],
+      "rang": 1,
+      "gefunden": [
+        "BGB § 559 Abs. 3a",
+        "BGB § 559e Abs. 1–2",
+        "BGB § 559e Abs. 3–5",
+        "BGB § 559 Abs. 1–3",
+        "BGB § 559f Abs. 2"
+      ],
+      "anfrage": "Vermieter will neue Fenster und Wärmedämmung einbauen und danach die Miete erhöhen – um wieviel darf er die Miete hinterher hochsetzen?",
+      "sekunden": 0.175
+    },
+    {
+      "id": 413,
+      "typ": "alltag",
+      "frage": "Ich bin hochschwanger und der Vermieter kündigt eine große Modernisierung an. Muss ich das wirklich alles dulden?",
+      "erwartet": [
+        "§ 555d"
+      ],
+      "rang": 1,
+      "gefunden": [
+        "BGB § 555d Abs. 1–3",
+        "BGB § 559c Abs. 4–5",
+        "BGB § 555d Abs. 4–7",
+        "BGB § 559 Abs. 4–6",
+        "BGB § 555e"
+      ],
+      "anfrage": "Ich bin hochschwanger und der Vermieter kündigt eine große Modernisierung an. Muss ich das wirklich alles dulden?",
+      "sekunden": 0.175
+    },
+    {
+      "id": 414,
+      "typ": "alltag",
+      "frage": "Mein Mietvertrag ist auf 2 Jahre befristet, ohne Grund. Ist das überhaupt erlaubt?",
+      "erwartet": [
+        "§ 575"
+      ],
+      "rang": 1,
+      "gefunden": [
+        "BGB § 575",
+        "BGB § 550",
+        "BGB § 544",
+        "BGB § 574c",
+        "BGB § 578 Abs. 1–2"
+      ],
+      "anfrage": "Mein Mietvertrag ist auf 2 Jahre befristet, ohne Grund. Ist das überhaupt erlaubt?",
+      "sekunden": 0.158
+    },
+    {
+      "id": 415,
+      "typ": "alltag",
+      "frage": "ich hab mit meinem freund zusammengewohnt, er ist leider verstorben und nur er stand im mietvertrag. darf ich da wohnen bleiben?",
+      "erwartet": [
+        "§ 563"
+      ],
+      "rang": 1,
+      "gefunden": [
+        "BGB § 563 Abs. 1–4",
+        "BGB § 563a",
+        "BGB § 563b",
+        "BGB § 564",
+        "BGB § 563 Abs. 5"
+      ],
+      "anfrage": "ich hab mit meinem freund zusammengewohnt, er ist leider verstorben und nur er stand im mietvertrag. darf ich da wohnen bleiben?",
+      "sekunden": 0.179
+    },
+    {
+      "id": 416,
+      "typ": "alltag",
+      "frage": "Gibt es eine Grenze, wie hoch die Miete bei einer Neuvermietung sein darf? Stichwort Mietpreisbremse",
+      "erwartet": [
+        "§ 556d"
+      ],
+      "rang": 4,
+      "gefunden": [
+        "BGB § 559e Abs. 3–5",
+        "BGB § 558 Abs. 3–4",
+        "BGB § 559 Abs. 3a",
+        "BGB § 556d Abs. 1",
+        "BGB § 557b"
+      ],
+      "anfrage": "Gibt es eine Grenze, wie hoch die Miete bei einer Neuvermietung sein darf? Stichwort Mietpreisbremse",
+      "sekunden": 0.165
+    },
+    {
+      "id": 417,
+      "typ": "alltag",
+      "frage": "Ich hab eine Garage separat angemietet, nicht zusammen mit der Wohnung. Mit welcher Frist kann ich die kündigen?",
+      "erwartet": [
+        "§ 580a"
+      ],
+      "rang": 1,
+      "gefunden": [
+        "BGB § 580a Abs. 1–3",
+        "BGB § 575a",
+        "BGB § 576",
+        "BGB § 550",
+        "BGB § 577a Abs. 2a–3"
+      ],
+      "anfrage": "Ich hab eine Garage separat angemietet, nicht zusammen mit der Wohnung. Mit welcher Frist kann ich die kündigen?",
+      "sekunden": 0.165
+    },
+    {
+      "id": 418,
+      "typ": "alltag",
+      "frage": "Bis wann muss eigentlich die Nebenkostenabrechnung kommen? Für 2024 hab ich immer noch nix bekommen.",
+      "erwartet": [
+        "§ 556"
+      ],
+      "rang": 1,
+      "gefunden": [
+        "BGB § 556 Abs. 3–3a",
+        "BGB § 556 Abs. 4–5",
+        "BGB § 560",
+        "BetrKV § 2 Nr. 14",
+        "BGB § 556a"
+      ],
+      "anfrage": "Bis wann muss eigentlich die Nebenkostenabrechnung kommen? Für 2024 hab ich immer noch nix bekommen.",
+      "sekunden": 0.182
+    },
+    {
+      "id": 419,
+      "typ": "alltag",
+      "frage": "Die Wohnung hat laut Nachmessen 10 qm weniger als im Vertrag steht, kann ich deswegen weniger Miete zahlen?",
+      "erwartet": [
+        "§ 536"
+      ],
+      "rang": 1,
+      "gefunden": [
+        "BGB § 536",
+        "BGB § 556a",
+        "BGB § 559c Abs. 1–3",
+        "BGB § 556b",
+        "BGB § 559 Abs. 3a"
+      ],
+      "anfrage": "Die Wohnung hat laut Nachmessen 10 qm weniger als im Vertrag steht, kann ich deswegen weniger Miete zahlen?",
+      "sekunden": 0.165
+    },
+    {
+      "id": 420,
+      "typ": "alltag",
+      "frage": "Muss ich beim Auszug für normale Abnutzung zahlen, also so Laufspuren auf dem Parkett und so?",
+      "erwartet": [
+        "§ 538"
+      ],
+      "rang": 6,
+      "gefunden": [
+        "BGB § 559c Abs. 1–3",
+        "BetrKV § 2 Nr. 12",
+        "BetrKV § 2 Nr. 8",
+        "BGB § 569 Abs. 2a",
+        "BGB § 556a"
+      ],
+      "anfrage": "Muss ich beim Auszug für normale Abnutzung zahlen, also so Laufspuren auf dem Parkett und so?",
+      "sekunden": 0.173
+    },
+    {
+      "id": 421,
+      "typ": "alltag",
+      "frage": "Wie lange kann der Vermieter nach meinem Auszug noch Schadensersatz für Schäden in der Wohnung verlangen?",
+      "erwartet": [
+        "§ 548"
+      ],
+      "rang": 2,
+      "gefunden": [
+        "BGB § 571",
+        "BGB § 548",
+        "BGB § 536a",
+        "BGB § 562b",
+        "BGB § 546a"
+      ],
+      "anfrage": "Wie lange kann der Vermieter nach meinem Auszug noch Schadensersatz für Schäden in der Wohnung verlangen?",
+      "sekunden": 0.158
+    },
+    {
+      "id": 422,
+      "typ": "alltag",
+      "frage": "Wer erstellt eigentlich den Mietspiegel in meiner Stadt und wie wird der berechnet?",
+      "erwartet": [
+        "§ 558c",
+        "§ 558d"
+      ],
+      "rang": 1,
+      "gefunden": [
+        "BGB § 558d",
+        "BGB § 558c",
+        "BGB § 558e",
+        "BGB § 556d Abs. 2",
+        "BGB § 558 Abs. 1–2"
+      ],
+      "anfrage": "Wer erstellt eigentlich den Mietspiegel in meiner Stadt und wie wird der berechnet?",
+      "sekunden": 0.177
+    },
+    {
+      "id": 423,
+      "typ": "fachlich",
+      "frage": "Unter welchen Voraussetzungen sind die Rechte des Mieters wegen eines Mangels ausgeschlossen, wenn er den Mangel bei Vertragsschluss kannte?",
+      "erwartet": [
+        "§ 536b"
+      ],
+      "rang": 5,
+      "gefunden": [
+        "BGB § 536d",
+        "BGB § 536c",
+        "BGB § 536a",
+        "BGB § 556b",
+        "BGB § 536b"
+      ],
+      "anfrage": "Unter welchen Voraussetzungen sind die Rechte des Mieters wegen eines Mangels ausgeschlossen, wenn er den Mangel bei Vertragsschluss kannte?",
+      "sekunden": 0.157
+    },
+    {
+      "id": 424,
+      "typ": "fachlich",
+      "frage": "Welche Anforderungen stellt das Gesetz an die Begründung eines Mieterhöhungsverlangens bis zur ortsüblichen Vergleichsmiete?",
+      "erwartet": [
+        "§ 558a"
+      ],
+      "rang": 4,
+      "gefunden": [
+        "BGB § 558 Abs. 5–6",
+        "BGB § 556d Abs. 1",
+        "BGB § 556e",
+        "BGB § 558a",
+        "BGB § 558 Abs. 1–2"
+      ],
+      "anfrage": "Welche Anforderungen stellt das Gesetz an die Begründung eines Mieterhöhungsverlangens bis zur ortsüblichen Vergleichsmiete?",
+      "sekunden": 0.181
+    },
+    {
+      "id": 425,
+      "typ": "fachlich",
+      "frage": "Inwieweit haftet der Erwerber bei Veräußerung des Wohnraums für die Rückgewähr der vom Mieter geleisteten Mietsicherheit?",
+      "erwartet": [
+        "§ 566a"
+      ],
+      "rang": 6,
+      "gefunden": [
+        "BGB § 567b",
+        "BGB § 566",
+        "BGB § 567a",
+        "BGB § 566e",
+        "BGB § 565"
+      ],
+      "anfrage": "Inwieweit haftet der Erwerber bei Veräußerung des Wohnraums für die Rückgewähr der vom Mieter geleisteten Mietsicherheit?",
+      "sekunden": 0.179
+    },
+    {
+      "id": 426,
+      "typ": "fachlich",
+      "frage": "Welche Rechtsfolge hat die nachträgliche Befriedigung des Vermieters innerhalb der Schonfrist für eine außerordentliche Kündigung wegen Zahlungsverzugs?",
+      "erwartet": [
+        "§ 569",
+        "§ 543"
+      ],
+      "rang": 1,
+      "gefunden": [
+        "BGB § 569 Abs. 3–4",
+        "BGB § 543 Abs. 2",
+        "BGB § 569 Abs. 2a",
+        "BGB § 573d",
+        "BGB § 575a"
+      ],
+      "anfrage": "Welche Rechtsfolge hat die nachträgliche Befriedigung des Vermieters innerhalb der Schonfrist für eine außerordentliche Kündigung wegen Zahlungsverzugs?",
+      "sekunden": 0.176
+    }
+  ],
+  "sekunden_median": 0.173
+}
