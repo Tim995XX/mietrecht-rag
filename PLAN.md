@@ -185,7 +185,12 @@ Fehleranalyse aus Etappe 3 (Ursache → Lösung):
       - Die Suche allein ist auf dem Katalog gleich (0,82), die Antworten sind mit D trotzdem besser: D findet bei Alltagsfragen den richtigen Abschnitt, „ohne“ bei Fachfragen, und Alltagsfragen sind im Katalog in der Mehrzahl (28 gegen 6)
     - [ ] Sinnvoller Zusatz: Antworten auf dem **Holdout** messen (D gegen ohne), denn nur dort unterscheidet sich die Suche deutlich (0,96 gegen 0,76); auf dem Katalog liegen beide bei 0,82. Je 3 Läufe, höchstens ≈ 3 Läufe pro Tag
       - [x] D, Lauf 1 (2026-09-30, `antworten_holdout_2026-09-30_125840`): **korrekt 0,77**, richtige Quelle 0,84, belegt 0,90, Suche richtig 0,96. Alltag 0,84, **außerhalb nur 0,40** (Katalog: 1,00)
-      - [ ] D, Lauf 2 und 3 · [ ] ohne, Lauf 1–3
+      - [x] D, Lauf 2 und 3 (2026-10-01, `antworten_holdout_2026-10-01_113622/114238`): korrekt **0,83 / 0,80**, richtige Quelle 0,80 / 0,80, belegt 0,90 / 0,93, außerhalb 0,60 / 0,80
+        - **D über 3 Läufe: korrekt 0,77 / 0,83 / 0,80** (Mittel 0,80 ≈ 24 von 30), Streuung ±1 Frage
+        - In allen drei Läufen falsch: 104 (Heizkosten, außerhalb: leitet trotzdem eine Regel her), 113 (Wasserschaden: pauschal „ja“, Verschulden nicht geprüft), 126 (§ 573c liegt vor, Frist falsch bzw. gar nicht genannt). 130 (§ 541 auf Nachbarn übertragen) in Lauf 1 und 2
+        - 118 (Parkett, § 538): Suche daneben, das Modell sagt richtig „nichts gefunden“ → vom Prüfer zu Recht „nicht korrekt“ (Kernaussage fehlt), also ein Suchfehler, kein Prüferfehler
+        - 119 (Lauf 3): „höchstens 20 %“ und im selben Absatz „20 % überschreitet die Grenze“ → wie 126 ein Fehler beim Anwenden einer Zahl aus dem Gesetz, Kandidat für Schritt 4
+      - [ ] ohne, Lauf 1–3
       - Beobachtungen aus Lauf 1 (Einzelfälle angesehen):
         - **Fragen außerhalb der Daten** (103 Grundsteuer, 104 Heizkosten nach Verbrauch/Fläche, 130 Nachbar parkt): Das Modell antwortet, statt „nichts gefunden“ zu sagen. 103 und 104 streifen § 556a (Umlage von Betriebskosten), die eigentliche Regel steht aber in der BetrKV bzw. Heizkostenverordnung. Die Holdout-Fragen außerhalb liegen also näher am Thema als die im Katalog → schwerer. Weiterer Grund, die BetrKV aufzunehmen (Etappe 5)
         - 130: Das Modell überträgt § 541 (Anspruch des Vermieters gegen den Mieter) auf einen Nachbarn → genau der Fall, den die Prompt-Regel „Voraussetzungen prüfen“ verhindern soll. Der Prüfer behauptet zusätzlich, § 541 fehle in den Abschnitten; das stimmt nicht (war Platz 4) → **Fehler des Prüfers** bei „belegt“
