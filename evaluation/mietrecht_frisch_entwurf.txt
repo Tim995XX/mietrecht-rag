@@ -1,0 +1,34 @@
+E01 | alltag | Meine Heizung ist seit zwei Wochen kaputt und es ist November, darf ich die Miete kürzen?
+E02 | alltag | vermieter macht nix gegen den schimmel im bad obwohl ich ihm 3 mal geschrieben hab, kann ich selber nen handwerker holen und mir das geld zurückholen?
+E03 | alltag | Wie lange hat der Vermieter eigentlich Zeit, mir die Kaution nach dem Auszug zurückzuzahlen?
+E04 | alltag | Mein Vermieter will 4 Kaltmieten Kaution, ist das überhaupt erlaubt?
+E05 | alltag | Darf ich die Miete um 25 % erhöhen, wenn die Wohnung deutlich unter dem Marktpreis vermietet ist? Bin Vermieter.
+E06 | alltag | Die letzte Mieterhöhung war erst vor 10 Monaten und jetzt kommt schon wieder ein Schreiben, darf der das?
+E07 | alltag | ich will meine wohnung kündigen, wohne da jetzt seit 8 jahren, wie lang ist die kündigungsfrist für mich?
+E08 | alltag | Reicht es, wenn ich meinem Vermieter per WhatsApp kündige, oder muss das ein Brief sein?
+E09 | alltag | Mein Vermieter hat mir wegen Eigenbedarf gekündigt, angeblich soll seine Tochter einziehen. Darf er das einfach?
+E10 | alltag | Ich bin mit zwei Monatsmieten im Rückstand. Kann mich der Vermieter jetzt fristlos rausschmeißen?
+E11 | alltag | Darf ich ein Zimmer meiner Wohnung an einen Freund untervermieten ohne den Vermieter zu fragen?
+E12 | alltag | Darf mein Vermieter mir verbieten, eine Katze zu halten?
+E13 | alltag | Im Mietvertrag steht was von Schönheitsreparaturen, muss ich beim Auszug wirklich alles neu streichen?
+E14 | alltag | Unser Haus wurde verkauft. Gilt mein Mietvertrag jetzt überhaupt noch oder kann der neue Eigentümer mich rauswerfen?
+E15 | alltag | Vermieter will neue Fenster und Wärmedämmung einbauen und danach die Miete erhöhen – um wieviel darf er die Miete hinterher hochsetzen?
+E16 | alltag | Ich bin hochschwanger und der Vermieter kündigt eine große Modernisierung an. Muss ich das wirklich alles dulden?
+E17 | alltag | Mein Mietvertrag ist auf 2 Jahre befristet, ohne Grund. Ist das überhaupt erlaubt?
+E18 | alltag | ich hab mit meinem freund zusammengewohnt, er ist leider verstorben und nur er stand im mietvertrag. darf ich da wohnen bleiben?
+E19 | alltag | Darf der Vermieter einfach in meine Wohnung, wenn ich nicht zuhause bin?
+E20 | alltag | Gibt es eine Grenze, wie hoch die Miete bei einer Neuvermietung sein darf? Stichwort Mietpreisbremse
+E21 | alltag | Ich hab eine Garage separat angemietet, nicht zusammen mit der Wohnung. Mit welcher Frist kann ich die kündigen?
+E22 | alltag | Bis wann muss eigentlich die Nebenkostenabrechnung kommen? Für 2024 hab ich immer noch nix bekommen.
+E23 | alltag | Mir wurde gekündigt, ich bin 85 und ziemlich krank, umziehen schaff ich nicht mehr. Kann ich mich irgendwie wehren?
+E24 | alltag | Die Wohnung hat laut Nachmessen 10 qm weniger als im Vertrag steht, kann ich deswegen weniger Miete zahlen?
+E25 | alltag | Muss ich beim Auszug für normale Abnutzung zahlen, also so Laufspuren auf dem Parkett und so?
+E26 | alltag | Wie lange kann der Vermieter nach meinem Auszug noch Schadensersatz für Schäden in der Wohnung verlangen?
+F01 | fachlich | Unter welchen Voraussetzungen sind die Rechte des Mieters wegen eines Mangels ausgeschlossen, wenn er den Mangel bei Vertragsschluss kannte?
+F02 | fachlich | Welche Anforderungen stellt das Gesetz an die Begründung eines Mieterhöhungsverlangens bis zur ortsüblichen Vergleichsmiete?
+F03 | fachlich | Inwieweit haftet der Erwerber bei Veräußerung des Wohnraums für die Rückgewähr der vom Mieter geleisteten Mietsicherheit?
+F04 | fachlich | Welche Rechtsfolge hat die nachträgliche Befriedigung des Vermieters innerhalb der Schonfrist für eine außerordentliche Kündigung wegen Zahlungsverzugs?
+A01 | ausserhalb | Mein Nachbar über mir macht jede Nacht laute Musik, kann ich den verklagen oder die Polizei rufen?
+A02 | ausserhalb | Kann ich als Vermieter die Renovierungskosten für meine vermietete Wohnung von der Steuer absetzen?
+A03 | ausserhalb | Wer erstellt eigentlich den Mietspiegel in meiner Stadt und wie wird der berechnet?
+A04 | ausserhalb | Bei uns in der Eigentümerversammlung soll über eine neue Hausordnung abgestimmt werden – welche Mehrheit braucht man dafür?
