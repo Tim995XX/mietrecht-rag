@@ -4,7 +4,7 @@
 und dabei die passenden Paragraphen als Quelle nennt. Später erweiterbar auf beliebige
 Websites (Link einfügen → Fragen zur Seite stellen). Portfolio-Projekt für Bewerbungen.
 
-## Als Nächstes (Stand 2026-10-01, abends)
+## Als Nächstes (Stand 2026-10-02)
 
 Alles ist vorbereitet; es fehlen nur die Läufe mit Groq (höchstens ≈ 3 Antwort-Läufe pro Tag, Tageslimit Tokens).
 Läufe **abwechselnd** starten (standard, streng, standard …), damit Tagesschwankungen des Anbieters beide Varianten gleich treffen.
@@ -12,7 +12,7 @@ Bricht ein Lauf ab (Netzwerk, Limit), Ergebnisdatei löschen und wiederholen. La
 
 | Tag | Läufe | Befehl |
 |---|---|---|
-| 1 | frisch standard 1 · frisch streng 1 · frisch standard 2 | `.venv/bin/python -m rag_projekt.evaluation antworten --beispielfragen --fragen evaluation/mietrecht_frisch.json` bzw. mit `--prompt streng` |
+| 1 ✅ (2026-10-02) | frisch standard 1 · frisch streng 1 · frisch standard 2 | `.venv/bin/python -m rag_projekt.evaluation antworten --beispielfragen --fragen evaluation/mietrecht_frisch.json` bzw. mit `--prompt streng` |
 | 2 | frisch streng 2 · frisch standard 3 · frisch streng 3 | wie Tag 1 |
 | 3 | Holdout ohne D, Lauf 2 und 3 | `.venv/bin/python -m rag_projekt.evaluation antworten --fragen evaluation/holdout.json` |
 
@@ -288,6 +288,16 @@ Fehleranalyse aus Etappe 3 (Ursache → Lösung):
       - Formuliert anhand von Holdout 104 und 130 → der Holdout ist für diese Entscheidung **nicht** unabhängig. Geprüft wird deshalb an `mietrecht_frisch.json` (26 beantwortbar, 4 außerhalb; noch nie für Antworten benutzt), D, `--quellen bgb` (Standard), gleiches Sprachmodell und gleicher Prüfer
       - **Vorab festgelegte Regel:** je 3 Läufe standard und streng, abwechselnd. Übernommen, wenn streng im Mittel **mindestens 1 Frage außerhalb mehr** korrekt beantwortet (von 4) **und** bei den 26 beantwortbaren im Mittel **höchstens 1 Frage weniger** korrekt ist. Erst danach: eigener Prüfschritt (zusätzliche Anfrage) erwägen
       - Risiko, auf das bei der Auswertung zu achten ist: zu häufiges „nichts gefunden“ bei beantwortbaren Fragen, deren Abschnitt zwar gefunden, aber nur teilweise passend ist (z. B. 419 Wohnfläche, 427 Betreten / § 555a)
+      - **Zwischenstand Tag 1** (2026-10-02, `antworten_mietrecht_frisch_2026-10-02_160652/161318/161939`), korrekt laut Prüfer:
+
+        | Lauf | außerhalb (von 4) | beantwortbar (von 26) | nicht korrekt |
+        |---|---|---|---|
+        | standard 1 | 3 | 22 | 409, 412, 423, 426, **428** |
+        | streng 1 | **4** | 20 | 409, 412, 415, 419, 423, 426 |
+        | standard 2 | 3 | 22 | 406, 409, 412, 426, **428** |
+        - 428 (Nachbar, laute Musik): standard gibt beide Male Ratschläge, streng antwortet mit dem festen Satz
+        - Die zusätzlichen Fehler von streng (415, 419) sind **kein** übertriebenes „nichts gefunden“, sondern inhaltliche Fehler: 415 übersieht § 563 Abs. 2 (Partner ohne Ehe), 419 behauptet pauschal Minderung nach Fläche. Vermutlich Streuung; erst nach 3 Läufen je Variante entscheiden
+        - 409, 412, 426 sind in allen drei Läufen falsch (Antwort lässt eine Einschränkung weg: Schonfrist, 8 %, Zwei-Jahres-Ausnahme)
   - [ ] `BAAI/bge-m3` mit seiner gelernten Stichwortsuche („sparse“) als Ersatz für das verworfene BM25
   - [ ] Querverweisen folgen: zu den Top-5-Abschnitten die genannten Paragraphen („nach § 573 Abs. 2“) dazuholen
   - [ ] Zitate nach der Antwort prüfen (passt zu Schritt 4), Anlass 119 und 126
