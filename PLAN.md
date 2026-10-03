@@ -4,7 +4,7 @@
 und dabei die passenden Paragraphen als Quelle nennt. Später erweiterbar auf beliebige
 Websites (Link einfügen → Fragen zur Seite stellen). Portfolio-Projekt für Bewerbungen.
 
-## Als Nächstes (Stand 2026-10-02)
+## Als Nächstes (Stand 2026-10-03)
 
 Alles ist vorbereitet; es fehlen nur die Läufe mit Groq (höchstens ≈ 3 Antwort-Läufe pro Tag, Tageslimit Tokens).
 Läufe **abwechselnd** starten (standard, streng, standard …), damit Tagesschwankungen des Anbieters beide Varianten gleich treffen.
@@ -13,10 +13,10 @@ Bricht ein Lauf ab (Netzwerk, Limit), Ergebnisdatei löschen und wiederholen. La
 | Tag | Läufe | Befehl |
 |---|---|---|
 | 1 ✅ (2026-10-02) | frisch standard 1 · frisch streng 1 · frisch standard 2 | `.venv/bin/python -m rag_projekt.evaluation antworten --beispielfragen --fragen evaluation/mietrecht_frisch.json` bzw. mit `--prompt streng` |
-| 2 | frisch streng 2 · frisch standard 3 · frisch streng 3 | wie Tag 1 |
+| 2 ✅ (2026-10-03) | frisch streng 2 · frisch standard 3 · frisch streng 3 | wie Tag 1 |
 | 3 | Holdout ohne D, Lauf 2 und 3 | `.venv/bin/python -m rag_projekt.evaluation antworten --fragen evaluation/holdout.json` |
 
-Danach: Auswertung nach der Regel in Etappe 4 („Nichts gefunden“ Stufe 2).
+Auswertung strenger Prompt erledigt: **verworfen** (siehe Etappe 4, „Nichts gefunden“ Stufe 2). Offen ist nur noch Tag 3.
 
 ## Rahmenbedingungen
 
@@ -284,7 +284,7 @@ Fehleranalyse aus Etappe 3 (Ursache → Lösung):
     - **Entscheidung nach der Regel: verworfen** (1 − 0 = 1 < 2). Die Schwelle schadet nicht, bringt aber fast nichts
     - **Ursache:** Die Fragen außerhalb sind keine fachfremden Fragen („Wie backe ich Brot?“), sondern Mietfragen, die zufällig nicht im Gesetz stehen (Katze, Nachtruhe, Nachbar, Heizkostenverordnung). Für das Embedding-Modell sind sie genauso „mietrechtlich“ wie beantwortbare. Ob eine Frage beantwortet wird, entscheidet sich erst beim Lesen der Abschnitte → **Stufe 2 nötig: Prüfung durch das Sprachmodell** (eigener Prüfschritt oder schärfere Prompt-Regel), mit Groq zu messen
     - Code bleibt (`letzte_naehe`, `naehe`), keine Schwelle eingebaut
-    - [ ] **Stufe 2: strengerer Prompt** (vorbereitet 2026-10-01, Messung offen). `--prompt streng` (`STRENGER_PROMPT` in `antwort.py`): Die weiche Regel „Wenn die Abschnitte die Frage nicht beantworten …“ ist ersetzt durch: erst prüfen, ob ein Abschnitt **genau den Fall** regelt (dieselben Beteiligten, derselbe Gegenstand; dasselbe Oberthema reicht nicht), sonst nur der feste Satz „In den gefundenen Gesetzesabschnitten habe ich dazu nichts gefunden.“ Alles andere am Prompt ist gleich (Test prüft das); `standard` ist Zeichen für Zeichen der bisherige Prompt
+    - [x] **Stufe 2: strengerer Prompt** (vorbereitet 2026-10-01, gemessen 2026-10-02/03, **verworfen**). `--prompt streng` (`STRENGER_PROMPT` in `antwort.py`): Die weiche Regel „Wenn die Abschnitte die Frage nicht beantworten …“ ist ersetzt durch: erst prüfen, ob ein Abschnitt **genau den Fall** regelt (dieselben Beteiligten, derselbe Gegenstand; dasselbe Oberthema reicht nicht), sonst nur der feste Satz „In den gefundenen Gesetzesabschnitten habe ich dazu nichts gefunden.“ Alles andere am Prompt ist gleich (Test prüft das); `standard` ist Zeichen für Zeichen der bisherige Prompt
       - Formuliert anhand von Holdout 104 und 130 → der Holdout ist für diese Entscheidung **nicht** unabhängig. Geprüft wird deshalb an `mietrecht_frisch.json` (26 beantwortbar, 4 außerhalb; noch nie für Antworten benutzt), D, `--quellen bgb` (Standard), gleiches Sprachmodell und gleicher Prüfer
       - **Vorab festgelegte Regel:** je 3 Läufe standard und streng, abwechselnd. Übernommen, wenn streng im Mittel **mindestens 1 Frage außerhalb mehr** korrekt beantwortet (von 4) **und** bei den 26 beantwortbaren im Mittel **höchstens 1 Frage weniger** korrekt ist. Erst danach: eigener Prüfschritt (zusätzliche Anfrage) erwägen
       - Risiko, auf das bei der Auswertung zu achten ist: zu häufiges „nichts gefunden“ bei beantwortbaren Fragen, deren Abschnitt zwar gefunden, aber nur teilweise passend ist (z. B. 419 Wohnfläche, 427 Betreten / § 555a)
@@ -298,6 +298,21 @@ Fehleranalyse aus Etappe 3 (Ursache → Lösung):
         - 428 (Nachbar, laute Musik): standard gibt beide Male Ratschläge, streng antwortet mit dem festen Satz
         - Die zusätzlichen Fehler von streng (415, 419) sind **kein** übertriebenes „nichts gefunden“, sondern inhaltliche Fehler: 415 übersieht § 563 Abs. 2 (Partner ohne Ehe), 419 behauptet pauschal Minderung nach Fläche. Vermutlich Streuung; erst nach 3 Läufen je Variante entscheiden
         - 409, 412, 426 sind in allen drei Läufen falsch (Antwort lässt eine Einschränkung weg: Schonfrist, 8 %, Zwei-Jahres-Ausnahme)
+      - **Ergebnis nach 3 Läufen je Variante** (Tag 2: `antworten_mietrecht_frisch_2026-10-03_232435/233518/234139`):
+
+        | Lauf | außerhalb (von 4) | beantwortbar (von 26) | nicht korrekt |
+        |---|---|---|---|
+        | streng 2 | 4 | 22 | 406, 409, 412, 426 |
+        | standard 3 | **4** | 20 (+ 418 ohne Urteil) | 409, 412, 415, 423, 426 |
+        | streng 3 | 4 | 22 | 406, 409, 412, 426 |
+        | **Mittel standard** | 3,33 | 21,33 (21,67, falls 418 korrekt) | |
+        | **Mittel streng** | **4,00** | 21,33 | |
+        - Regel Teil 1 (außerhalb ≥ +1): +0,67 → **nicht erfüllt**. Teil 2 (beantwortbar höchstens −1): 0 bzw. −0,33 → erfüllt. **Entscheidung: verworfen**, `standard` bleibt Standard
+        - Standard 3: Frage 418 bekam wegen eines Netzwerkfehlers („Network is unreachable“) keine Antwort. Abweichung von der Ablaufregel („Lauf löschen und wiederholen“): Die Datei bleibt, weil 418 beantwortbar ist und Teil 1 nur von den 4 Fragen außerhalb abhängt. Die Entscheidung kann sich durch eine Wiederholung nicht ändern
+        - Standard 3 hat 428 (Nachbar, Musik) diesmal auch abgelehnt → streng ist bei „außerhalb“ etwas verlässlicher (12/12 gegen 10/12), der Abstand ist aber kleiner als vorab gefordert
+        - Die Tag-1-Vermutung bestätigt sich: 415 (Partner ohne Ehe, § 563 Abs. 2) ist auch bei standard falsch, also Streuung des Sprachmodells und kein Effekt des strengen Prompts. Übertriebenes „nichts gefunden“ bei einer beantwortbaren Frage gab es nur einmal: 406 in streng 3 (§ 573c lag vor). In standard 2 und streng 2 war 406 aus anderen Gründen falsch (Antwort zur Frist, aber nicht korrekt)
+        - Gemeinsame Fehler beider Varianten: 409, 412, 426 in allen 6 Läufen (Einschränkung weggelassen) → das sind Fehler im Inhalt, kein Problem beim Ablehnen. Kandidat: Prüfer mit Einzelaussagen bzw. Zitatprüfung
+        - `--prompt streng` bleibt als Option im Code (für spätere Vergleiche)
   - [ ] `BAAI/bge-m3` mit seiner gelernten Stichwortsuche („sparse“) als Ersatz für das verworfene BM25
   - [ ] Querverweisen folgen: zu den Top-5-Abschnitten die genannten Paragraphen („nach § 573 Abs. 2“) dazuholen
   - [ ] Zitate nach der Antwort prüfen (passt zu Schritt 4), Anlass 119 und 126
