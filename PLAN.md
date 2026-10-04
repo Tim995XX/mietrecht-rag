@@ -4,7 +4,7 @@
 und dabei die passenden Paragraphen als Quelle nennt. Später erweiterbar auf beliebige
 Websites (Link einfügen → Fragen zur Seite stellen). Portfolio-Projekt für Bewerbungen.
 
-## Als Nächstes (Stand 2026-10-03)
+## Als Nächstes (Stand 2026-10-04)
 
 Alles ist vorbereitet; es fehlen nur die Läufe mit Groq (höchstens ≈ 3 Antwort-Läufe pro Tag, Tageslimit Tokens).
 Läufe **abwechselnd** starten (standard, streng, standard …), damit Tagesschwankungen des Anbieters beide Varianten gleich treffen.
@@ -14,9 +14,9 @@ Bricht ein Lauf ab (Netzwerk, Limit), Ergebnisdatei löschen und wiederholen. La
 |---|---|---|
 | 1 ✅ (2026-10-02) | frisch standard 1 · frisch streng 1 · frisch standard 2 | `.venv/bin/python -m rag_projekt.evaluation antworten --beispielfragen --fragen evaluation/mietrecht_frisch.json` bzw. mit `--prompt streng` |
 | 2 ✅ (2026-10-03) | frisch streng 2 · frisch standard 3 · frisch streng 3 | wie Tag 1 |
-| 3 | Holdout ohne D, Lauf 2 und 3 | `.venv/bin/python -m rag_projekt.evaluation antworten --fragen evaluation/holdout.json` |
+| 3 (2026-10-04) | Holdout ohne D: Lauf 2 ✅ · Lauf 3 **offen** (zweimal am Netzwerk abgebrochen) | `.venv/bin/python -m rag_projekt.evaluation antworten --fragen evaluation/holdout.json` |
 
-Auswertung strenger Prompt erledigt: **verworfen** (siehe Etappe 4, „Nichts gefunden“ Stufe 2). Offen ist nur noch Tag 3.
+Auswertung strenger Prompt erledigt: **verworfen** (siehe Etappe 4, „Nichts gefunden“ Stufe 2). Offen ist nur noch **Holdout ohne D, Lauf 3** (ein Lauf, gleicher Befehl). Vorher prüfen, ob die Internetverbindung stabil ist.
 
 ## Rahmenbedingungen
 
@@ -207,7 +207,10 @@ Fehleranalyse aus Etappe 3 (Ursache → Lösung):
       - [ ] ohne, Lauf 1–3
         - Lauf 1 (2026-10-01, `antworten_holdout_2026-10-01_140108`): **korrekt 0,70**, richtige Quelle 0,76, belegt 0,80, Suche richtig 0,76, Alltag 0,64, **außerhalb 1,00** (D: 0,40 / 0,60 / 0,80). Ein erster Versuch brach ab Frage 120 wegen fehlender Internetverbindung ab (DNS-Fehler, nicht Groq-Limit) und wurde gelöscht
         - Falsch: 111, 112, 113, 114, 115, 118, 119, 126, 128 (111, 114, 118, 126: Suche daneben). Auffällig: Ohne D antwortet das Modell bei Fragen außerhalb der Daten richtig mit „nichts gefunden“, mit D nicht immer. Vermutung: D holt thematisch nähere Abschnitte (z. B. § 556a bei 104), die zum Antworten verleiten. Erst nach Lauf 2–3 bewerten
-        - [ ] Lauf 2 und 3 (Groq-Tageslimit am 2026-10-01 vermutlich erreicht)
+        - [x] Lauf 2 (2026-10-04, `antworten_holdout_2026-10-04_120332`): **korrekt 0,70**, richtige Quelle 0,72, belegt 0,83, Suche richtig 0,76, Alltag 0,68, außerhalb 0,80
+          - Falsch: 102, 111, 112, 113, 114, 118, 119, 126, 128 → fast dieselbe Liste wie Lauf 1 (115 diesmal richtig, dafür 102 falsch: Hausmeister als umlagefähig erklärt statt „nichts gefunden“)
+        - [ ] Lauf 3: zweimal am 2026-10-04 an der **Internetverbindung** gescheitert (Fragen 102–105 DNS-Fehler; im zweiten Versuch 128–129 „Network is unreachable“/Zeitüberschreitung), beide Dateien nach der Regel verworfen. Der zweite Versuch hatte 28 von 30 bewertet: korrekt 19/28 (0,68), falsch 102, 111, 112, 113, 114, 118, 119, 126, 127 → nur als Hinweis, nicht gewertet
+        - **Zwischenstand** (ohne 2 Läufe, D 3 Läufe): ohne 0,70 / 0,70 (21 von 30) · D 0,77 / 0,83 / 0,80 (≈ 24 von 30) → D ≈ +3 Fragen, Spannweiten überlappen bisher nicht. Außerhalb: ohne 1,00 / 0,80, D 0,40 / 0,60 / 0,80 → die Vermutung „D verleitet bei Fragen außerhalb zum Antworten“ wird schwächer, der Unterschied ist kleiner als nach Lauf 1
       - Beobachtungen aus Lauf 1 (Einzelfälle angesehen):
         - **Fragen außerhalb der Daten** (103 Grundsteuer, 104 Heizkosten nach Verbrauch/Fläche, 130 Nachbar parkt): Das Modell antwortet, statt „nichts gefunden“ zu sagen. 103 und 104 streifen § 556a (Umlage von Betriebskosten), die eigentliche Regel steht aber in der BetrKV bzw. Heizkostenverordnung. Die Holdout-Fragen außerhalb liegen also näher am Thema als die im Katalog → schwerer. Weiterer Grund, die BetrKV aufzunehmen (Etappe 5)
         - 130: Das Modell überträgt § 541 (Anspruch des Vermieters gegen den Mieter) auf einen Nachbarn → genau der Fall, den die Prompt-Regel „Voraussetzungen prüfen“ verhindern soll. Der Prüfer behauptet zusätzlich, § 541 fehle in den Abschnitten; das stimmt nicht (war Platz 4) → **Fehler des Prüfers** bei „belegt“
