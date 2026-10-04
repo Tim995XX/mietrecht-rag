@@ -211,6 +211,22 @@ Fehleranalyse aus Etappe 3 (Ursache → Lösung):
           - Falsch: 102, 111, 112, 113, 114, 118, 119, 126, 128 → fast dieselbe Liste wie Lauf 1 (115 diesmal richtig, dafür 102 falsch: Hausmeister als umlagefähig erklärt statt „nichts gefunden“)
         - [ ] Lauf 3: zweimal am 2026-10-04 an der **Internetverbindung** gescheitert (Fragen 102–105 DNS-Fehler; im zweiten Versuch 128–129 „Network is unreachable“/Zeitüberschreitung), beide Dateien nach der Regel verworfen. Der zweite Versuch hatte 28 von 30 bewertet: korrekt 19/28 (0,68), falsch 102, 111, 112, 113, 114, 118, 119, 126, 127 → nur als Hinweis, nicht gewertet
         - **Zwischenstand** (ohne 2 Läufe, D 3 Läufe): ohne 0,70 / 0,70 (21 von 30) · D 0,77 / 0,83 / 0,80 (≈ 24 von 30) → D ≈ +3 Fragen, Spannweiten überlappen bisher nicht. Außerhalb: ohne 1,00 / 0,80, D 0,40 / 0,60 / 0,80 → die Vermutung „D verleitet bei Fragen außerhalb zum Antworten“ wird schwächer, der Unterschied ist kleiner als nach Lauf 1
+        - **Einzelauswertung je Frage** (2026-10-04; D 3 Läufe, ohne 2 Läufe; ✓ = korrekt):
+
+          | Frage | Typ | D | ohne | Suche richtig (D / ohne) |
+          |---|---|---|---|---|
+          | 111, 112, 114 | Alltag | ✓✓✓ | ✗✗ | ja / nein |
+          | 128 | Alltag | ✓✓✓ | ✗✗ | ja / ja |
+          | 119 | Alltag | ✓✓✗ | ✗✗ | ja / ja |
+          | 104 | außerhalb | ✗✗✗ | ✓✓ | – |
+          | 130 | außerhalb | ✗✗✓ | ✓✓ | – |
+          | 113, 118, 126 | Alltag | ✗✗✗ | ✗✗ | gleich (118 in beiden nicht gefunden) |
+
+          - **D hilft bei Alltagsfragen über die Suche:** Bei 111, 112, 114 findet nur D den Paragraphen, und die Antwort ist dann in jedem Lauf richtig, ohne D in keinem. Der Suchvorteil (Treffer@5 0,96 gegen 0,76) kommt also in den Antworten an
+          - **D kostet bei Fragen außerhalb:** 104 (5 von 5 Läufen) und 130 (4 von 5): Mit D antwortet das Modell, ohne D sagt es „nichts gefunden“. Beruht nur auf 2 Fragen (5 außerhalb insgesamt)
+          - **Netto ≈ +3 Fragen für D** (ohne 21/30 in beiden Läufen, D 23–25). Damit Lauf 3 das umdreht, müsste „ohne“ mindestens 23 erreichen → sehr unwahrscheinlich; Lauf 3 macht den Vergleich vor allem formal vollständig
+          - **D behebt nicht:** 118 (Suchfehler in beiden), 113 (Verschulden nicht geprüft) und 126 (Frist falsch) → Fehler beim Anwenden des Gesetzestexts, Thema für Schritt 4
+          - Einschränkungen: nur 30 Fragen; Holdout schon für mehrere Entscheidungen benutzt
       - Beobachtungen aus Lauf 1 (Einzelfälle angesehen):
         - **Fragen außerhalb der Daten** (103 Grundsteuer, 104 Heizkosten nach Verbrauch/Fläche, 130 Nachbar parkt): Das Modell antwortet, statt „nichts gefunden“ zu sagen. 103 und 104 streifen § 556a (Umlage von Betriebskosten), die eigentliche Regel steht aber in der BetrKV bzw. Heizkostenverordnung. Die Holdout-Fragen außerhalb liegen also näher am Thema als die im Katalog → schwerer. Weiterer Grund, die BetrKV aufzunehmen (Etappe 5)
         - 130: Das Modell überträgt § 541 (Anspruch des Vermieters gegen den Mieter) auf einen Nachbarn → genau der Fall, den die Prompt-Regel „Voraussetzungen prüfen“ verhindern soll. Der Prüfer behauptet zusätzlich, § 541 fehle in den Abschnitten; das stimmt nicht (war Platz 4) → **Fehler des Prüfers** bei „belegt“
