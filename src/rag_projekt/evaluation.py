@@ -57,6 +57,35 @@ vorlagen, und seine Antwort. Beurteile zwei Dinge:
 Antworte nur mit JSON in dieser Form:
 {"korrekt": true, "belegt": true, "begruendung": "ein Satz"}"""
 
+# Prüfer mit Einzelaussagen (PLAN.md, Etappe 4, Schritt 4): Der Prüfer oben sagt bei "belegt"
+# fast immer ja und übernimmt dabei die Deutung der Antwort. Hier zerlegt er die Antwort zuerst
+# in einzelne Aussagen und sucht für jede die Stelle im Gesetzestext. "belegt" für die ganze
+# Antwort rechnet danach der Code aus (alle Aussagen belegt), nicht das Modell.
+EINZELAUSSAGEN_PROMPT = """Du prüfst Antworten eines Frage-Antwort-Systems zum deutschen Mietrecht.
+
+Du bekommst die Frage, die erwartete Kernaussage, die Gesetzesabschnitte, die dem System
+vorlagen, und seine Antwort. Gehe so vor:
+
+1. Zerlege die Antwort in einzelne Aussagen. Eine Aussage ist jede rechtliche Behauptung, Frist,
+   Zahl, Rechnung oder Schlussfolgerung, auch wenn keine Quelle dabeisteht. Der Hinweis, dass in
+   den Abschnitten nichts gefunden wurde, ist keine Aussage.
+2. Prüfe jede Aussage für sich gegen den Wortlaut der Gesetzesabschnitte, nicht gegen dein
+   eigenes Wissen und nicht gegen die Begründung in der Antwort:
+   - Nenne den Abschnitt und zitiere wörtlich die Stelle, aus der die Aussage folgt.
+   - Die Aussage ist nur belegt, wenn sie aus dieser Stelle folgt, mit allen Voraussetzungen.
+     Lässt die Aussage Voraussetzungen der Stelle weg oder wendet sie die Stelle auf einen Fall
+     an, den diese nicht regelt, ist sie nicht belegt. Eine Zahl oder Rechnung ist nur belegt,
+     wenn sie sich aus dem Wortlaut richtig ergibt.
+   - Gibt es keine solche Stelle, ist die Aussage nicht belegt, auch wenn sie stimmt oder eine
+     Quelle in Klammern dahintersteht.
+3. Beurteile außerdem "korrekt": Enthält die Antwort die erwartete Kernaussage sinngemäß, ohne
+   ihr zu widersprechen? Soll das System laut Kernaussage sagen, dass es nichts gefunden hat, ist
+   die Antwort korrekt, wenn sie genau das tut und keine Regel behauptet.
+
+Antworte nur mit JSON in dieser Form:
+{"aussagen": [{"aussage": "...", "quelle": "BGB § 100 Abs. 1", "zitat": "wörtliche Stelle", "belegt": true}],
+ "korrekt": true, "begruendung": "ein Satz"}"""
+
 
 @dataclass
 class Frage:
@@ -145,19 +174,51 @@ def lies_json(text: str) -> dict:
         return {}
 
 
-def pruefe(pruefer: Sprachmodell, frage: Frage, antwort: Antwort) -> dict:
+def pruefe(pruefer: Sprachmodell, frage: Frage, antwort: Antwort, einzelaussagen: bool = False) -> dict:
     """Lässt das Prüfer-Modell beurteilen, ob die Antwort korrekt und belegt ist."""
     nachricht = (
         f"Frage: {frage.frage}\n\nErwartete Kernaussage: {frage.kernaussage}\n\n"
         f"Gesetzesabschnitte:\n\n{formatiere_abschnitte(antwort.treffer)}\n\n"
         f"Antwort des Systems:\n{antwort.text}"
     )
-    urteil = lies_json(pruefer.antworte(PRUEFER_PROMPT, nachricht))
-    return {
+    urteil = lies_json(pruefer.antworte(EINZELAUSSAGEN_PROMPT if einzelaussagen else PRUEFER_PROMPT, nachricht))
+    ergebnis = {
         "korrekt": urteil.get("korrekt") if isinstance(urteil.get("korrekt"), bool) else None,
         "belegt": urteil.get("belegt") if isinstance(urteil.get("belegt"), bool) else None,
         "begruendung": str(urteil.get("begruendung", "")),
     }
+    if einzelaussagen:
+        aussagen = werte_aussagen_aus(urteil.get("aussagen"), antwort.treffer)
+        ergebnis["aussagen"] = aussagen
+        ergebnis["belegt"] = None if aussagen is None else all(a["belegt"] for a in aussagen)
+    return ergebnis
+
+
+def _ohne_leerraum(text: str) -> str:
+    return re.sub(r"\s+", "", text).lower()
+
+
+def werte_aussagen_aus(aussagen, treffer: list) -> list[dict] | None:
+    """Prüft die Liste des Prüfers auf die erwartete Form; None, wenn sie unbrauchbar ist.
+
+    Zusätzlich wird nachgesehen, ob das Zitat des Prüfers wirklich in einem der Abschnitte steht
+    (Leerraum und Groß-/Kleinschreibung egal). Das ist nur eine Information zum Nachlesen und
+    ändert das Urteil nicht: Ein echtes Zitat beweist noch nicht, dass die Aussage daraus folgt.
+    """
+    if not isinstance(aussagen, list) or not all(
+        isinstance(a, dict) and isinstance(a.get("belegt"), bool) for a in aussagen
+    ):
+        return None
+    texte = [_ohne_leerraum(t.abschnitt.text) for t in treffer]
+    ergebnis = []
+    for a in aussagen:
+        zitat = str(a.get("zitat", ""))
+        ergebnis.append({
+            "aussage": str(a.get("aussage", "")), "quelle": str(a.get("quelle", "")), "zitat": zitat,
+            "belegt": a["belegt"],
+            "zitat_gefunden": bool(_ohne_leerraum(zitat)) and any(_ohne_leerraum(zitat) in t for t in texte),
+        })
+    return ergebnis
 
 
 def bewerte_antwort(frage: Frage, antwort: Antwort, urteil: dict) -> dict:

@@ -1,5 +1,7 @@
 """Tests für die Auswertung."""
 
+import json
+
 import pytest
 import requests
 
@@ -135,6 +137,26 @@ def test_pruefe_gibt_frage_kernaussage_abschnitte_und_antwort_weiter():
 def test_pruefe_ungueltiges_urteil_wird_zu_none():
     urteil = pruefe(_Modell('{"korrekt": "vielleicht"}'), _frage(["§ 551"]), Antwort("", TREFFER))
     assert urteil["korrekt"] is None and urteil["belegt"] is None
+
+
+def test_einzelaussagen_belegt_nur_wenn_alle_aussagen_belegt():
+    pruefer = _Modell(json.dumps({"korrekt": True, "belegt": True, "aussagen": [
+        {"aussage": "Höchstens drei Monatsmieten.", "quelle": "BGB § 551", "zitat": "drei  Monatsmieten",
+         "belegt": True},
+        {"aussage": "Zinsen gibt es nie.", "quelle": "BGB § 551", "zitat": "keine Zinsen", "belegt": False},
+    ]}))
+    urteil = pruefe(pruefer, _frage(["§ 551"]), Antwort("…", TREFFER), einzelaussagen=True)
+
+    assert urteil["belegt"] is False  # vom Code berechnet, das "belegt": true des Modells zählt nicht
+    assert [a["zitat_gefunden"] for a in urteil["aussagen"]] == [True, False]
+
+
+def test_einzelaussagen_ohne_aussagen_ist_belegt_und_unbrauchbare_liste_ergibt_none():
+    nichts = pruefe(_Modell('{"korrekt": true, "aussagen": []}'), _frage(["§ 551"]), Antwort("", TREFFER), True)
+    kaputt = pruefe(_Modell('{"korrekt": true, "aussagen": [{"belegt": "ja"}]}'), _frage(["§ 551"]),
+                    Antwort("", TREFFER), True)
+    assert nichts["belegt"] is True and nichts["aussagen"] == []
+    assert kaputt["belegt"] is None and kaputt["aussagen"] is None
 
 
 def test_bewerte_antwort_automatische_pruefungen():

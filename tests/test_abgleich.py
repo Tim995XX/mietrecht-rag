@@ -35,3 +35,37 @@ def test_auswerten_berechnet_uebereinstimmung(tmp_path):
     assert ergebnis["belegt"]["uebereinstimmung"] == 0.5
     assert [u["id"] for u in ergebnis["belegt"]["uneinig"]] == [1]
     assert ergebnis["belegt"]["uneinig"][0]["notiz"] == "Satz 2 steht nicht drin"
+
+
+def test_nachpruefen_wechselt_varianten_ab_und_vergleicht(tmp_path, monkeypatch):
+    import rag_projekt.abgleich as abgleich
+    import rag_projekt.llm as llm
+    from rag_projekt.dokument import Dokument
+    from rag_projekt.evaluation import Frage
+
+    (tmp_path / "antworten_x.json").write_text(json.dumps({"fragen": [
+        {"id": 1, "antwort": "Drei Monatsmieten [BGB § 551].", "gefunden": ["BGB § 551"]},
+    ]}))
+    bewertung = tmp_path / "abgleich.json"
+    bewertung.write_text(json.dumps({"lauf": "antworten_x.json", "bewertungen": [
+        {"id": 1, "korrekt": True, "belegt": False, "notiz": ""},
+    ]}))
+
+    class _Pruefer:
+        modell = "test"
+
+        def antworte(self, system, nachricht):
+            if "Zerlege" in system:  # Prüfer mit Einzelaussagen
+                return '{"korrekt": true, "aussagen": [{"aussage": "x", "zitat": "", "belegt": false}]}'
+            return '{"korrekt": true, "belegt": true, "begruendung": ""}'
+
+    monkeypatch.setattr(abgleich, "ERGEBNIS_ORDNER", tmp_path)
+    monkeypatch.setattr(abgleich, "lade_fragen", lambda: [Frage(1, "alltag", "Kaution?", ["§ 551"], "Drei.")])
+    monkeypatch.setattr(abgleich, "lade_mietrecht", lambda: [])
+    monkeypatch.setattr(abgleich, "zerlege", lambda _: [Dokument(text="Drei Monatsmieten.", quelle="BGB § 551")])
+    monkeypatch.setattr(llm, "lade_sprachmodell", lambda pruefer: _Pruefer())
+
+    ergebnis = abgleich.nachpruefen(bewertung, wiederholungen=2)
+
+    assert [l["variante"] for l in ergebnis["laeufe"]] == ["bisher", "einzelaussagen"] * 2
+    assert [l["vergleich"]["belegt"]["uebereinstimmung"] for l in ergebnis["laeufe"]] == [0.0, 1.0] * 2
