@@ -1,6 +1,7 @@
 """Der eigentliche RAG-Schritt: passende Abschnitte suchen und daraus eine Antwort erzeugen."""
 
 import re
+from collections import defaultdict
 from dataclasses import dataclass
 
 from rag_projekt.dokument import Dokument
@@ -104,14 +105,48 @@ def formatiere_abschnitte(treffer: list[Treffer]) -> str:
     )
 
 
+# "BGB § 559 Abs. 3a" → "BGB § 559". Nur nach Absätzen geteilte Paragraphen: Absätze bauen
+# aufeinander auf (Abs. 1 enthält meist die Grundregel). Die Nummern von BetrKV § 2 sind
+# eigenständige Kostenposten und zusammen über 1.100 Wörter lang; sie bleiben einzeln.
+ABSATZ_TEIL = re.compile(r"^(.+?) Abs\. ")
+
+
+def ergaenze_paragraphen(treffer: list[Treffer], abschnitte: list[Dokument]) -> list[Treffer]:
+    """Ersetzt jeden Teil eines geteilten Paragraphen durch alle Teile dieses Paragraphen.
+
+    Anlass (PLAN.md, Etappe 4, Idee A): Bei der Frage nach der Mieterhöhung nach einer
+    Modernisierung fand die Suche nur § 559 Abs. 3a (Obergrenzen); die Grundregel "8 Prozent
+    der Kosten" steht in Abs. 1 und fehlte dem Sprachmodell. Die Teile kommen in
+    Gesetzesreihenfolge an die Stelle des ersten gefundenen Teils; weitere gefundene Teile
+    desselben Paragraphen fallen weg, weil sie schon enthalten sind.
+    """
+    teile = defaultdict(list)
+    for abschnitt in abschnitte:
+        if passend := ABSATZ_TEIL.match(abschnitt.quelle):
+            teile[passend.group(1)].append(abschnitt)
+
+    ergebnis, schon_drin = [], set()
+    for t in treffer:
+        passend = ABSATZ_TEIL.match(t.abschnitt.quelle)
+        if not passend:
+            ergebnis.append(t)
+        elif passend.group(1) not in schon_drin:
+            schon_drin.add(passend.group(1))
+            ergebnis += [Treffer(a, t.aehnlichkeit) for a in teile[passend.group(1)]]
+    return ergebnis
+
+
 def baue_nachricht(frage: str, treffer: list[Treffer]) -> str:
     """Setzt die gefundenen Abschnitte und die Frage zu einer Nachricht zusammen."""
     return f"Gesetzesabschnitte:\n\n{formatiere_abschnitte(treffer)}\n\nFrage: {frage}"
 
 
 def beantworte(
-    frage: str, suche: Suche, sprachmodell: Sprachmodell, anzahl: int = 5, system_prompt: str = SYSTEM_PROMPT
+    frage: str, suche: Suche, sprachmodell: Sprachmodell, anzahl: int = 5, system_prompt: str = SYSTEM_PROMPT,
+    ganze_paragraphen: bool = False,
 ) -> Antwort:
     treffer = suche.suche(frage, anzahl)
+    if ganze_paragraphen:
+        treffer = ergaenze_paragraphen(treffer, suche.abschnitte)
     text = sprachmodell.antworte(system_prompt, baue_nachricht(frage, treffer))
     return Antwort(text=text.translate(UNSICHTBARE_ZEICHEN), treffer=treffer)

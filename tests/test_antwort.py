@@ -92,3 +92,26 @@ def test_beantworte_mit_anderem_prompt():
     sprachmodell = _FalschesSprachmodell()
     beantworte("Kaution?", _FalscheSuche(), sprachmodell, system_prompt=STRENGER_PROMPT)
     assert sprachmodell.system == STRENGER_PROMPT
+
+
+def test_ergaenze_paragraphen_gibt_alle_teile_in_gesetzesreihenfolge():
+    from rag_projekt.antwort import ergaenze_paragraphen
+
+    abschnitte = [Dokument(text=t, quelle=q) for q, t in [
+        ("BGB § 559 Abs. 1–3", "(1) 8 Prozent"), ("BGB § 559 Abs. 3a", "(3a) 3 Euro"),
+        ("BGB § 559 Abs. 4–6", "(4) Härte"), ("BGB § 551", "Kaution"),
+        ("BetrKV § 2 Nr. 1", "Grundsteuer"), ("BetrKV § 2 Nr. 2", "Wasser"),
+    ]]
+    nach_quelle = {a.quelle: a for a in abschnitte}
+    treffer = [Treffer(nach_quelle[q], w) for q, w in [
+        ("BGB § 559 Abs. 3a", 0.9), ("BGB § 551", 0.8), ("BGB § 559 Abs. 4–6", 0.7), ("BetrKV § 2 Nr. 1", 0.6),
+    ]]
+
+    ergebnis = ergaenze_paragraphen(treffer, abschnitte)
+
+    # § 559 vollständig an der Stelle des ersten Teils; der spätere Teil (Abs. 4–6) fällt dort weg;
+    # BetrKV § 2 ist nach Nummern geteilt und bleibt einzeln
+    assert [t.abschnitt.quelle for t in ergebnis] == [
+        "BGB § 559 Abs. 1–3", "BGB § 559 Abs. 3a", "BGB § 559 Abs. 4–6", "BGB § 551", "BetrKV § 2 Nr. 1",
+    ]
+    assert [t.aehnlichkeit for t in ergebnis[:3]] == [0.9, 0.9, 0.9]
