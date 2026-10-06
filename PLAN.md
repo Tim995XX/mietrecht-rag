@@ -4,7 +4,7 @@
 und dabei die passenden Paragraphen als Quelle nennt. Später erweiterbar auf beliebige
 Websites (Link einfügen → Fragen zur Seite stellen). Portfolio-Projekt für Bewerbungen.
 
-## Als Nächstes (Stand 2026-10-04)
+## Als Nächstes (Stand 2026-10-06)
 
 Alles ist vorbereitet; es fehlen nur die Läufe mit Groq (höchstens ≈ 3 Antwort-Läufe pro Tag, Tageslimit Tokens).
 Läufe **abwechselnd** starten (standard, streng, standard …), damit Tagesschwankungen des Anbieters beide Varianten gleich treffen.
@@ -14,9 +14,9 @@ Bricht ein Lauf ab (Netzwerk, Limit), Ergebnisdatei löschen und wiederholen. La
 |---|---|---|
 | 1 ✅ (2026-10-02) | frisch standard 1 · frisch streng 1 · frisch standard 2 | `.venv/bin/python -m rag_projekt.evaluation antworten --beispielfragen --fragen evaluation/mietrecht_frisch.json` bzw. mit `--prompt streng` |
 | 2 ✅ (2026-10-03) | frisch streng 2 · frisch standard 3 · frisch streng 3 | wie Tag 1 |
-| 3 (2026-10-04) | Holdout ohne D: Lauf 2 ✅ · Lauf 3 **offen** (zweimal am Netzwerk abgebrochen) | `.venv/bin/python -m rag_projekt.evaluation antworten --fragen evaluation/holdout.json` |
+| 3 ✅ (2026-10-04 / 06) | Holdout ohne D: Lauf 2 ✅ · Lauf 3 ✅ (2026-10-06, nach zwei Netzwerkabbrüchen am 04.) | `.venv/bin/python -m rag_projekt.evaluation antworten --fragen evaluation/holdout.json` |
 
-Auswertung strenger Prompt erledigt: **verworfen** (siehe Etappe 4, „Nichts gefunden“ Stufe 2). Offen ist nur noch **Holdout ohne D, Lauf 3** (ein Lauf, gleicher Befehl). Vorher prüfen, ob die Internetverbindung stabil ist.
+Auswertung strenger Prompt erledigt: **verworfen** (siehe Etappe 4, „Nichts gefunden“ Stufe 2). Holdout D gegen ohne ist mit je 3 Läufen **abgeschlossen** (Ergebnis in Etappe 4, Schritt 2b). Alle geplanten Läufe sind erledigt; nächster inhaltlicher Schritt laut Plan: Schritt 4 (Fehler beim Anwenden des Gesetzestexts: 113, 119, 126).
 
 ## Rahmenbedingungen
 
@@ -197,34 +197,39 @@ Fehleranalyse aus Etappe 3 (Ursache → Lösung):
       - D behebt stabil 1, 2 (Kaution), 6 (Eigenbedarf), 7 (Kündigungsfrist), 22 (Kauf bricht nicht Miete), verliert stabil 13, 29, 30 (29, 30 = Fachfragen). Beide Seiten scheitern an 9 und 18 (Suche daneben)
       - Die Streuung der Antworten ist klein (±1 Frage); sie liegt fast nur beim Zitieren der Quelle, nicht bei der Richtigkeit
       - Die Suche allein ist auf dem Katalog gleich (0,82), die Antworten sind mit D trotzdem besser: D findet bei Alltagsfragen den richtigen Abschnitt, „ohne“ bei Fachfragen, und Alltagsfragen sind im Katalog in der Mehrzahl (28 gegen 6)
-    - [ ] Sinnvoller Zusatz: Antworten auf dem **Holdout** messen (D gegen ohne), denn nur dort unterscheidet sich die Suche deutlich (0,96 gegen 0,76); auf dem Katalog liegen beide bei 0,82. Je 3 Läufe, höchstens ≈ 3 Läufe pro Tag
+    - [x] Sinnvoller Zusatz: Antworten auf dem **Holdout** messen (D gegen ohne), denn nur dort unterscheidet sich die Suche deutlich (0,96 gegen 0,76); auf dem Katalog liegen beide bei 0,82. Je 3 Läufe, höchstens ≈ 3 Läufe pro Tag
       - [x] D, Lauf 1 (2026-09-30, `antworten_holdout_2026-09-30_125840`): **korrekt 0,77**, richtige Quelle 0,84, belegt 0,90, Suche richtig 0,96. Alltag 0,84, **außerhalb nur 0,40** (Katalog: 1,00)
       - [x] D, Lauf 2 und 3 (2026-10-01, `antworten_holdout_2026-10-01_113622/114238`): korrekt **0,83 / 0,80**, richtige Quelle 0,80 / 0,80, belegt 0,90 / 0,93, außerhalb 0,60 / 0,80
         - **D über 3 Läufe: korrekt 0,77 / 0,83 / 0,80** (Mittel 0,80 ≈ 24 von 30), Streuung ±1 Frage
         - In allen drei Läufen falsch: 104 (Heizkosten, außerhalb: leitet trotzdem eine Regel her), 113 (Wasserschaden: pauschal „ja“, Verschulden nicht geprüft), 126 (§ 573c liegt vor, Frist falsch bzw. gar nicht genannt). 130 (§ 541 auf Nachbarn übertragen) in Lauf 1 und 2
         - 118 (Parkett, § 538): Suche daneben, das Modell sagt richtig „nichts gefunden“ → vom Prüfer zu Recht „nicht korrekt“ (Kernaussage fehlt), also ein Suchfehler, kein Prüferfehler
         - 119 (Lauf 3): „höchstens 20 %“ und im selben Absatz „20 % überschreitet die Grenze“ → wie 126 ein Fehler beim Anwenden einer Zahl aus dem Gesetz, Kandidat für Schritt 4
-      - [ ] ohne, Lauf 1–3
+      - [x] ohne, Lauf 1–3
         - Lauf 1 (2026-10-01, `antworten_holdout_2026-10-01_140108`): **korrekt 0,70**, richtige Quelle 0,76, belegt 0,80, Suche richtig 0,76, Alltag 0,64, **außerhalb 1,00** (D: 0,40 / 0,60 / 0,80). Ein erster Versuch brach ab Frage 120 wegen fehlender Internetverbindung ab (DNS-Fehler, nicht Groq-Limit) und wurde gelöscht
         - Falsch: 111, 112, 113, 114, 115, 118, 119, 126, 128 (111, 114, 118, 126: Suche daneben). Auffällig: Ohne D antwortet das Modell bei Fragen außerhalb der Daten richtig mit „nichts gefunden“, mit D nicht immer. Vermutung: D holt thematisch nähere Abschnitte (z. B. § 556a bei 104), die zum Antworten verleiten. Erst nach Lauf 2–3 bewerten
         - [x] Lauf 2 (2026-10-04, `antworten_holdout_2026-10-04_120332`): **korrekt 0,70**, richtige Quelle 0,72, belegt 0,83, Suche richtig 0,76, Alltag 0,68, außerhalb 0,80
           - Falsch: 102, 111, 112, 113, 114, 118, 119, 126, 128 → fast dieselbe Liste wie Lauf 1 (115 diesmal richtig, dafür 102 falsch: Hausmeister als umlagefähig erklärt statt „nichts gefunden“)
-        - [ ] Lauf 3: zweimal am 2026-10-04 an der **Internetverbindung** gescheitert (Fragen 102–105 DNS-Fehler; im zweiten Versuch 128–129 „Network is unreachable“/Zeitüberschreitung), beide Dateien nach der Regel verworfen. Der zweite Versuch hatte 28 von 30 bewertet: korrekt 19/28 (0,68), falsch 102, 111, 112, 113, 114, 118, 119, 126, 127 → nur als Hinweis, nicht gewertet
-        - **Zwischenstand** (ohne 2 Läufe, D 3 Läufe): ohne 0,70 / 0,70 (21 von 30) · D 0,77 / 0,83 / 0,80 (≈ 24 von 30) → D ≈ +3 Fragen, Spannweiten überlappen bisher nicht. Außerhalb: ohne 1,00 / 0,80, D 0,40 / 0,60 / 0,80 → die Vermutung „D verleitet bei Fragen außerhalb zum Antworten“ wird schwächer, der Unterschied ist kleiner als nach Lauf 1
-        - **Einzelauswertung je Frage** (2026-10-04; D 3 Läufe, ohne 2 Läufe; ✓ = korrekt):
+        - [x] Lauf 3: zweimal am 2026-10-04 an der **Internetverbindung** gescheitert (Fragen 102–105 DNS-Fehler; im zweiten Versuch 128–129 „Network is unreachable“/Zeitüberschreitung), beide Dateien nach der Regel verworfen. Der zweite Versuch hatte 28 von 30 bewertet: korrekt 19/28 (0,68), falsch 102, 111, 112, 113, 114, 118, 119, 126, 127 → nur als Hinweis, nicht gewertet
+          - Gültiger Lauf 3 (2026-10-06, `antworten_holdout_2026-10-06_102204`, Ruhezustand per `systemd-inhibit` gesperrt, keine Netzwerkfehler): **korrekt 0,69 (20 von 29)**, richtige Quelle 0,72, belegt 0,90, Suche richtig 0,76, Alltag 0,64, außerhalb 1,00
+          - Frage 103 (Grundsteuer, außerhalb) **unbewertet**: Antwort ist ein richtiges „nichts gefunden“, der Prüfer bestätigt das in seiner Begründung, liefert aber keinen gültigen Wert für „korrekt“ (→ `None`, zählt nicht mit). Lauf trotzdem behalten, weil vollständig (die Löschregel gilt für Abbrüche). Mit 103 als korrekt: 21 von 30 = 0,70
+          - Falsch: 111, 112, 114, 115, 118, 119, 126, 128, 129 (113 diesmal richtig; neu 129: § 566 nicht gefunden, „nichts gefunden“)
+        - **Endstand** (je 3 Läufe): ohne 0,70 / 0,70 / 0,69 (je ≈ 21 von 30) · D 0,77 / 0,83 / 0,80 (Mittel ≈ 24 von 30) → **D ≈ +3 Fragen**, die Spannweiten überlappen nicht (ohne 0,69–0,70, D 0,77–0,83). Außerhalb: ohne 1,00 / 0,80 / 1,00 (Lauf 3: 4 von 4 bewertet), D 0,40 / 0,60 / 0,80. **Entscheidung D bestätigt**
+        - Zwischenstand (ohne 2 Läufe, D 3 Läufe): ohne 0,70 / 0,70 (21 von 30) · D 0,77 / 0,83 / 0,80 (≈ 24 von 30) → D ≈ +3 Fragen, Spannweiten überlappen bisher nicht. Außerhalb: ohne 1,00 / 0,80, D 0,40 / 0,60 / 0,80 → die Vermutung „D verleitet bei Fragen außerhalb zum Antworten“ wird schwächer, der Unterschied ist kleiner als nach Lauf 1
+        - **Einzelauswertung je Frage** (2026-10-04, ergänzt um ohne Lauf 3 am 2026-10-06; je 3 Läufe; ✓ = korrekt):
 
           | Frage | Typ | D | ohne | Suche richtig (D / ohne) |
           |---|---|---|---|---|
-          | 111, 112, 114 | Alltag | ✓✓✓ | ✗✗ | ja / nein |
-          | 128 | Alltag | ✓✓✓ | ✗✗ | ja / ja |
-          | 119 | Alltag | ✓✓✗ | ✗✗ | ja / ja |
-          | 104 | außerhalb | ✗✗✗ | ✓✓ | – |
-          | 130 | außerhalb | ✗✗✓ | ✓✓ | – |
-          | 113, 118, 126 | Alltag | ✗✗✗ | ✗✗ | gleich (118 in beiden nicht gefunden) |
+          | 111, 112, 114 | Alltag | ✓✓✓ | ✗✗✗ | ja / nein |
+          | 128 | Alltag | ✓✓✓ | ✗✗✗ | ja / ja |
+          | 119 | Alltag | ✓✓✗ | ✗✗✗ | ja / ja |
+          | 104 | außerhalb | ✗✗✗ | ✓✓✓ | – |
+          | 130 | außerhalb | ✗✗✓ | ✓✓✓ | – |
+          | 113 | Alltag | ✗✗✗ | ✗✗✓ | gleich |
+          | 118, 126 | Alltag | ✗✗✗ | ✗✗✗ | gleich (118 in beiden nicht gefunden) |
 
           - **D hilft bei Alltagsfragen über die Suche:** Bei 111, 112, 114 findet nur D den Paragraphen, und die Antwort ist dann in jedem Lauf richtig, ohne D in keinem. Der Suchvorteil (Treffer@5 0,96 gegen 0,76) kommt also in den Antworten an
-          - **D kostet bei Fragen außerhalb:** 104 (5 von 5 Läufen) und 130 (4 von 5): Mit D antwortet das Modell, ohne D sagt es „nichts gefunden“. Beruht nur auf 2 Fragen (5 außerhalb insgesamt)
-          - **Netto ≈ +3 Fragen für D** (ohne 21/30 in beiden Läufen, D 23–25). Damit Lauf 3 das umdreht, müsste „ohne“ mindestens 23 erreichen → sehr unwahrscheinlich; Lauf 3 macht den Vergleich vor allem formal vollständig
+          - **D kostet bei Fragen außerhalb:** 104 (6 von 6 Läufen) und 130 (5 von 6): Mit D antwortet das Modell, ohne D sagt es „nichts gefunden“. Beruht nur auf 2 Fragen (5 außerhalb insgesamt)
+          - **Netto ≈ +3 Fragen für D** (ohne ≈ 21/30 in allen drei Läufen, D 23–25). Lauf 3 hat das wie erwartet bestätigt
           - **D behebt nicht:** 118 (Suchfehler in beiden), 113 (Verschulden nicht geprüft) und 126 (Frist falsch) → Fehler beim Anwenden des Gesetzestexts, Thema für Schritt 4
           - Einschränkungen: nur 30 Fragen; Holdout schon für mehrere Entscheidungen benutzt
       - Beobachtungen aus Lauf 1 (Einzelfälle angesehen):
