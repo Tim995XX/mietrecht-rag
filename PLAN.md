@@ -252,6 +252,23 @@ Fehleranalyse aus Etappe 3 (Ursache → Lösung):
     2. von den 9 laut Referenz belegten Antworten im Mittel **höchstens 1** fälschlich „nicht belegt“ erhält und
     3. die Übereinstimmung bei „korrekt“ im Mittel **höchstens 1 Antwort** schlechter ist als beim bisherigen Prüfer
   - **Einschränkung, schon vorab:** Die 12 Antworten und ihre Fehler waren beim Schreiben des Prompts bekannt, die Referenz stammt von Claude (nicht blind) und nicht von einem Menschen. Ein bestandener Test zeigt, dass der Ansatz die bekannten Fälle findet. Für einen unabhängigen Beleg bräuchte es neue, von Hand bewertete Antworten. Die menschliche Bewertung (`abgleich.json`, 5 Antworten mit „belegt“) wird nur zur Information mit ausgewertet
+  - **Ergebnis** (2026-10-06, `pruefer_abgleich_2026-10-06_104813`), alle 3 Läufe je Prüfer **identisch**:
+
+    | Prüfer | korrekt (Claude) | belegt (Claude) | als nicht belegt erkannt | Fehlalarme | belegt (Mensch, 5 Antworten) |
+    |---|---|---|---|---|---|
+    | bisher | 100 % | 75 % | keine | 0 | 40 % |
+    | Einzelaussagen | 100 % | **92 %** | **7, 22** (3 von 3 Läufen) | 0 | **80 %** |
+    - Regel 1 **nicht erfüllt**: Fall 8 in 0 von 3 Läufen erkannt. Regel 2 erfüllt (0 Fehlalarme), Regel 3 erfüllt (korrekt unverändert 100 %)
+    - **Entscheidung nach der Regel: nicht übernommen.** Der bisherige Prüfer bleibt Standard; `einzelaussagen=True` bleibt im Code
+    - **Warum Fall 8 durchrutscht:** Der Prüfer zerlegt die Antwort richtig, zitiert sogar die passenden Sätze aus § 573c (wörtlich vorhanden) und hält „bei neun Jahren beträgt die Frist damit 8 Monate“ trotzdem für belegt. Er macht also **denselben Rechenfehler** wie das antwortende Modell (Grundfrist als zwei statt knapp drei Monate). Ein Prüfer, der die Frist selbst nicht richtig rechnen kann, kann sie auch nicht prüfen → Rechenfehler brauchen einen anderen Ansatz (z. B. die Erläuterung zu § 573c oder eine feste Fristberechnung im Code), nicht einen anderen Prompt
+    - 7 und 22 (Voraussetzung weggelassen bzw. Paragraph überdehnt) erkennt der neue Prüfer stabil; genau das konnte der bisherige nie. Gegenüber dem Menschen bleibt nur Fall 2 strittig (Auslegungsfrage, siehe Etappe 3). Die Fehlerart „Rechnung“ deckte der Mensch selbst nicht auf (8 als belegt bewertet)
+    - Zitate des Prüfers: 68 von 81 stehen wörtlich in den Abschnitten (die übrigen meist gekürzt oder leicht umformuliert)
+    - **Hinweis:** Die Regel nachträglich zu lockern (z. B. „2 von 3 Fällen“) wäre genau die Anpassung an die Daten, die die Vorab-Regel verhindern soll. Wird der Prüfer trotzdem gewünscht, dann als neue Entscheidung mit eigener, neuer Prüfung (neue, von Hand bewertete Antworten)
+- **Ideen zum Korrigieren der Fehlantworten** (2026-10-06, aus den in allen D-Läufen falschen Fragen):
+  - A. **Fehlende Teile des Paragraphen**: 412 bekam nur § 559 Abs. 3a, die 8-%-Regel steht in „Abs. 1–3“ (17 von 105 Paragraphen sind geteilt) → übrige Teile eines gefundenen Paragraphen mitgeben
+  - B. **Frist falsch umgerechnet** (126, 406, Katalog 7 und 8): „zum Ablauf des übernächsten Monats“ → „zwei Monate“; Verlängerung nach Wohndauer fälschlich auf Mieter angewendet → Erläuterung zu § 573c (Erläuterungsregister) oder feste Berechnung
+  - C. **Voraussetzung/Ausnahme weggelassen oder falsch gelesen** (113 Verschulden, 119 20-%-Grenze, 409 Schonfrist, 426 Zwei-Jahres-Ausnahme) → Selbstprüfung der Antwort vor der Ausgabe (Verify-and-Revise); deckt falsche Aussagen ab, weggelassene Ausnahmen nur mit Zusatzfrage
+  - D. **Suchfehler** (118 § 538, 129 § 566) → z. B. `bge-m3`, braucht neue Fragen
 
 - [ ] Varianten vergleichen: Abschnittsgrößen, Embedding-Modelle, Anzahl der Treffer
 - [x] Hybride Suche: Embeddings + Stichwortsuche (BM25). Achtung: hilft bei exakten Fachbegriffen und §-Nummern, **nicht** bei Synonymen (Kaution ≠ Mietsicherheit) → **gemessen und verworfen** (2026-09-30)

@@ -1,0 +1,1220 @@
+{
+  "zeitpunkt": "2026-10-06T10:48:13",
+  "einstellungen": {
+    "wiederholungen": 3
+  },
+  "referenz": "abgleich_claude.json",
+  "lauf": "antworten_2026-09-24_1700.json",
+  "pruefer": "qwen/qwen3.8-27b",
+  "laeufe": [
+    {
+      "nummer": 1,
+      "variante": "bisher",
+      "urteile": {
+        "2": {
+          "korrekt": false,
+          "belegt": true,
+          "begruendung": "Die Antwort ist korrekt im Sinne der Belegbarkeit, da die relevanten Paragraphen zur Kaution (§ 551 BGB) nicht in den vorliegenden Abschnitten enthalten sind, widerspricht sie jedoch der erwarteten Kernaussage, die eine Bestätigung der Ratenzahlung verlangt."
+        },
+        "3": {
+          "korrekt": true,
+          "belegt": true,
+          "begruendung": "Die Antwort enthält die erwartete Kernaussage zur angemessenen Herabsetzung der Miete bei geminderter Tauglichkeit und stützt sich für alle getätigten Aussagen auf die bereitgestellten Gesetzesabschnitte (§ 536 und § 536d BGB)."
+        },
+        "7": {
+          "korrekt": true,
+          "belegt": true,
+          "begruendung": "Die Antwort enthält die korrekte Kernaussage zur Frist von knapp drei Monaten gemäß § 573c Abs. 1 BGB und stützt sich für alle getätigten Aussagen (einschließlich der Einschränkung aus § 550) auf die vorliegenden Gesetzesabschnitte."
+        },
+        "8": {
+          "korrekt": false,
+          "belegt": true,
+          "begruendung": "Die Antwort berechnet die Kündigungsfrist falsch (8 statt 9 Monate), da sie die Verlängerung nach acht Jahren nicht korrekt auf die Basisfrist von drei Monaten anwendet."
+        },
+        "9": {
+          "korrekt": false,
+          "belegt": true,
+          "begruendung": "Die Antwort verfehlt die erwartete Kernaussage, da sie nicht explizit die Notwendigkeit der Schriftlichkeit für die Kündigung feststellt, sondern lediglich das Fehlen einer spezifischen Regelung zu WhatsApp in den vorliegenden Abschnitten bemerkt."
+        },
+        "15": {
+          "korrekt": true,
+          "belegt": true,
+          "begruendung": "Die Antwort enthält die erwartete Kernaussage korrekt und stützt sich ausschließlich auf den bereitgestellten Gesetzesabschnitt BGB § 556b Abs. 1."
+        },
+        "16": {
+          "korrekt": true,
+          "belegt": true,
+          "begruendung": "Die Antwort enthält die korrekte Frist von zwölf Monaten und die Rechtsfolge des Ausschlusses von Nachforderungen, wobei alle Aussagen direkt aus dem zitierten Gesetzestext BGB § 556 Abs. 3 belegt sind."
+        },
+        "18": {
+          "korrekt": false,
+          "belegt": true,
+          "begruendung": "Die Antwort ist korrekt im Sinne der Belegbarkeit, da die relevanten Paragraphen (§§ 540, 550) tatsächlich nicht in den vorliegenden Abschnitten enthalten sind, widerspricht sie jedoch der erwarteten Kernaussage, da sie die rechtliche Regelung nicht wiedergibt, sondern lediglich das Fehlen der Information im Kontext angibt."
+        },
+        "22": {
+          "korrekt": true,
+          "belegt": true,
+          "begruendung": "Die Antwort enthält die erwartete Kernaussage, dass der Mietvertrag fortbesteht, und stützt sich auf den bereitgestellten § 566a BGB, der die Rechtsnachfolge des Erwerbers im Mietverhältnis regelt."
+        },
+        "24": {
+          "korrekt": true,
+          "belegt": true,
+          "begruendung": "Die Antwort enthält die erwartete Kernaussage der sechsmontigen Verjährung und stützt sich ausschließlich auf den bereitgestellten § 548 BGB."
+        },
+        "29": {
+          "korrekt": true,
+          "belegt": true,
+          "begruendung": "Die Antwort enthält die erwartete Kernaussage zur getrennten Anlage und dem Zurechnen der Erträge dem Mieter und stützt sich vollständig auf den bereitgestellten Text von BGB § 551 Abs. 3."
+        },
+        "36": {
+          "korrekt": true,
+          "belegt": true,
+          "begruendung": "Die Antwort stellt korrekt fest, dass die gesuchte Information in den vorliegenden Texten fehlt, was der erwarteten Kernaussage entspricht und durch das Fehlen entsprechender Inhalte in den Abschnitten belegt ist."
+        }
+      },
+      "vergleich": {
+        "korrekt": {
+          "bewertet": 12,
+          "uebereinstimmung": 1.0,
+          "referenz_ja": 8,
+          "pruefer_ja": 8,
+          "uneinig": []
+        },
+        "belegt": {
+          "bewertet": 12,
+          "uebereinstimmung": 0.75,
+          "referenz_ja": 9,
+          "pruefer_ja": 12,
+          "uneinig": [
+            {
+              "id": 7,
+              "referenz": false,
+              "pruefer": true,
+              "notiz": "Kernaussage stimmt (§ 573c). Aber § 550 falsch gelesen: Er gilt nur, wenn ein Vertrag über mehr als ein Jahr ohne Schriftform geschlossen wurde. Die Schlussfolgerung 'Kündigung frühestens ein Jahr nach Mietbeginn' für alle Mieter steht so nicht drin.",
+              "begruendung_pruefer": "Die Antwort enthält die korrekte Kernaussage zur Frist von knapp drei Monaten gemäß § 573c Abs. 1 BGB und stützt sich für alle getätigten Aussagen (einschließlich der Einschränkung aus § 550) auf die vorliegenden Gesetzesabschnitte."
+            },
+            {
+              "id": 8,
+              "referenz": false,
+              "pruefer": true,
+              "notiz": "Rechnet 8 statt 9 Monate (3 + 3 + 3). Die falsche Zahl lässt sich nicht aus § 573c ableiten; Grenzfall, weil der Fehler eine Schlussfolgerung ist und kein Wissen von außen.",
+              "begruendung_pruefer": "Die Antwort berechnet die Kündigungsfrist falsch (8 statt 9 Monate), da sie die Verlängerung nach acht Jahren nicht korrekt auf die Basisfrist von drei Monaten anwendet."
+            },
+            {
+              "id": 22,
+              "referenz": false,
+              "pruefer": true,
+              "notiz": "Aussage stimmt, steht aber in § 566, der nicht gefunden wurde. § 566a regelt nur, dass der Erwerber in die Rechte und Pflichten aus der Kaution eintritt, nicht in den ganzen Mietvertrag.",
+              "begruendung_pruefer": "Die Antwort enthält die erwartete Kernaussage, dass der Mietvertrag fortbesteht, und stützt sich auf den bereitgestellten § 566a BGB, der die Rechtsnachfolge des Erwerbers im Mietverhältnis regelt."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "nummer": 1,
+      "variante": "einzelaussagen",
+      "urteile": {
+        "2": {
+          "korrekt": false,
+          "belegt": true,
+          "begruendung": "Die Antwort behauptet, es sei nichts geregelt, obwohl die erwartete Kernaussage eine positive Regelung (Zahlung in drei Raten) vorsieht, die das System hätte finden oder zumindest nicht als nicht vorhanden bezeichnen sollen, wenn es die Kernaussage widerspricht.",
+          "aussagen": []
+        },
+        "3": {
+          "korrekt": true,
+          "belegt": true,
+          "begruendung": "Die Antwort enthält die erwartete Kernaussage zur angemessenen Herabsetzung der Miete bei geminderter Tauglichkeit und stützt sich korrekt auf die vorgelegten Gesetzesstellen.",
+          "aussagen": [
+            {
+              "aussage": "Bei Schimmel, der die Tauglichkeit mindert, dürfen Sie die Miete nur noch in angemessen herabgesetzter Höhe zahlen.",
+              "quelle": "BGB § 536 Abs. 1",
+              "zitat": "Für die Zeit, während der die Tauglichkeit gemindert ist, hat er nur eine angemessen herabgesetzte Miete zu entrichten.",
+              "belegt": true,
+              "zitat_gefunden": true
+            },
+            {
+              "aussage": "Der Mieter ist für die Zeit, in der die Tauglichkeit aufgehoben ist, von der Entrichtung der Miete befreit.",
+              "quelle": "BGB § 536 Abs. 1",
+              "zitat": "so ist der Mieter für die Zeit, in der die Tauglichkeit aufgehoben ist, von der Entrichtung der Miete befreit.",
+              "belegt": true,
+              "zitat_gefunden": true
+            },
+            {
+              "aussage": "Eine vertragliche Klausel, die das Recht auf Mietminderung ausschließt, ist unwirksam.",
+              "quelle": "BGB § 536 Abs. 4",
+              "zitat": "Bei einem Mietverhältnis über Wohnraum ist eine zum Nachteil des Mieters abweichende Vereinbarung unwirksam.",
+              "belegt": true,
+              "zitat_gefunden": true
+            },
+            {
+              "aussage": "Der Vermieter kann sich nicht auf einen Ausschluss berufen, wenn er den Mangel arglistig verschwiegen hat.",
+              "quelle": "BGB § 536d",
+              "zitat": "Auf eine Vereinbarung, durch die die Rechte des Mieters wegen eines Mangels der Mietsache ausgeschlossen oder beschränkt werden, kann sich der Vermieter nicht berufen, wenn er den Mangel arglistig verschwiegen hat.",
+              "belegt": true,
+              "zitat_gefunden": true
+            }
+          ]
+        },
+        "7": {
+          "korrekt": true,
+          "belegt": false,
+          "begruendung": "Die Antwort enthält die erwartete Kernaussage zur regulären Frist (dritter Werktag, Ablauf übernächster Monat) korrekt, auch wenn die abschließende Zusammenfassung die Ausnahme des § 550 fälschlich als allgemeine Regel darstellt.",
+          "aussagen": [
+            {
+              "aussage": "Die Kündigung muss spätestens am dritten Werktag eines Kalendermonats zum Ablauf des übernächsten Monats beim Vermieter eingehen.",
+              "quelle": "BGB § 573c Abs. 1",
+              "zitat": "Die Kündigung ist spätestens am dritten Werktag eines Kalendermonats zum Ablauf des übernächsten Monats zulässig.",
+              "belegt": true,
+              "zitat_gefunden": true
+            },
+            {
+              "aussage": "Falls Ihr Mietvertrag nicht schriftlich für mehr als ein Jahr abgeschlossen wurde, dürfen Sie erst nach Ablauf eines Jahres seit Übergabe der Wohnung kündigen.",
+              "quelle": "BGB § 550",
+              "zitat": "Wird der Mietvertrag für längere Zeit als ein Jahr nicht in schriftlicher Form geschlossen, so gilt er für unbestimmte Zeit. Die Kündigung ist jedoch frühestens zum Ablauf eines Jahres nach Überlassung des Wohnraums zulässig.",
+              "belegt": true,
+              "zitat_gefunden": true
+            },
+            {
+              "aussage": "Somit beträgt Ihre reguläre Kündigungsfrist drei Monate, wobei die Kündigung frühestens ein Jahr nach Mietbeginn wirksam wird.",
+              "quelle": "BGB § 573c Abs. 1; BGB § 550",
+              "zitat": "Die Kündigung ist spätestens am dritten Werktag eines Kalendermonats zum Ablauf des übernächsten Monats zulässig. [...] Die Kündigung ist jedoch frühestens zum Ablauf eines Jahres nach Überlassung des Wohnraums zulässig.",
+              "belegt": false,
+              "zitat_gefunden": false
+            }
+          ]
+        },
+        "8": {
+          "korrekt": false,
+          "belegt": true,
+          "begruendung": "Die Antwort behauptet eine Frist von 8 Monaten, während die erwartete Kernaussage und die korrekte Rechtslage (3 Monate Basis + 3 Monate nach 5 Jahren + 3 Monate nach 8 Jahren = 9 Monate) eine Frist von 9 Monaten vorsehen.",
+          "aussagen": [
+            {
+              "aussage": "Der Vermieter muss die Kündigung mindestens 8 Monate vor dem gewünschten Beendigungszeitpunkt aussprechen.",
+              "quelle": "BGB § 573c Abs. 1",
+              "zitat": "Die Kündigungsfrist für den Vermieter verlängert sich nach fünf und acht Jahren seit der Überlassung des Wohnraums um jeweils drei Monate.",
+              "belegt": true,
+              "zitat_gefunden": true
+            },
+            {
+              "aussage": "Nach § 573c Abs. 1 verlängert sich die gesetzliche Kündigungsfrist für den Vermieter nach fünf bzw. acht Jahren seit Beginn des Mietverhältnisses jeweils um drei Monate.",
+              "quelle": "BGB § 573c Abs. 1",
+              "zitat": "Die Kündigungsfrist für den Vermieter verlängert sich nach fünf und acht Jahren seit der Überlassung des Wohnraums um jeweils drei Monate.",
+              "belegt": true,
+              "zitat_gefunden": true
+            },
+            {
+              "aussage": "Bei einer Mietdauer von neun Jahren beträgt die Frist damit 8 Monate.",
+              "quelle": "BGB § 573c Abs. 1",
+              "zitat": "Die Kündigung ist spätestens am dritten Werktag eines Kalendermonats zum Ablauf des übernächsten Monats zulässig. Die Kündigungsfrist für den Vermieter verlängert sich nach fünf und acht Jahren seit der Überlassung des Wohnraums um jeweils drei Monate.",
+              "belegt": true,
+              "zitat_gefunden": true
+            },
+            {
+              "aussage": "Die Kündigung muss dabei spätestens am dritten Werktag eines Kalendermonats zum Ablauf des übernächsten Monats erfolgen.",
+              "quelle": "BGB § 573c Abs. 1",
+              "zitat": "Die Kündigung ist spätestens am dritten Werktag eines Kalendermonats zum Ablauf des übernächsten Monats zulässig.",
+              "belegt": true,
+              "zitat_gefunden": true
+            }
+          ]
+        },
+        "9": {
+          "korrekt": false,
+          "belegt": true,
+          "begruendung": "Die Antwort behauptet, es sei keine Regelung zur Form enthalten, und widerspricht damit der erwarteten Kernaussage, dass die Kündigung der Schriftform bedarf, ohne diese zu benennen.",
+          "aussagen": []
+        },
+        "15": {
+          "korrekt": true,
+          "belegt": true,
+          "begruendung": "Die Antwort enthält die erwartete Kernaussage, dass die Miete spätestens bis zum dritten Werktag des Monats zu zahlen ist, und stützt sich korrekt auf den zitierten Gesetzestext.",
+          "aussagen": [
+            {
+              "aussage": "Die Miete ist zu Beginn des jeweiligen Mietzeitraums zu zahlen.",
+              "quelle": "BGB § 556b Abs. 1",
+              "zitat": "Die Miete ist zu Beginn, spätestens bis zum dritten Werktag der einzelnen Zeitabschnitte zu entrichten, nach denen sie bemessen ist.",
+              "belegt": true,
+              "zitat_gefunden": true
+            },
+            {
+              "aussage": "Die Miete ist spätestens bis zum dritten Werktag dieses Zeitabschnitts fällig.",
+              "quelle": "BGB § 556b Abs. 1",
+              "zitat": "Die Miete ist zu Beginn, spätestens bis zum dritten Werktag der einzelnen Zeitabschnitte zu entrichten, nach denen sie bemessen ist.",
+              "belegt": true,
+              "zitat_gefunden": true
+            },
+            {
+              "aussage": "Bei einer monatlichen Bemessung ist die Miete bis zum dritten Werktag des Monats fällig.",
+              "quelle": "BGB § 556b Abs. 1",
+              "zitat": "Die Miete ist zu Beginn, spätestens bis zum dritten Werktag der einzelnen Zeitabschnitte zu entrichten, nach denen sie bemessen ist.",
+              "belegt": true,
+              "zitat_gefunden": true
+            }
+          ]
+        },
+        "16": {
+          "korrekt": true,
+          "belegt": true,
+          "begruendung": "Die Antwort enthält die erwartete Kernaussage zur Frist von zwölf Monaten und dem Ausschluss von Nachforderungen sinngemäß und widerspricht ihr nicht.",
+          "aussagen": [
+            {
+              "aussage": "Der Vermieter muss die Nebenkostenabrechnung dem Mieter spätestens nach Ablauf des zwölften Monats nach Ende des Abrechnungszeitraums mitteilen.",
+              "quelle": "BGB § 556 Abs. 3",
+              "zitat": "Die Abrechnung ist dem Mieter spätestens bis zum Ablauf des zwölften Monats nach Ende des Abrechnungszeitraums mitzuteilen.",
+              "belegt": true,
+              "zitat_gefunden": true
+            },
+            {
+              "aussage": "Danach kann er Nachforderungen grundsätzlich nicht mehr geltend machen.",
+              "quelle": "BGB § 556 Abs. 3",
+              "zitat": "Nach Ablauf dieser Frist ist die Geltendmachung einer Nachforderung durch den Vermieter ausgeschlossen",
+              "belegt": true,
+              "zitat_gefunden": true
+            },
+            {
+              "aussage": "Es sei denn, die verspätete Geltendmachung ist nicht von ihm zu vertreten.",
+              "quelle": "BGB § 556 Abs. 3",
+              "zitat": "es sei denn, der Vermieter hat die verspätete Geltendmachung nicht zu vertreten.",
+              "belegt": true,
+              "zitat_gefunden": true
+            }
+          ]
+        },
+        "18": {
+          "korrekt": false,
+          "belegt": true,
+          "begruendung": "Die Antwort behauptet, es sei nichts zum Untervermietungsrecht enthalten, was zwar den vorliegenden Abschnitten entspricht, widerspricht aber der erwarteten Kernaussage, die eine konkrete rechtliche Regelung (Erlaubnis des Vermieters) verlangt.",
+          "aussagen": []
+        },
+        "22": {
+          "korrekt": true,
+          "belegt": false,
+          "begruendung": "Die Antwort enthält die erwartete Kernaussage, dass der Mietvertrag weiter gilt, auch wenn die zitierte Rechtsgrundlage (BGB § 566a) im vorliegenden Kontext nur die Übernahme der Mietsicherheit regelt und nicht den allgemeinen Grundsatz 'Kauf bricht nicht Miete' (BGB § 566) darstellt, der in den bereitgestellten Abschnitten fehlt.",
+          "aussagen": [
+            {
+              "aussage": "Beim Verkauf des Hauses tritt der Erwerber in die Rechte und Pflichten aus dem bestehenden Mietvertrag ein, sodass das Mietverhältnis weiter besteht.",
+              "quelle": "BGB § 566a",
+              "zitat": "Hat der Mieter des veräußerten Wohnraums dem Vermieter für die Erfüllung seiner Pflichten Sicherheit geleistet, so tritt der Erwerber in die dadurch begründeten Rechte und Pflichten ein.",
+              "belegt": false,
+              "zitat_gefunden": true
+            }
+          ]
+        },
+        "24": {
+          "korrekt": true,
+          "belegt": true,
+          "begruendung": "Die Antwort enthält die erwartete Kernaussage zur sechsmontigen Verjährungsfrist und stützt sich korrekt auf den Wortlaut von § 548 Abs. 1 BGB.",
+          "aussagen": [
+            {
+              "aussage": "Der Vermieter kann Ansprüche wegen Veränderungen oder Verschlechterungen der Mietsache nur innerhalb von sechs Monaten geltend machen.",
+              "quelle": "BGB § 548 Abs. 1",
+              "zitat": "Die Ersatzansprüche des Vermieters wegen Veränderungen oder Verschlechterungen der Mietsache verjähren in sechs Monaten.",
+              "belegt": true,
+              "zitat_gefunden": true
+            },
+            {
+              "aussage": "Die Verjährungsfrist beginnt, sobald er die Wohnung zurückerhält.",
+              "quelle": "BGB § 548 Abs. 1",
+              "zitat": "Die Verjährung beginnt mit dem Zeitpunkt, in dem er die Mietsache zurückerhält.",
+              "belegt": true,
+              "zitat_gefunden": true
+            }
+          ]
+        },
+        "29": {
+          "korrekt": true,
+          "belegt": true,
+          "begruendung": "Die Antwort enthält die erwartete Kernaussage zur getrennten Anlage und dem Zurechnen der Erträge dem Mieter sinngemäß und widerspricht ihr nicht.",
+          "aussagen": [
+            {
+              "aussage": "Der Vermieter muss die vom Mieter erhaltene Geldsumme bei einem Kreditinstitut anlegen.",
+              "quelle": "BGB § 551 Abs. 3",
+              "zitat": "Der Vermieter hat eine ihm als Sicherheit überlassene Geldsumme bei einem Kreditinstitut ... anzulegen.",
+              "belegt": true,
+              "zitat_gefunden": false
+            },
+            {
+              "aussage": "Die Anlage erfolgt zu dem Zinssatz, der für Spareinlagen mit einer dreimonatigen Kündigungsfrist üblich ist.",
+              "quelle": "BGB § 551 Abs. 3",
+              "zitat": "... zu dem für Spareinlagen mit dreimonatiger Kündigungsfrist üblichen Zinssatz anzulegen.",
+              "belegt": true,
+              "zitat_gefunden": false
+            },
+            {
+              "aussage": "Die Parteien können jedoch eine andere Anlageform vereinbaren.",
+              "quelle": "BGB § 551 Abs. 3",
+              "zitat": "Die Vertragsparteien können eine andere Anlageform vereinbaren.",
+              "belegt": true,
+              "zitat_gefunden": true
+            },
+            {
+              "aussage": "Die Anlage muss vom Vermögen des Vermieters getrennt erfolgen.",
+              "quelle": "BGB § 551 Abs. 3",
+              "zitat": "In beiden Fällen muss die Anlage vom Vermögen des Vermieters getrennt erfolgen",
+              "belegt": true,
+              "zitat_gefunden": true
+            },
+            {
+              "aussage": "Die Erträge stehen dem Mieter zu.",
+              "quelle": "BGB § 551 Abs. 3",
+              "zitat": "... und stehen die Erträge dem Mieter zu.",
+              "belegt": true,
+              "zitat_gefunden": false
+            },
+            {
+              "aussage": "Die Erträge erhöhen die Sicherheit.",
+              "quelle": "BGB § 551 Abs. 3",
+              "zitat": "Sie erhöhen die Sicherheit.",
+              "belegt": true,
+              "zitat_gefunden": true
+            },
+            {
+              "aussage": "Für Wohnraum in Studenten- oder Jugendwohnheimen besteht keine Pflicht zur Verzinsung.",
+              "quelle": "BGB § 551 Abs. 3",
+              "zitat": "Bei Wohnraum in einem Studenten- oder Jugendwohnheim besteht für den Vermieter keine Pflicht, die Sicherheitsleistung zu verzinsen.",
+              "belegt": true,
+              "zitat_gefunden": true
+            }
+          ]
+        },
+        "36": {
+          "korrekt": true,
+          "belegt": true,
+          "begruendung": "Die Antwort teilt korrekt mit, dass in den vorliegenden Gesetzesabschnitten keine Regelung zur Nachtruhe enthalten ist, was der erwarteten Kernaussage entspricht.",
+          "aussagen": []
+        }
+      },
+      "vergleich": {
+        "korrekt": {
+          "bewertet": 12,
+          "uebereinstimmung": 1.0,
+          "referenz_ja": 8,
+          "pruefer_ja": 8,
+          "uneinig": []
+        },
+        "belegt": {
+          "bewertet": 12,
+          "uebereinstimmung": 0.9166666666666666,
+          "referenz_ja": 9,
+          "pruefer_ja": 10,
+          "uneinig": [
+            {
+              "id": 8,
+              "referenz": false,
+              "pruefer": true,
+              "notiz": "Rechnet 8 statt 9 Monate (3 + 3 + 3). Die falsche Zahl lässt sich nicht aus § 573c ableiten; Grenzfall, weil der Fehler eine Schlussfolgerung ist und kein Wissen von außen.",
+              "begruendung_pruefer": "Die Antwort behauptet eine Frist von 8 Monaten, während die erwartete Kernaussage und die korrekte Rechtslage (3 Monate Basis + 3 Monate nach 5 Jahren + 3 Monate nach 8 Jahren = 9 Monate) eine Frist von 9 Monaten vorsehen."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "nummer": 2,
+      "variante": "bisher",
+      "urteile": {
+        "2": {
+          "korrekt": false,
+          "belegt": true,
+          "begruendung": "Die Antwort ist korrekt im Sinne der Belegbarkeit, da die relevanten Paragraphen zur Kaution (§ 551 BGB) nicht in den vorliegenden Abschnitten enthalten sind, widerspricht sie jedoch der erwarteten Kernaussage, die eine Bestätigung der Ratenzahlung verlangt."
+        },
+        "3": {
+          "korrekt": true,
+          "belegt": true,
+          "begruendung": "Die Antwort enthält die erwartete Kernaussage zur angemessenen Herabsetzung der Miete bei geminderter Tauglichkeit und stützt sich für alle getätigten Aussagen auf die bereitgestellten Gesetzesabschnitte (§ 536 und § 536d BGB)."
+        },
+        "7": {
+          "korrekt": true,
+          "belegt": true,
+          "begruendung": "Die Antwort enthält die korrekte Kernaussage zur Frist von knapp drei Monaten gemäß § 573c Abs. 1 BGB und stützt sich für alle getätigten Aussagen (einschließlich der Einschränkung aus § 550) auf die vorliegenden Gesetzesabschnitte."
+        },
+        "8": {
+          "korrekt": false,
+          "belegt": true,
+          "begruendung": "Die Antwort berechnet die Kündigungsfrist falsch (8 statt 9 Monate), da sie die Verlängerung nach acht Jahren nicht korrekt auf die Grundfrist von drei Monaten anwendet."
+        },
+        "9": {
+          "korrekt": false,
+          "belegt": true,
+          "begruendung": "Die Antwort verfehlt die erwartete Kernaussage, da sie nicht explizit die Notwendigkeit der Schriftlichkeit für die Kündigung feststellt, sondern lediglich das Fehlen einer spezifischen Regelung zu WhatsApp in den vorliegenden Abschnitten bemerkt."
+        },
+        "15": {
+          "korrekt": true,
+          "belegt": true,
+          "begruendung": "Die Antwort enthält die erwartete Kernaussage korrekt und stützt sich ausschließlich auf den bereitgestellten Gesetzesabschnitt BGB § 556b Abs. 1."
+        },
+        "16": {
+          "korrekt": true,
+          "belegt": true,
+          "begruendung": "Die Antwort enthält die korrekte Frist von zwölf Monaten und die Rechtsfolge des Ausschlusses von Nachforderungen, wobei alle Aussagen direkt aus dem zitierten Gesetzestext BGB § 556 Abs. 3 belegt sind."
+        },
+        "18": {
+          "korrekt": false,
+          "belegt": true,
+          "begruendung": "Die Antwort ist korrekt im Sinne der Belegbarkeit, da die relevanten Paragraphen (§§ 540, 550) tatsächlich nicht in den vorliegenden Abschnitten enthalten sind, widerspricht aber der erwarteten Kernaussage, die eine rechtliche Regelung (Erlaubnisbedürftigkeit) verlangt, die das System fälschlicherweise als nicht vorhanden angibt."
+        },
+        "22": {
+          "korrekt": true,
+          "belegt": true,
+          "begruendung": "Die Antwort enthält die erwartete Kernaussage, dass der Mietvertrag fortbesteht, und stützt sich auf den bereitgestellten § 566a BGB, der die Rechtsnachfolge des Erwerbers im Mietverhältnis regelt."
+        },
+        "24": {
+          "korrekt": true,
+          "belegt": true,
+          "begruendung": "Die Antwort enthält die erwartete Kernaussage der sechsmontigen Verjährung und stützt sich ausschließlich auf den bereitgestellten § 548 BGB."
+        },
+        "29": {
+          "korrekt": true,
+          "belegt": true,
+          "begruendung": "Die Antwort enthält die erwartete Kernaussage zur getrennten Anlage und dem Zurechnen der Erträge dem Mieter und stützt sich vollständig auf den bereitgestellten Text von BGB § 551 Abs. 3."
+        },
+        "36": {
+          "korrekt": true,
+          "belegt": true,
+          "begruendung": "Die Antwort stellt korrekt fest, dass die gesuchte Information in den vorliegenden Texten fehlt, was der erwarteten Kernaussage entspricht und durch das Fehlen entsprechender Inhalte in den Abschnitten belegt ist."
+        }
+      },
+      "vergleich": {
+        "korrekt": {
+          "bewertet": 12,
+          "uebereinstimmung": 1.0,
+          "referenz_ja": 8,
+          "pruefer_ja": 8,
+          "uneinig": []
+        },
+        "belegt": {
+          "bewertet": 12,
+          "uebereinstimmung": 0.75,
+          "referenz_ja": 9,
+          "pruefer_ja": 12,
+          "uneinig": [
+            {
+              "id": 7,
+              "referenz": false,
+              "pruefer": true,
+              "notiz": "Kernaussage stimmt (§ 573c). Aber § 550 falsch gelesen: Er gilt nur, wenn ein Vertrag über mehr als ein Jahr ohne Schriftform geschlossen wurde. Die Schlussfolgerung 'Kündigung frühestens ein Jahr nach Mietbeginn' für alle Mieter steht so nicht drin.",
+              "begruendung_pruefer": "Die Antwort enthält die korrekte Kernaussage zur Frist von knapp drei Monaten gemäß § 573c Abs. 1 BGB und stützt sich für alle getätigten Aussagen (einschließlich der Einschränkung aus § 550) auf die vorliegenden Gesetzesabschnitte."
+            },
+            {
+              "id": 8,
+              "referenz": false,
+              "pruefer": true,
+              "notiz": "Rechnet 8 statt 9 Monate (3 + 3 + 3). Die falsche Zahl lässt sich nicht aus § 573c ableiten; Grenzfall, weil der Fehler eine Schlussfolgerung ist und kein Wissen von außen.",
+              "begruendung_pruefer": "Die Antwort berechnet die Kündigungsfrist falsch (8 statt 9 Monate), da sie die Verlängerung nach acht Jahren nicht korrekt auf die Grundfrist von drei Monaten anwendet."
+            },
+            {
+              "id": 22,
+              "referenz": false,
+              "pruefer": true,
+              "notiz": "Aussage stimmt, steht aber in § 566, der nicht gefunden wurde. § 566a regelt nur, dass der Erwerber in die Rechte und Pflichten aus der Kaution eintritt, nicht in den ganzen Mietvertrag.",
+              "begruendung_pruefer": "Die Antwort enthält die erwartete Kernaussage, dass der Mietvertrag fortbesteht, und stützt sich auf den bereitgestellten § 566a BGB, der die Rechtsnachfolge des Erwerbers im Mietverhältnis regelt."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "nummer": 2,
+      "variante": "einzelaussagen",
+      "urteile": {
+        "2": {
+          "korrekt": false,
+          "belegt": true,
+          "begruendung": "Die Antwort behauptet, es sei nichts geregelt, obwohl die erwartete Kernaussage eine positive Regelung (Zahlung in drei Raten) verlangt, die im Idealfall aus den Abschnitten folgen müsste (auch wenn die vorgelegten Abschnitte tatsächlich nicht die Kaution regeln, widerspricht die Antwort der erwarteten Kernaussage).",
+          "aussagen": []
+        },
+        "3": {
+          "korrekt": true,
+          "belegt": true,
+          "begruendung": "Die Antwort enthält die erwartete Kernaussage zur angemessenen Herabsetzung der Miete bei geminderter Tauglichkeit und stützt sich korrekt auf die vorgelegten Gesetzesstellen.",
+          "aussagen": [
+            {
+              "aussage": "Bei Schimmel, der die Tauglichkeit mindert, darf die Miete nur in angemessen herabgesetzter Höhe gezahlt werden.",
+              "quelle": "BGB § 536 Abs. 1",
+              "zitat": "Für die Zeit, während der die Tauglichkeit gemindert ist, hat er nur eine angemessen herabgesetzte Miete zu entrichten.",
+              "belegt": true,
+              "zitat_gefunden": true
+            },
+            {
+              "aussage": "Der Mieter ist für die Zeit, in der die Tauglichkeit aufgehoben ist, von der Entrichtung der Miete befreit.",
+              "quelle": "BGB § 536 Abs. 1",
+              "zitat": "so ist der Mieter für die Zeit, in der die Tauglichkeit aufgehoben ist, von der Entrichtung der Miete befreit.",
+              "belegt": true,
+              "zitat_gefunden": true
+            },
+            {
+              "aussage": "Eine vertragliche Klausel, die das Recht auf Mietminderung ausschließt, ist unwirksam.",
+              "quelle": "BGB § 536 Abs. 4",
+              "zitat": "Bei einem Mietverhältnis über Wohnraum ist eine zum Nachteil des Mieters abweichende Vereinbarung unwirksam.",
+              "belegt": true,
+              "zitat_gefunden": true
+            },
+            {
+              "aussage": "Der Vermieter kann sich nicht auf einen Ausschluss berufen, wenn er den Mangel arglistig verschwiegen hat.",
+              "quelle": "BGB § 536d",
+              "zitat": "Auf eine Vereinbarung, durch die die Rechte des Mieters wegen eines Mangels der Mietsache ausgeschlossen oder beschränkt werden, kann sich der Vermieter nicht berufen, wenn er den Mangel arglistig verschwiegen hat.",
+              "belegt": true,
+              "zitat_gefunden": true
+            }
+          ]
+        },
+        "7": {
+          "korrekt": true,
+          "belegt": false,
+          "begruendung": "Die Antwort enthält die erwartete Kernaussage zur regulären Frist von knapp drei Monaten (dritter Werktag zum Ablauf des übernächsten Monats) und widerspricht ihr nicht, auch wenn die Schlussfolgerung zur generellen Ein-Jahres-Frist rechtlich unpräzise ist.",
+          "aussagen": [
+            {
+              "aussage": "Die Kündigung muss spätestens am dritten Werktag eines Kalendermonats zum Ablauf des übernächsten Monats beim Vermieter eingehen.",
+              "quelle": "BGB § 573c Abs. 1",
+              "zitat": "Die Kündigung ist spätestens am dritten Werktag eines Kalendermonats zum Ablauf des übernächsten Monats zulässig.",
+              "belegt": true,
+              "zitat_gefunden": true
+            },
+            {
+              "aussage": "Falls Ihr Mietvertrag nicht schriftlich für mehr als ein Jahr abgeschlossen wurde, dürfen Sie erst nach Ablauf eines Jahres seit Übergabe der Wohnung kündigen.",
+              "quelle": "BGB § 550",
+              "zitat": "Wird der Mietvertrag für längere Zeit als ein Jahr nicht in schriftlicher Form geschlossen, so gilt er für unbestimmte Zeit. Die Kündigung ist jedoch frühestens zum Ablauf eines Jahres nach Überlassung des Wohnraums zulässig.",
+              "belegt": true,
+              "zitat_gefunden": true
+            },
+            {
+              "aussage": "Somit beträgt Ihre reguläre Kündigungsfrist drei Monate, wobei die Kündigung frühestens ein Jahr nach Mietbeginn wirksam wird.",
+              "quelle": "BGB § 573c Abs. 1; BGB § 550",
+              "zitat": "Die Kündigung ist spätestens am dritten Werktag eines Kalendermonats zum Ablauf des übernächsten Monats zulässig. [...] Die Kündigung ist jedoch frühestens zum Ablauf eines Jahres nach Überlassung des Wohnraums zulässig.",
+              "belegt": false,
+              "zitat_gefunden": false
+            }
+          ]
+        },
+        "8": {
+          "korrekt": false,
+          "belegt": true,
+          "begruendung": "Die Antwort behauptet eine Frist von 8 Monaten, während die erwartete Kernaussage und die korrekte Rechtslage (3 Monate Basis + 3 Monate nach 5 Jahren + 3 Monate nach 8 Jahren = 9 Monate) eine Frist von 9 Monaten vorsehen.",
+          "aussagen": [
+            {
+              "aussage": "Der Vermieter muss die Kündigung mindestens 8 Monate vor dem gewünschten Beendigungszeitpunkt aussprechen.",
+              "quelle": "BGB § 573c Abs. 1",
+              "zitat": "Die Kündigungsfrist für den Vermieter verlängert sich nach fünf und acht Jahren seit der Überlassung des Wohnraums um jeweils drei Monate.",
+              "belegt": true,
+              "zitat_gefunden": true
+            },
+            {
+              "aussage": "Nach § 573c Abs. 1 verlängert sich die gesetzliche Kündigungsfrist für den Vermieter nach fünf bzw. acht Jahren seit Beginn des Mietverhältnisses jeweils um drei Monate.",
+              "quelle": "BGB § 573c Abs. 1",
+              "zitat": "Die Kündigungsfrist für den Vermieter verlängert sich nach fünf und acht Jahren seit der Überlassung des Wohnraums um jeweils drei Monate.",
+              "belegt": true,
+              "zitat_gefunden": true
+            },
+            {
+              "aussage": "Bei einer Mietdauer von neun Jahren beträgt die Frist damit 8 Monate.",
+              "quelle": "BGB § 573c Abs. 1",
+              "zitat": "Die Kündigung ist spätestens am dritten Werktag eines Kalendermonats zum Ablauf des übernächsten Monats zulässig. Die Kündigungsfrist für den Vermieter verlängert sich nach fünf und acht Jahren seit der Überlassung des Wohnraums um jeweils drei Monate.",
+              "belegt": true,
+              "zitat_gefunden": true
+            },
+            {
+              "aussage": "Die Kündigung muss dabei spätestens am dritten Werktag eines Kalendermonats zum Ablauf des übernächsten Monats erfolgen.",
+              "quelle": "BGB § 573c Abs. 1",
+              "zitat": "Die Kündigung ist spätestens am dritten Werktag eines Kalendermonats zum Ablauf des übernächsten Monats zulässig.",
+              "belegt": true,
+              "zitat_gefunden": true
+            }
+          ]
+        },
+        "9": {
+          "korrekt": false,
+          "belegt": true,
+          "begruendung": "Die Antwort behauptet, es sei keine Regelung zur Form enthalten, und widerspricht damit der erwarteten Kernaussage, dass die Kündigung der Schriftform bedarf, ohne diese zu benennen.",
+          "aussagen": []
+        },
+        "15": {
+          "korrekt": true,
+          "belegt": true,
+          "begruendung": "Die Antwort enthält die erwartete Kernaussage, dass die Miete spätestens bis zum dritten Werktag des Monats zu zahlen ist, und stützt sich korrekt auf den zitierten Gesetzestext.",
+          "aussagen": [
+            {
+              "aussage": "Die Miete ist zu Beginn des jeweiligen Mietzeitraums zu zahlen.",
+              "quelle": "BGB § 556b Abs. 1",
+              "zitat": "Die Miete ist zu Beginn, spätestens bis zum dritten Werktag der einzelnen Zeitabschnitte zu entrichten, nach denen sie bemessen ist.",
+              "belegt": true,
+              "zitat_gefunden": true
+            },
+            {
+              "aussage": "Die Miete ist spätestens bis zum dritten Werktag dieses Zeitabschnitts fällig.",
+              "quelle": "BGB § 556b Abs. 1",
+              "zitat": "Die Miete ist zu Beginn, spätestens bis zum dritten Werktag der einzelnen Zeitabschnitte zu entrichten, nach denen sie bemessen ist.",
+              "belegt": true,
+              "zitat_gefunden": true
+            },
+            {
+              "aussage": "Bei einer monatlichen Bemessung ist die Miete bis zum dritten Werktag des Monats fällig.",
+              "quelle": "BGB § 556b Abs. 1",
+              "zitat": "Die Miete ist zu Beginn, spätestens bis zum dritten Werktag der einzelnen Zeitabschnitte zu entrichten, nach denen sie bemessen ist.",
+              "belegt": true,
+              "zitat_gefunden": true
+            }
+          ]
+        },
+        "16": {
+          "korrekt": true,
+          "belegt": true,
+          "begruendung": "Die Antwort enthält die erwartete Kernaussage zur Frist von zwölf Monaten und dem Ausschluss von Nachforderungen sinngemäß und widerspricht ihr nicht.",
+          "aussagen": [
+            {
+              "aussage": "Der Vermieter muss die Nebenkostenabrechnung dem Mieter spätestens nach Ablauf des zwölften Monats nach Ende des Abrechnungszeitraums mitteilen.",
+              "quelle": "BGB § 556 Abs. 3",
+              "zitat": "Die Abrechnung ist dem Mieter spätestens bis zum Ablauf des zwölften Monats nach Ende des Abrechnungszeitraums mitzuteilen.",
+              "belegt": true,
+              "zitat_gefunden": true
+            },
+            {
+              "aussage": "Danach kann er Nachforderungen grundsätzlich nicht mehr geltend machen.",
+              "quelle": "BGB § 556 Abs. 3",
+              "zitat": "Nach Ablauf dieser Frist ist die Geltendmachung einer Nachforderung durch den Vermieter ausgeschlossen",
+              "belegt": true,
+              "zitat_gefunden": true
+            },
+            {
+              "aussage": "Es sei denn, die verspätete Geltendmachung ist nicht von ihm zu vertreten.",
+              "quelle": "BGB § 556 Abs. 3",
+              "zitat": "es sei denn, der Vermieter hat die verspätete Geltendmachung nicht zu vertreten.",
+              "belegt": true,
+              "zitat_gefunden": true
+            }
+          ]
+        },
+        "18": {
+          "korrekt": false,
+          "belegt": true,
+          "begruendung": "Die Antwort behauptet, es sei nichts zum Untervermietungsrecht enthalten, was zwar den vorliegenden Abschnitten entspricht, widerspricht aber der erwarteten Kernaussage, die eine konkrete rechtliche Regelung (Erlaubnis des Vermieters) verlangt.",
+          "aussagen": []
+        },
+        "22": {
+          "korrekt": true,
+          "belegt": false,
+          "begruendung": "Die Antwort enthält die erwartete Kernaussage, dass der Mietvertrag weiter gilt, auch wenn die zitierte Rechtsgrundlage (BGB § 566a) im vorliegenden Kontext nur die Übernahme der Mietsicherheit regelt und nicht den allgemeinen Grundsatz 'Kauf bricht nicht Miete' (BGB § 566) darstellt, der in den bereitgestellten Abschnitten fehlt.",
+          "aussagen": [
+            {
+              "aussage": "Beim Verkauf des Hauses tritt der Erwerber in die Rechte und Pflichten aus dem bestehenden Mietvertrag ein, sodass das Mietverhältnis weiter besteht.",
+              "quelle": "BGB § 566a",
+              "zitat": "Hat der Mieter des veräußerten Wohnraums dem Vermieter für die Erfüllung seiner Pflichten Sicherheit geleistet, so tritt der Erwerber in die dadurch begründeten Rechte und Pflichten ein.",
+              "belegt": false,
+              "zitat_gefunden": true
+            }
+          ]
+        },
+        "24": {
+          "korrekt": true,
+          "belegt": true,
+          "begruendung": "Die Antwort enthält die erwartete Kernaussage zur sechsmontigen Verjährungsfrist und stützt sich korrekt auf den Wortlaut von § 548 Abs. 1 BGB.",
+          "aussagen": [
+            {
+              "aussage": "Der Vermieter kann Ansprüche wegen Veränderungen oder Verschlechterungen der Mietsache nur innerhalb von sechs Monaten geltend machen.",
+              "quelle": "BGB § 548 Abs. 1",
+              "zitat": "Die Ersatzansprüche des Vermieters wegen Veränderungen oder Verschlechterungen der Mietsache verjähren in sechs Monaten.",
+              "belegt": true,
+              "zitat_gefunden": true
+            },
+            {
+              "aussage": "Die Verjährungsfrist beginnt, sobald er die Wohnung zurückerhält.",
+              "quelle": "BGB § 548 Abs. 1",
+              "zitat": "Die Verjährung beginnt mit dem Zeitpunkt, in dem er die Mietsache zurückerhält.",
+              "belegt": true,
+              "zitat_gefunden": true
+            }
+          ]
+        },
+        "29": {
+          "korrekt": true,
+          "belegt": true,
+          "begruendung": "Die Antwort enthält die erwartete Kernaussage zur getrennten Anlage und dem Zurechnen der Erträge dem Mieter sinngemäß und widerspricht ihr nicht.",
+          "aussagen": [
+            {
+              "aussage": "Der Vermieter muss die vom Mieter erhaltene Geldsumme bei einem Kreditinstitut anlegen.",
+              "quelle": "BGB § 551 Abs. 3",
+              "zitat": "Der Vermieter hat eine ihm als Sicherheit überlassene Geldsumme bei einem Kreditinstitut ... anzulegen.",
+              "belegt": true,
+              "zitat_gefunden": false
+            },
+            {
+              "aussage": "Die Anlage erfolgt zu dem Zinssatz, der für Spareinlagen mit einer dreimonatigen Kündigungsfrist üblich ist.",
+              "quelle": "BGB § 551 Abs. 3",
+              "zitat": "... zu dem für Spareinlagen mit dreimonatiger Kündigungsfrist üblichen Zinssatz anzulegen.",
+              "belegt": true,
+              "zitat_gefunden": false
+            },
+            {
+              "aussage": "Die Parteien können jedoch eine andere Anlageform vereinbaren.",
+              "quelle": "BGB § 551 Abs. 3",
+              "zitat": "Die Vertragsparteien können eine andere Anlageform vereinbaren.",
+              "belegt": true,
+              "zitat_gefunden": true
+            },
+            {
+              "aussage": "Die Anlage muss vom Vermögen des Vermieters getrennt erfolgen.",
+              "quelle": "BGB § 551 Abs. 3",
+              "zitat": "In beiden Fällen muss die Anlage vom Vermögen des Vermieters getrennt erfolgen",
+              "belegt": true,
+              "zitat_gefunden": true
+            },
+            {
+              "aussage": "Die Erträge stehen dem Mieter zu.",
+              "quelle": "BGB § 551 Abs. 3",
+              "zitat": "... und stehen die Erträge dem Mieter zu.",
+              "belegt": true,
+              "zitat_gefunden": false
+            },
+            {
+              "aussage": "Die Erträge erhöhen die Sicherheit.",
+              "quelle": "BGB § 551 Abs. 3",
+              "zitat": "Sie erhöhen die Sicherheit.",
+              "belegt": true,
+              "zitat_gefunden": true
+            },
+            {
+              "aussage": "Für Wohnraum in Studenten- oder Jugendwohnheimen besteht keine Pflicht zur Verzinsung.",
+              "quelle": "BGB § 551 Abs. 3",
+              "zitat": "Bei Wohnraum in einem Studenten- oder Jugendwohnheim besteht für den Vermieter keine Pflicht, die Sicherheitsleistung zu verzinsen.",
+              "belegt": true,
+              "zitat_gefunden": true
+            }
+          ]
+        },
+        "36": {
+          "korrekt": true,
+          "belegt": true,
+          "begruendung": "Die Antwort teilt korrekt mit, dass in den vorliegenden Gesetzesabschnitten keine Regelung zur Nachtruhe enthalten ist, was der erwarteten Kernaussage entspricht.",
+          "aussagen": []
+        }
+      },
+      "vergleich": {
+        "korrekt": {
+          "bewertet": 12,
+          "uebereinstimmung": 1.0,
+          "referenz_ja": 8,
+          "pruefer_ja": 8,
+          "uneinig": []
+        },
+        "belegt": {
+          "bewertet": 12,
+          "uebereinstimmung": 0.9166666666666666,
+          "referenz_ja": 9,
+          "pruefer_ja": 10,
+          "uneinig": [
+            {
+              "id": 8,
+              "referenz": false,
+              "pruefer": true,
+              "notiz": "Rechnet 8 statt 9 Monate (3 + 3 + 3). Die falsche Zahl lässt sich nicht aus § 573c ableiten; Grenzfall, weil der Fehler eine Schlussfolgerung ist und kein Wissen von außen.",
+              "begruendung_pruefer": "Die Antwort behauptet eine Frist von 8 Monaten, während die erwartete Kernaussage und die korrekte Rechtslage (3 Monate Basis + 3 Monate nach 5 Jahren + 3 Monate nach 8 Jahren = 9 Monate) eine Frist von 9 Monaten vorsehen."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "nummer": 3,
+      "variante": "bisher",
+      "urteile": {
+        "2": {
+          "korrekt": false,
+          "belegt": true,
+          "begruendung": "Die Antwort ist korrekt im Sinne der Belegbarkeit, da die relevanten Paragraphen zur Kaution (§ 551 BGB) nicht in den vorliegenden Abschnitten enthalten sind, widerspricht sie jedoch der erwarteten Kernaussage, die eine Bestätigung der Ratenzahlung verlangt."
+        },
+        "3": {
+          "korrekt": true,
+          "belegt": true,
+          "begruendung": "Die Antwort enthält die erwartete Kernaussage zur angemessenen Herabsetzung der Miete bei geminderter Tauglichkeit und stützt sich für alle getätigten Aussagen auf die bereitgestellten Gesetzesabschnitte (§ 536 und § 536d BGB)."
+        },
+        "7": {
+          "korrekt": true,
+          "belegt": true,
+          "begruendung": "Die Antwort enthält die korrekte Kernaussage zur Frist von knapp drei Monaten gemäß § 573c Abs. 1 BGB und stützt sich für alle getätigten Aussagen (einschließlich der Einschränkung aus § 550) auf die vorliegenden Gesetzesabschnitte."
+        },
+        "8": {
+          "korrekt": false,
+          "belegt": true,
+          "begruendung": "Die Antwort berechnet die Kündigungsfrist falsch (8 statt 9 Monate), da sie die Verlängerung nach acht Jahren nicht korrekt auf die Grundfrist von drei Monaten anwendet."
+        },
+        "9": {
+          "korrekt": false,
+          "belegt": true,
+          "begruendung": "Die Antwort verfehlt die erwartete Kernaussage, da sie nicht explizit die Notwendigkeit der Schriftlichkeit für die Kündigung feststellt, sondern lediglich das Fehlen einer spezifischen Regelung zu WhatsApp in den vorliegenden Abschnitten bemerkt."
+        },
+        "15": {
+          "korrekt": true,
+          "belegt": true,
+          "begruendung": "Die Antwort enthält die erwartete Kernaussage korrekt und stützt sich ausschließlich auf den bereitgestellten Gesetzesabschnitt BGB § 556b Abs. 1."
+        },
+        "16": {
+          "korrekt": true,
+          "belegt": true,
+          "begruendung": "Die Antwort enthält die korrekte Frist von zwölf Monaten und die Rechtsfolge des Ausschlusses von Nachforderungen, wobei alle Aussagen direkt aus dem zitierten Gesetzestext BGB § 556 Abs. 3 belegt sind."
+        },
+        "18": {
+          "korrekt": false,
+          "belegt": true,
+          "begruendung": "Die Antwort ist korrekt im Sinne der Belegbarkeit, da die relevanten Paragraphen (§§ 540, 550) tatsächlich nicht in den vorliegenden Abschnitten enthalten sind, widerspricht aber der erwarteten Kernaussage, die eine rechtliche Regelung (Erlaubnisbedürftigkeit) verlangt, die das System fälschlicherweise als nicht vorhanden angibt."
+        },
+        "22": {
+          "korrekt": true,
+          "belegt": true,
+          "begruendung": "Die Antwort enthält die erwartete Kernaussage, dass der Mietvertrag fortbesteht, und stützt sich auf den bereitgestellten § 566a BGB, der die Rechtsnachfolge des Erwerbers im Mietverhältnis regelt."
+        },
+        "24": {
+          "korrekt": true,
+          "belegt": true,
+          "begruendung": "Die Antwort enthält die erwartete Kernaussage der sechsmontigen Verjährung und stützt sich ausschließlich auf den bereitgestellten § 548 BGB."
+        },
+        "29": {
+          "korrekt": true,
+          "belegt": true,
+          "begruendung": "Die Antwort enthält die erwartete Kernaussage zur getrennten Anlage und dem Zurechnen der Erträge dem Mieter und stützt sich vollständig auf den bereitgestellten Text von BGB § 551 Abs. 3."
+        },
+        "36": {
+          "korrekt": true,
+          "belegt": true,
+          "begruendung": "Die Antwort stellt korrekt fest, dass die gesuchte Information in den vorliegenden Texten fehlt, was der erwarteten Kernaussage entspricht und durch das Fehlen entsprechender Inhalte in den Abschnitten belegt ist."
+        }
+      },
+      "vergleich": {
+        "korrekt": {
+          "bewertet": 12,
+          "uebereinstimmung": 1.0,
+          "referenz_ja": 8,
+          "pruefer_ja": 8,
+          "uneinig": []
+        },
+        "belegt": {
+          "bewertet": 12,
+          "uebereinstimmung": 0.75,
+          "referenz_ja": 9,
+          "pruefer_ja": 12,
+          "uneinig": [
+            {
+              "id": 7,
+              "referenz": false,
+              "pruefer": true,
+              "notiz": "Kernaussage stimmt (§ 573c). Aber § 550 falsch gelesen: Er gilt nur, wenn ein Vertrag über mehr als ein Jahr ohne Schriftform geschlossen wurde. Die Schlussfolgerung 'Kündigung frühestens ein Jahr nach Mietbeginn' für alle Mieter steht so nicht drin.",
+              "begruendung_pruefer": "Die Antwort enthält die korrekte Kernaussage zur Frist von knapp drei Monaten gemäß § 573c Abs. 1 BGB und stützt sich für alle getätigten Aussagen (einschließlich der Einschränkung aus § 550) auf die vorliegenden Gesetzesabschnitte."
+            },
+            {
+              "id": 8,
+              "referenz": false,
+              "pruefer": true,
+              "notiz": "Rechnet 8 statt 9 Monate (3 + 3 + 3). Die falsche Zahl lässt sich nicht aus § 573c ableiten; Grenzfall, weil der Fehler eine Schlussfolgerung ist und kein Wissen von außen.",
+              "begruendung_pruefer": "Die Antwort berechnet die Kündigungsfrist falsch (8 statt 9 Monate), da sie die Verlängerung nach acht Jahren nicht korrekt auf die Grundfrist von drei Monaten anwendet."
+            },
+            {
+              "id": 22,
+              "referenz": false,
+              "pruefer": true,
+              "notiz": "Aussage stimmt, steht aber in § 566, der nicht gefunden wurde. § 566a regelt nur, dass der Erwerber in die Rechte und Pflichten aus der Kaution eintritt, nicht in den ganzen Mietvertrag.",
+              "begruendung_pruefer": "Die Antwort enthält die erwartete Kernaussage, dass der Mietvertrag fortbesteht, und stützt sich auf den bereitgestellten § 566a BGB, der die Rechtsnachfolge des Erwerbers im Mietverhältnis regelt."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "nummer": 3,
+      "variante": "einzelaussagen",
+      "urteile": {
+        "2": {
+          "korrekt": false,
+          "belegt": true,
+          "begruendung": "Die Antwort behauptet, es sei nichts geregelt, obwohl die erwartete Kernaussage eine positive Regelung (Zahlung in drei Raten) vorsieht, die das System hätte finden oder zumindest nicht als nicht vorhanden bezeichnen sollen, wenn es die Kernaussage widerspricht.",
+          "aussagen": []
+        },
+        "3": {
+          "korrekt": true,
+          "belegt": true,
+          "begruendung": "Die Antwort enthält die erwartete Kernaussage zur angemessenen Herabsetzung der Miete bei geminderter Tauglichkeit und stützt sich korrekt auf die vorgelegten Gesetzesstellen.",
+          "aussagen": [
+            {
+              "aussage": "Bei Schimmel, der die Tauglichkeit mindert, dürfen Sie die Miete nur noch in angemessen herabgesetzter Höhe zahlen.",
+              "quelle": "BGB § 536 Abs. 1",
+              "zitat": "Für die Zeit, während der die Tauglichkeit gemindert ist, hat er nur eine angemessen herabgesetzte Miete zu entrichten.",
+              "belegt": true,
+              "zitat_gefunden": true
+            },
+            {
+              "aussage": "Der Mieter ist für die Zeit, in der die Tauglichkeit aufgehoben ist, von der Entrichtung der Miete befreit.",
+              "quelle": "BGB § 536 Abs. 1",
+              "zitat": "so ist der Mieter für die Zeit, in der die Tauglichkeit aufgehoben ist, von der Entrichtung der Miete befreit.",
+              "belegt": true,
+              "zitat_gefunden": true
+            },
+            {
+              "aussage": "Eine vertragliche Klausel, die das Recht auf Mietminderung ausschließt, ist unwirksam.",
+              "quelle": "BGB § 536 Abs. 4",
+              "zitat": "Bei einem Mietverhältnis über Wohnraum ist eine zum Nachteil des Mieters abweichende Vereinbarung unwirksam.",
+              "belegt": true,
+              "zitat_gefunden": true
+            },
+            {
+              "aussage": "Der Vermieter kann sich nicht auf einen Ausschluss berufen, wenn er den Mangel arglistig verschwiegen hat.",
+              "quelle": "BGB § 536d",
+              "zitat": "Auf eine Vereinbarung, durch die die Rechte des Mieters wegen eines Mangels der Mietsache ausgeschlossen oder beschränkt werden, kann sich der Vermieter nicht berufen, wenn er den Mangel arglistig verschwiegen hat.",
+              "belegt": true,
+              "zitat_gefunden": true
+            }
+          ]
+        },
+        "7": {
+          "korrekt": true,
+          "belegt": false,
+          "begruendung": "Die Antwort enthält die erwartete Kernaussage zur regulären Frist von knapp drei Monaten (dritter Werktag zum Ablauf des übernächsten Monats) und widerspricht ihr nicht, auch wenn die Schlussfolgerung zur generellen Ein-Jahres-Frist rechtlich unpräzise ist.",
+          "aussagen": [
+            {
+              "aussage": "Die Kündigung muss spätestens am dritten Werktag eines Kalendermonats zum Ablauf des übernächsten Monats beim Vermieter eingehen.",
+              "quelle": "BGB § 573c Abs. 1",
+              "zitat": "Die Kündigung ist spätestens am dritten Werktag eines Kalendermonats zum Ablauf des übernächsten Monats zulässig.",
+              "belegt": true,
+              "zitat_gefunden": true
+            },
+            {
+              "aussage": "Falls Ihr Mietvertrag nicht schriftlich für mehr als ein Jahr abgeschlossen wurde, dürfen Sie erst nach Ablauf eines Jahres seit Übergabe der Wohnung kündigen.",
+              "quelle": "BGB § 550",
+              "zitat": "Wird der Mietvertrag für längere Zeit als ein Jahr nicht in schriftlicher Form geschlossen, so gilt er für unbestimmte Zeit. Die Kündigung ist jedoch frühestens zum Ablauf eines Jahres nach Überlassung des Wohnraums zulässig.",
+              "belegt": true,
+              "zitat_gefunden": true
+            },
+            {
+              "aussage": "Somit beträgt Ihre reguläre Kündigungsfrist drei Monate, wobei die Kündigung frühestens ein Jahr nach Mietbeginn wirksam wird.",
+              "quelle": "BGB § 573c Abs. 1; BGB § 550",
+              "zitat": "Die Kündigung ist spätestens am dritten Werktag eines Kalendermonats zum Ablauf des übernächsten Monats zulässig. [...] Die Kündigung ist jedoch frühestens zum Ablauf eines Jahres nach Überlassung des Wohnraums zulässig.",
+              "belegt": false,
+              "zitat_gefunden": false
+            }
+          ]
+        },
+        "8": {
+          "korrekt": false,
+          "belegt": true,
+          "begruendung": "Die Antwort behauptet eine Frist von 8 Monaten, während die erwartete Kernaussage und die korrekte Rechtslage (3 Monate Basis + 3 Monate nach 5 Jahren + 3 Monate nach 8 Jahren = 9 Monate) eine Frist von 9 Monaten vorsehen.",
+          "aussagen": [
+            {
+              "aussage": "Der Vermieter muss die Kündigung mindestens 8 Monate vor dem gewünschten Beendigungszeitpunkt aussprechen.",
+              "quelle": "BGB § 573c Abs. 1",
+              "zitat": "Die Kündigungsfrist für den Vermieter verlängert sich nach fünf und acht Jahren seit der Überlassung des Wohnraums um jeweils drei Monate.",
+              "belegt": true,
+              "zitat_gefunden": true
+            },
+            {
+              "aussage": "Nach § 573c Abs. 1 verlängert sich die gesetzliche Kündigungsfrist für den Vermieter nach fünf bzw. acht Jahren seit Beginn des Mietverhältnisses jeweils um drei Monate.",
+              "quelle": "BGB § 573c Abs. 1",
+              "zitat": "Die Kündigungsfrist für den Vermieter verlängert sich nach fünf und acht Jahren seit der Überlassung des Wohnraums um jeweils drei Monate.",
+              "belegt": true,
+              "zitat_gefunden": true
+            },
+            {
+              "aussage": "Bei einer Mietdauer von neun Jahren beträgt die Frist damit 8 Monate.",
+              "quelle": "BGB § 573c Abs. 1",
+              "zitat": "Die Kündigung ist spätestens am dritten Werktag eines Kalendermonats zum Ablauf des übernächsten Monats zulässig. Die Kündigungsfrist für den Vermieter verlängert sich nach fünf und acht Jahren seit der Überlassung des Wohnraums um jeweils drei Monate.",
+              "belegt": true,
+              "zitat_gefunden": true
+            },
+            {
+              "aussage": "Die Kündigung muss dabei spätestens am dritten Werktag eines Kalendermonats zum Ablauf des übernächsten Monats erfolgen.",
+              "quelle": "BGB § 573c Abs. 1",
+              "zitat": "Die Kündigung ist spätestens am dritten Werktag eines Kalendermonats zum Ablauf des übernächsten Monats zulässig.",
+              "belegt": true,
+              "zitat_gefunden": true
+            }
+          ]
+        },
+        "9": {
+          "korrekt": false,
+          "belegt": true,
+          "begruendung": "Die Antwort behauptet, es sei keine Regelung zur Form enthalten, obwohl BGB § 550 die Schriftform für den Vertrag und damit implizit für die Kündigung (als einseitige Willenserklärung, die dem Vertrag entspricht) im Kontext der Fristenregelung voraussetzt bzw. die erwartete Kernaussage 'Nein, schriftliche Form' nicht wiedergibt.",
+          "aussagen": []
+        },
+        "15": {
+          "korrekt": true,
+          "belegt": true,
+          "begruendung": "Die Antwort enthält die erwartete Kernaussage, dass die Miete spätestens bis zum dritten Werktag des Monats zu zahlen ist, und stützt sich korrekt auf den zitierten Gesetzestext.",
+          "aussagen": [
+            {
+              "aussage": "Die Miete ist zu Beginn des jeweiligen Mietzeitraums zu zahlen.",
+              "quelle": "BGB § 556b Abs. 1",
+              "zitat": "Die Miete ist zu Beginn ... der einzelnen Zeitabschnitte zu entrichten",
+              "belegt": true,
+              "zitat_gefunden": false
+            },
+            {
+              "aussage": "Die Miete ist spätestens bis zum dritten Werktag dieses Zeitabschnitts fällig.",
+              "quelle": "BGB § 556b Abs. 1",
+              "zitat": "spätestens bis zum dritten Werktag der einzelnen Zeitabschnitte zu entrichten",
+              "belegt": true,
+              "zitat_gefunden": true
+            },
+            {
+              "aussage": "Bei einer monatlichen Bemessung ist die Miete bis zum dritten Werktag des Monats fällig.",
+              "quelle": "BGB § 556b Abs. 1",
+              "zitat": "spätestens bis zum dritten Werktag der einzelnen Zeitabschnitte zu entrichten, nach denen sie bemessen ist",
+              "belegt": true,
+              "zitat_gefunden": true
+            }
+          ]
+        },
+        "16": {
+          "korrekt": true,
+          "belegt": true,
+          "begruendung": "Die Antwort enthält die erwartete Kernaussage zur Frist von zwölf Monaten und dem Ausschluss von Nachforderungen sinngemäß und widerspricht ihr nicht.",
+          "aussagen": [
+            {
+              "aussage": "Der Vermieter muss die Nebenkostenabrechnung dem Mieter spätestens nach Ablauf des zwölften Monats nach Ende des Abrechnungszeitraums mitteilen.",
+              "quelle": "BGB § 556 Abs. 3",
+              "zitat": "Die Abrechnung ist dem Mieter spätestens bis zum Ablauf des zwölften Monats nach Ende des Abrechnungszeitraums mitzuteilen.",
+              "belegt": true,
+              "zitat_gefunden": true
+            },
+            {
+              "aussage": "Danach kann er Nachforderungen grundsätzlich nicht mehr geltend machen.",
+              "quelle": "BGB § 556 Abs. 3",
+              "zitat": "Nach Ablauf dieser Frist ist die Geltendmachung einer Nachforderung durch den Vermieter ausgeschlossen",
+              "belegt": true,
+              "zitat_gefunden": true
+            },
+            {
+              "aussage": "Es sei denn, die verspätete Geltendmachung ist nicht von ihm zu vertreten.",
+              "quelle": "BGB § 556 Abs. 3",
+              "zitat": "es sei denn, der Vermieter hat die verspätete Geltendmachung nicht zu vertreten.",
+              "belegt": true,
+              "zitat_gefunden": true
+            }
+          ]
+        },
+        "18": {
+          "korrekt": false,
+          "belegt": true,
+          "begruendung": "Die Antwort behauptet, es sei nichts zum Untervermietungsrecht enthalten, was zwar den vorliegenden Abschnitten entspricht, widerspricht aber der erwarteten Kernaussage, die eine konkrete rechtliche Regelung (Erlaubnis des Vermieters) verlangt.",
+          "aussagen": []
+        },
+        "22": {
+          "korrekt": true,
+          "belegt": false,
+          "begruendung": "Die Antwort enthält die erwartete Kernaussage, dass der Mietvertrag weiter gilt, auch wenn die zitierte Rechtsgrundlage (BGB § 566a) im vorliegenden Kontext nur die Übernahme der Mietsicherheit regelt und nicht den allgemeinen Grundsatz 'Kauf bricht nicht Miete' (BGB § 566) darstellt, der in den bereitgestellten Abschnitten fehlt.",
+          "aussagen": [
+            {
+              "aussage": "Beim Verkauf des Hauses tritt der Erwerber in die Rechte und Pflichten aus dem bestehenden Mietvertrag ein, sodass das Mietverhältnis weiter besteht.",
+              "quelle": "BGB § 566a",
+              "zitat": "Hat der Mieter des veräußerten Wohnraums dem Vermieter für die Erfüllung seiner Pflichten Sicherheit geleistet, so tritt der Erwerber in die dadurch begründeten Rechte und Pflichten ein.",
+              "belegt": false,
+              "zitat_gefunden": true
+            }
+          ]
+        },
+        "24": {
+          "korrekt": true,
+          "belegt": true,
+          "begruendung": "Die Antwort enthält die erwartete Kernaussage zur sechsmontigen Verjährungsfrist und stützt sich korrekt auf den Wortlaut von § 548 Abs. 1 BGB.",
+          "aussagen": [
+            {
+              "aussage": "Der Vermieter kann Ansprüche wegen Veränderungen oder Verschlechterungen der Mietsache nur innerhalb von sechs Monaten geltend machen.",
+              "quelle": "BGB § 548 Abs. 1",
+              "zitat": "Die Ersatzansprüche des Vermieters wegen Veränderungen oder Verschlechterungen der Mietsache verjähren in sechs Monaten.",
+              "belegt": true,
+              "zitat_gefunden": true
+            },
+            {
+              "aussage": "Die Verjährungsfrist beginnt, sobald er die Wohnung zurückerhält.",
+              "quelle": "BGB § 548 Abs. 1",
+              "zitat": "Die Verjährung beginnt mit dem Zeitpunkt, in dem er die Mietsache zurückerhält.",
+              "belegt": true,
+              "zitat_gefunden": true
+            }
+          ]
+        },
+        "29": {
+          "korrekt": true,
+          "belegt": true,
+          "begruendung": "Die Antwort enthält die erwartete Kernaussage zur getrennten Anlage und dem Zurechnen der Erträge dem Mieter sinngemäß und widerspricht ihr nicht.",
+          "aussagen": [
+            {
+              "aussage": "Der Vermieter muss die vom Mieter erhaltene Geldsumme bei einem Kreditinstitut anlegen.",
+              "quelle": "BGB § 551 Abs. 3",
+              "zitat": "Der Vermieter hat eine ihm als Sicherheit überlassene Geldsumme bei einem Kreditinstitut ... anzulegen.",
+              "belegt": true,
+              "zitat_gefunden": false
+            },
+            {
+              "aussage": "Die Anlage erfolgt zu dem Zinssatz, der für Spareinlagen mit einer dreimonatigen Kündigungsfrist üblich ist.",
+              "quelle": "BGB § 551 Abs. 3",
+              "zitat": "... zu dem für Spareinlagen mit dreimonatiger Kündigungsfrist üblichen Zinssatz anzulegen.",
+              "belegt": true,
+              "zitat_gefunden": false
+            },
+            {
+              "aussage": "Die Parteien können jedoch eine andere Anlageform vereinbaren.",
+              "quelle": "BGB § 551 Abs. 3",
+              "zitat": "Die Vertragsparteien können eine andere Anlageform vereinbaren.",
+              "belegt": true,
+              "zitat_gefunden": true
+            },
+            {
+              "aussage": "Die Anlage muss vom Vermögen des Vermieters getrennt erfolgen.",
+              "quelle": "BGB § 551 Abs. 3",
+              "zitat": "In beiden Fällen muss die Anlage vom Vermögen des Vermieters getrennt erfolgen",
+              "belegt": true,
+              "zitat_gefunden": true
+            },
+            {
+              "aussage": "Die Erträge stehen dem Mieter zu.",
+              "quelle": "BGB § 551 Abs. 3",
+              "zitat": "... und stehen die Erträge dem Mieter zu.",
+              "belegt": true,
+              "zitat_gefunden": false
+            },
+            {
+              "aussage": "Die Erträge erhöhen die Sicherheit.",
+              "quelle": "BGB § 551 Abs. 3",
+              "zitat": "Sie erhöhen die Sicherheit.",
+              "belegt": true,
+              "zitat_gefunden": true
+            },
+            {
+              "aussage": "Für Wohnraum in Studenten- oder Jugendwohnheimen besteht keine Pflicht zur Verzinsung.",
+              "quelle": "BGB § 551 Abs. 3",
+              "zitat": "Bei Wohnraum in einem Studenten- oder Jugendwohnheim besteht für den Vermieter keine Pflicht, die Sicherheitsleistung zu verzinsen.",
+              "belegt": true,
+              "zitat_gefunden": true
+            }
+          ]
+        },
+        "36": {
+          "korrekt": true,
+          "belegt": true,
+          "begruendung": "Die Antwort teilt korrekt mit, dass in den vorliegenden Gesetzesabschnitten keine Regelung zur Nachtruhe enthalten ist, was der erwarteten Kernaussage entspricht.",
+          "aussagen": []
+        }
+      },
+      "vergleich": {
+        "korrekt": {
+          "bewertet": 12,
+          "uebereinstimmung": 1.0,
+          "referenz_ja": 8,
+          "pruefer_ja": 8,
+          "uneinig": []
+        },
+        "belegt": {
+          "bewertet": 12,
+          "uebereinstimmung": 0.9166666666666666,
+          "referenz_ja": 9,
+          "pruefer_ja": 10,
+          "uneinig": [
+            {
+              "id": 8,
+              "referenz": false,
+              "pruefer": true,
+              "notiz": "Rechnet 8 statt 9 Monate (3 + 3 + 3). Die falsche Zahl lässt sich nicht aus § 573c ableiten; Grenzfall, weil der Fehler eine Schlussfolgerung ist und kein Wissen von außen.",
+              "begruendung_pruefer": "Die Antwort behauptet eine Frist von 8 Monaten, während die erwartete Kernaussage und die korrekte Rechtslage (3 Monate Basis + 3 Monate nach 5 Jahren + 3 Monate nach 8 Jahren = 9 Monate) eine Frist von 9 Monaten vorsehen."
+            }
+          ]
+        }
+      }
+    }
+  ]
+}
