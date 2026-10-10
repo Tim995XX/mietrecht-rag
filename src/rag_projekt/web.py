@@ -87,7 +87,7 @@ if frage := st.chat_input("Ihre Frage zum Mietrecht") or beispiel:
     with st.chat_message("assistant"):
         try:
             with st.spinner("Suche passende Abschnitte und formuliere die Antwort ..."):
-                antwort = beantworte(frage, suche, sprachmodell)
+                antwort = beantworte(frage, suche, sprachmodell, ganze_paragraphen=True)
         except requests.RequestException as fehler:
             st.error(f"Das Sprachmodell ist gerade nicht erreichbar: {fehler}")
         else:

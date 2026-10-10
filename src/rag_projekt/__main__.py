@@ -24,7 +24,7 @@ def main():
     print(f"Bereit ({sprachmodell.modell}). Frage eingeben, leere Zeile beendet.\n")
     while frage := input("Frage: ").strip():
         try:
-            antwort = beantworte(frage, suche, sprachmodell)
+            antwort = beantworte(frage, suche, sprachmodell, ganze_paragraphen=True)
         except requests.RequestException as fehler:
             print(f"\nDas Sprachmodell ist gerade nicht erreichbar: {fehler}\n")
             continue

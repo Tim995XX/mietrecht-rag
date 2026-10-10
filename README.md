@@ -28,6 +28,7 @@ Gesetz als XML (gesetze-im-internet.de)
 
 Frage → Embedding → zwei Ranglisten: Frage ↔ Gesetzestext und Frage ↔ Beispielfragen
       → verschmolzen mit Reciprocal Rank Fusion → Top 5 Abschnitte
+      → Teile eines geteilten Paragraphen durch den ganzen Paragraphen ersetzen
       → Sprachmodell antwortet nur daraus, mit Quelle in eckigen Klammern [BGB § 551]
 ```
 
@@ -40,6 +41,10 @@ Frage → Embedding → zwei Ranglisten: Frage ↔ Gesetzestext und Frage ↔ Be
 - **Reciprocal Rank Fusion:** Frage ↔ Frage ähnelt sich schon wegen der Satzform stärker als
   Frage ↔ Gesetzestext. Ein direkter Vergleich der Werte ließ die Beispielfragen 337 von 340
   Plätzen gewinnen. RRF verbindet deshalb nur die Plätze beider Listen.
+- **Ganze Paragraphen mitgeben:** Lange Paragraphen sind für die Suche an Absätzen geteilt.
+  Findet die Suche einen Teil, bekommt das Sprachmodell trotzdem den ganzen Paragraphen, denn
+  Regel und Ausnahme stehen oft in verschiedenen Absätzen (z. B. § 559: Abs. 3a gefunden, die
+  8-%-Regel steht in Abs. 1). Die Suche selbst bleibt unverändert.
 - **Vektorsuche mit NumPy** statt Vektordatenbank: Bei 137 Abschnitten ist das schneller und
   einfacher. Die Vektoren werden zwischengespeichert.
 - **Austauschbares Sprachmodell:** Eine Klasse für die OpenAI-kompatible Schnittstelle;
@@ -88,6 +93,17 @@ Wert ist geschönt. Der Holdout zeigt den ehrlichen Gewinn.
 
 Die Beispielfragen beheben stabil die Alltagsfragen zu Kaution, Eigenbedarf, Kündigungsfrist
 und Hausverkauf, verlieren aber zwei von sechs Fachfragen.
+
+**Ganze Paragraphen mitgeben**, 30 frische Fragen (26 beantwortbar, 4 außerhalb), je 3 Läufe:
+
+| Eingabe | beantwortbar korrekt | außerhalb richtig abgelehnt |
+|---|---|---|
+| Nur gefundene Abschnitte | 22 / 22 / 20 (Mittel 21,33) | 3 / 3 / 4 |
+| **Ganze Paragraphen** | 22 / 23 / 22 (Mittel **22,33**) | 4 / 4 / 3 |
+
+Die vorab festgelegte Grenze (+1 Frage im Mittel) wurde genau erreicht; der Vorteil liegt im
+Bereich der Streuung zwischen Läufen. Stabil ist nur eine Frage, bei der die Regel in einem
+anderen Absatz stand (in 3 von 3 Läufen korrekt statt 0 von 3). Preis: längere Eingaben.
 
 **Nebenkosten** (20 eigene Testfragen, ebenfalls von einem separaten KI-Agenten geschrieben),
 Treffer@5 mit Beispielfragen:
