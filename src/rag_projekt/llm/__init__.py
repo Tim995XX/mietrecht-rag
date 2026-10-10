@@ -17,7 +17,7 @@ import requests
 from dotenv import load_dotenv
 
 ENV_DATEI = Path(__file__).resolve().parents[3] / ".env"
-MAX_VERSUCHE = 4  # erster Versuch plus bis zu drei Wiederholungen
+MAX_VERSUCHE = 8  # erster Versuch plus bis zu sieben Wiederholungen (ganze Paragraphen = längere Eingaben)
 STANDARD_WARTEZEIT = 20  # Sekunden, falls der Anbieter keine Wartezeit nennt
 MAX_WARTEZEIT = 120  # längere Wartezeiten deuten auf ein erschöpftes Tageslimit hin
 
