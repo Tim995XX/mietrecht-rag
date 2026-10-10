@@ -21,6 +21,7 @@ import requests
 
 from rag_projekt.antwort import (
     PROMPTS,
+    SELBSTPRUEFUNG,
     SYSTEM_PROMPT,
     Antwort,
     beantworte,
@@ -234,6 +235,7 @@ def bewerte_antwort(frage: Frage, antwort: Antwort, urteil: dict) -> dict:
         "quelle_richtig": bool(zitiert & set(frage.paragraphen)) if im_gesetz else None,
         "nur_gefundene_zitiert": zitiert <= gefunden,
         **urteil,
+        **({"entwurf": antwort.entwurf} if antwort.entwurf is not None else {}),
     }
 
 
@@ -257,12 +259,13 @@ def kennzahlen_antworten(einzeln: list[dict]) -> dict[str, dict[str, float | Non
 
 
 def messe_antworten(fragen: list[Frage], suche: Suche, sprachmodell: Sprachmodell, pruefer: Sprachmodell,
-                    system_prompt: str = SYSTEM_PROMPT, ganze_paragraphen: bool = False) -> dict:
+                    system_prompt: str = SYSTEM_PROMPT, ganze_paragraphen: bool = False,
+                    selbstpruefung: bool = False) -> dict:
     einzeln = []
     for frage in fragen:
         try:
             antwort = beantworte(frage.frage, suche, sprachmodell, system_prompt=system_prompt,
-                                 ganze_paragraphen=ganze_paragraphen)
+                                 ganze_paragraphen=ganze_paragraphen, selbstpruefung=selbstpruefung)
             eintrag = bewerte_antwort(frage, antwort, pruefe(pruefer, frage, antwort))
         except requests.RequestException as fehler:
             eintrag = {"id": frage.id, "typ": frage.typ, "frage": frage.frage, "fehler": str(fehler)}
@@ -389,7 +392,7 @@ def main_antworten(anzahl: int | None, varianten: dict, fragen_datei: Path):
     fragen = lade_fragen(fragen_datei)[:anzahl]
     system_prompt = PROMPTS[varianten["prompt"]]
     ergebnis = messe_antworten(fragen, _lade_suche(varianten), sprachmodell, pruefer, system_prompt,
-                               varianten["ganze_paragraphen"])
+                               varianten["ganze_paragraphen"], varianten["selbstpruefung"])
 
     print("\nNicht korrekt oder nicht belegt (Begründung des Prüfers):")
     for e in ergebnis["fragen"]:
@@ -401,7 +404,8 @@ def main_antworten(anzahl: int | None, varianten: dict, fragen_datei: Path):
 
     einstellungen = {"modell": MODELL, "max_woerter": MAX_WOERTER, **varianten, "fragen": fragen_datei.name,
                      "sprachmodell": sprachmodell.modell, "pruefer": pruefer.modell,
-                     "system_prompt": system_prompt, "anzahl_fragen": len(fragen)}
+                     "system_prompt": system_prompt, "anzahl_fragen": len(fragen),
+                     **({"selbstpruefung_zusatz": SELBSTPRUEFUNG} if varianten["selbstpruefung"] else {})}
     datei = speichere(ergebnis, _art("antworten", fragen_datei), einstellungen)
     print(f"\nGespeichert: {datei.relative_to(EVALUATION_ORDNER.parent)}")
 
@@ -421,6 +425,8 @@ if __name__ == "__main__":
                         help="nur antworten: streng = erst prüfen, ob ein Abschnitt genau den Fall regelt")
     parser.add_argument("--ganze-paragraphen", action="store_true",
                         help="nur antworten: zu jedem Teil eines geteilten Paragraphen alle Teile mitgeben")
+    parser.add_argument("--selbstpruefung", action="store_true",
+                        help="nur antworten: Entwurf in einer zweiten Anfrage am Gesetzestext prüfen lassen")
     parser.add_argument("--quellen", choices=QUELLEN, default="bgb",
                         help="bgb: nur BGB-Mietrecht (Standard, wie alle bisherigen Messungen); alle: BGB + BetrKV")
     parser.add_argument("--wiederholungen", type=int, default=1, help="nur suche: N Läufe, Mittelwert und Spannweite")
@@ -430,7 +436,7 @@ if __name__ == "__main__":
                  "beispielfragen": argumente.beispielfragen, "reranker": argumente.reranker,
                  "quellen": argumente.quellen, "stichwortsuche": argumente.stichwortsuche,
                  "gliederung": argumente.gliederung, "prompt": argumente.prompt,
-                 "ganze_paragraphen": argumente.ganze_paragraphen}
+                 "ganze_paragraphen": argumente.ganze_paragraphen, "selbstpruefung": argumente.selbstpruefung}
     if argumente.art == "suche":
         main_suche(varianten, fragen_datei, argumente.wiederholungen)
     elif argumente.art == "naehe":

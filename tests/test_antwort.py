@@ -1,6 +1,14 @@
 """Tests für den RAG-Schritt mit falscher Suche und falschem Sprachmodell."""
 
-from rag_projekt.antwort import NICHTS_GEFUNDEN, STRENGER_PROMPT, SYSTEM_PROMPT, baue_nachricht, beantworte, ist_zitiert
+from rag_projekt.antwort import (
+    NICHTS_GEFUNDEN,
+    SELBSTPRUEFUNG,
+    STRENGER_PROMPT,
+    SYSTEM_PROMPT,
+    baue_nachricht,
+    beantworte,
+    ist_zitiert,
+)
 from rag_projekt.dokument import Dokument
 from rag_projekt.suche import Treffer
 
@@ -115,3 +123,27 @@ def test_ergaenze_paragraphen_gibt_alle_teile_in_gesetzesreihenfolge():
         "BGB § 559 Abs. 1–3", "BGB § 559 Abs. 3a", "BGB § 559 Abs. 4–6", "BGB § 551", "BetrKV § 2 Nr. 1",
     ]
     assert [t.aehnlichkeit for t in ergebnis[:3]] == [0.9, 0.9, 0.9]
+
+
+def test_selbstpruefung_schickt_entwurf_und_gibt_pruefung_aus():
+    class _Modell:
+        def __init__(self):
+            self.anfragen = []
+
+        def antworte(self, system, nachricht):
+            self.anfragen.append((system, nachricht))
+            return "Entwurf [BGB § 551]." if len(self.anfragen) == 1 else "Geprüft [​BGB § 551]."
+
+    sprachmodell = _Modell()
+    antwort = beantworte("Kaution?", _FalscheSuche(), sprachmodell, selbstpruefung=True)
+
+    assert antwort.text == "Geprüft [BGB § 551]."
+    assert antwort.entwurf == "Entwurf [BGB § 551]."
+    (system_1, nachricht_1), (system_2, nachricht_2) = sprachmodell.anfragen
+    assert system_1 == SYSTEM_PROMPT and system_2 == SYSTEM_PROMPT + SELBSTPRUEFUNG
+    assert nachricht_2 == nachricht_1 + "\n\nEntwurf:\nEntwurf [BGB § 551]."
+
+
+def test_ohne_selbstpruefung_nur_eine_anfrage_und_kein_entwurf():
+    antwort = beantworte("Kaution?", _FalscheSuche(), _FalschesSprachmodell())
+    assert antwort.entwurf is None

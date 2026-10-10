@@ -66,6 +66,7 @@ UNSICHTBARE_ZEICHEN = dict.fromkeys(map(ord, "\u200b\u200c\u200d\u2060\ufeff"))
 class Antwort:
     text: str
     treffer: list[Treffer]  # die Abschnitte, die das Sprachmodell zu sehen bekam
+    entwurf: str | None = None  # erste Antwort vor der Selbstprüfung (nur mit selbstpruefung=True)
 
 
 def paragraphen_in(text: str) -> list[str]:
@@ -141,12 +142,35 @@ def baue_nachricht(frage: str, treffer: list[Treffer]) -> str:
     return f"Gesetzesabschnitte:\n\n{formatiere_abschnitte(treffer)}\n\nFrage: {frage}"
 
 
+# Selbstprüfung (PLAN.md, Etappe 4, Idee C): Eine zweite Anfrage prüft den Entwurf am
+# Gesetzestext. Anlass sind Antworten, die eine Ausnahme weglassen (Schonfrist bei der
+# Kündigung wegen Mietrückstand) oder "nichts gefunden" sagen, obwohl der Abschnitt vorlag.
+# Wird an den jeweiligen System-Prompt angehängt, damit dieselben Regeln gelten.
+SELBSTPRUEFUNG = """
+
+Diesmal bekommst du zusätzlich einen Entwurf für die Antwort. Prüfe ihn, bevor du antwortest:
+1. Steht jede Aussage des Entwurfs so in den Gesetzesabschnitten, und passt sie auf den Fall
+   in der Frage? Streiche oder berichtige Aussagen, bei denen das nicht so ist.
+2. Gibt es in den verwendeten Abschnitten Ausnahmen, Voraussetzungen, Fristen oder Grenzen,
+   die für den Fall in der Frage wichtig sind, aber im Entwurf fehlen? Ergänze sie.
+3. Sagt der Entwurf, dass nichts gefunden wurde: Regelt wirklich keiner der Abschnitte den Fall?
+Gib danach nur die endgültige Antwort aus, ohne Vorbemerkung und ohne deine Prüfung zu
+beschreiben. Ist nichts zu verbessern, gib den Entwurf unverändert aus."""
+
+
+def baue_pruefnachricht(frage: str, treffer: list[Treffer], entwurf: str) -> str:
+    return f"{baue_nachricht(frage, treffer)}\n\nEntwurf:\n{entwurf}"
+
+
 def beantworte(
     frage: str, suche: Suche, sprachmodell: Sprachmodell, anzahl: int = 5, system_prompt: str = SYSTEM_PROMPT,
-    ganze_paragraphen: bool = False,
+    ganze_paragraphen: bool = False, selbstpruefung: bool = False,
 ) -> Antwort:
     treffer = suche.suche(frage, anzahl)
     if ganze_paragraphen:
         treffer = ergaenze_paragraphen(treffer, suche.abschnitte)
-    text = sprachmodell.antworte(system_prompt, baue_nachricht(frage, treffer))
-    return Antwort(text=text.translate(UNSICHTBARE_ZEICHEN), treffer=treffer)
+    text = sprachmodell.antworte(system_prompt, baue_nachricht(frage, treffer)).translate(UNSICHTBARE_ZEICHEN)
+    if not selbstpruefung:
+        return Antwort(text=text, treffer=treffer)
+    geprueft = sprachmodell.antworte(system_prompt + SELBSTPRUEFUNG, baue_pruefnachricht(frage, treffer, text))
+    return Antwort(text=geprueft.translate(UNSICHTBARE_ZEICHEN), treffer=treffer, entwurf=text)
