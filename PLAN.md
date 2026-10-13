@@ -287,7 +287,8 @@ Fehleranalyse aus Etappe 3 (Ursache → Lösung):
       - Gebaut 2026-10-10: `SELBSTPRUEFUNG` (Zusatz zum System-Prompt) und `baue_pruefnachricht` in `antwort.py`, `Antwort.entwurf`; Mess-Skript speichert Entwurf und Zusatz-Prompt mit. 2 neue Tests (100 gesamt). **Nicht** in Kommandozeile/Web eingeschaltet (erst nach der Messung)
       - Probe ohne Prüfer (3 Fragen, nur zum Prüfen der Ausgabeform, zählt nicht): 426 ergänzt jetzt die Zwei-Jahres-Ausnahme; 409 streicht die falsche Behauptung „vorher Abmahnung nötig“ (§ 543 Abs. 3 Nr. 3), die Schonfrist fehlt aber weiter; 428 (außerhalb) bleibt „nichts gefunden“. Ausgabe sauber, ohne Vorbemerkung
       - Befehl: `.venv/bin/python -m rag_projekt.evaluation antworten --beispielfragen --ganze-paragraphen --selbstpruefung --fragen evaluation/mietrecht_frisch.json`
-      - [ ] Lauf 1 · [ ] Lauf 2 · [ ] Lauf 3 (höchstens 1–2 je Tag, nicht am Tag eines Prüfer-Abgleichs)
+      - [x] Lauf 1 · [ ] Lauf 2 · [ ] Lauf 3 (höchstens 1–2 je Tag, nicht am Tag eines Prüfer-Abgleichs)
+      - Lauf 1 (2026-10-13, `antworten_mietrecht_frisch_2026-10-13_211503`): beantwortbar **24/26**, außerhalb **4/4**, gültig (alle 30 beantwortet). Die Selbstprüfung hat 23 von 30 Entwürfen verändert. Falsch: 409 (Schonfrist fehlt weiter), 423 (Ausschluss an fehlenden Vorbehalt bei Vertragsschluss geknüpft; Prüfer: § 536b nicht unter den Abschnitten). 426 jetzt korrekt. Viele Wartezeiten am Minutenlimit, aber kein Abbruch
   - D. **Suchfehler** (118 § 538, 129 § 566) → z. B. `bge-m3`, braucht neue Fragen
 
 - [ ] Varianten vergleichen: Abschnittsgrößen, Embedding-Modelle, Anzahl der Treffer
