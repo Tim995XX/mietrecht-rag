@@ -205,3 +205,7 @@ PLAN.md              ausführliches Projekttagebuch mit allen Messungen und Ents
 - Fragen außerhalb der Daten zuverlässiger ablehnen; Fristen richtig wiedergeben
 - Prüfer, der jede Aussage einzeln gegen die Quelle prüft (Claim Decomposition)
 - Webseiten als weitere Quelle (Link einfügen → Fragen zur Seite stellen)
+
+## Lizenz
+
+MIT, siehe [LICENSE](LICENSE). Die Gesetzestexte stammen von gesetze-im-internet.de und sind als amtliche Werke gemeinfrei (§ 5 UrhG).

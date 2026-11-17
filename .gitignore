@@ -18,3 +18,6 @@ daten/*
 .vscode/
 .idea/
 .DS_Store
+
+# Abgebrochener Messlauf (Umformulieren), bewusst nicht versioniert, siehe PLAN.md
+evaluation/ergebnisse/umformulierungen/

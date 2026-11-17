@@ -7,6 +7,7 @@ name = "rag-projekt"
 version = "0.1.0"
 description = "Frage-Antwort-System (RAG) für deutsches Mietrecht, erweiterbar auf beliebige Webquellen"
 requires-python = ">=3.11"
+license = { text = "MIT" }
 # PyTorch vorher in der CPU-Version installieren, sonst lädt pip die große CUDA-Version:
 #   pip install torch --index-url https://download.pytorch.org/whl/cpu
 dependencies = [
