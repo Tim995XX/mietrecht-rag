@@ -8,6 +8,8 @@ das Sprachmodell über einen kostenlosen API-Zugang oder lokal mit Ollama.
 
 > Automatisch erzeugte Antworten, keine Rechtsberatung.
 
+![Weboberfläche: Antwort mit Quellenangabe [BGB § 551], darunter die gefundenen Gesetzesabschnitte zum Aufklappen](docs/bilder/weboberflaeche.png)
+
 ## Das Problem
 
 Mieter fragen „Wie hoch darf die Kaution sein?“, das Gesetz spricht von „Mietsicherheit“
