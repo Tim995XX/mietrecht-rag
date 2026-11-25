@@ -1,5 +1,7 @@
 # Mietrecht-Assistent: RAG für deutsches Mietrecht
 
+[![CI](https://github.com/Tim995XX/mietrecht-rag/actions/workflows/ci.yml/badge.svg)](https://github.com/Tim995XX/mietrecht-rag/actions/workflows/ci.yml)
+
 Ein Frage-Antwort-System, das Fragen zum deutschen Mietrecht in Alltagssprache beantwortet und
 jede Aussage mit dem passenden Gesetzesabschnitt belegt. Es sucht zuerst die relevanten
 Paragraphen und lässt ein Sprachmodell nur auf deren Grundlage antworten
